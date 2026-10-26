@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "255912923251",
+    "firebase_url": "https://traintracker-cd74e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "traintracker-cd74e",
+    "storage_bucket": "traintracker-cd74e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:255912923251:android:e10fcfe9dfab3bb11dda06",
+        "android_client_info": {
+          "package_name": "com.choochoo.traintracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMCwr3qWoNvvZAee5RmdWwBEWg0HquYYQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
