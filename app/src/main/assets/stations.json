@@ -1,0 +1,220 @@
+{
+  "subwayId": "1002",
+  "stations": {
+    "1002000201": {
+      "statnNm": "시청",
+      "latitude": 37.563588,
+      "longitude": 126.975411
+    },
+    "1002000202": {
+      "statnNm": "을지로입구",
+      "latitude": 37.566014,
+      "longitude": 126.982618
+    },
+    "1002000203": {
+      "statnNm": "을지로3가",
+      "latitude": 37.566306,
+      "longitude": 126.991696
+    },
+    "1002000204": {
+      "statnNm": "을지로4가",
+      "latitude": 37.566595,
+      "longitude": 126.997817
+    },
+    "1002000205": {
+      "statnNm": "동대문역사문화공원",
+      "latitude": 37.565613,
+      "longitude": 127.009054
+    },
+    "1002000206": {
+      "statnNm": "신당",
+      "latitude": 37.56564,
+      "longitude": 127.019614
+    },
+    "1002000207": {
+      "statnNm": "상왕십리",
+      "latitude": 37.564354,
+      "longitude": 127.029354
+    },
+    "1002000208": {
+      "statnNm": "왕십리",
+      "latitude": 37.561238,
+      "longitude": 127.036954
+    },
+    "1002000209": {
+      "statnNm": "한양대",
+      "latitude": 37.555273,
+      "longitude": 127.043655
+    },
+    "1002000210": {
+      "statnNm": "뚝섬",
+      "latitude": 37.547184,
+      "longitude": 127.047367
+    },
+    "1002000211": {
+      "statnNm": "성수",
+      "latitude": 37.544581,
+      "longitude": 127.055961
+    },
+    "1002000212": {
+      "statnNm": "건대입구",
+      "latitude": 37.540373,
+      "longitude": 127.069191
+    },
+    "1002000213": {
+      "statnNm": "구의",
+      "latitude": 37.537077,
+      "longitude": 127.085916
+    },
+    "1002000214": {
+      "statnNm": "강변",
+      "latitude": 37.535095,
+      "longitude": 127.094681
+    },
+    "1002000215": {
+      "statnNm": "잠실나루",
+      "latitude": 37.520733,
+      "longitude": 127.10379
+    },
+    "1002000216": {
+      "statnNm": "잠실",
+      "latitude": 37.513262,
+      "longitude": 127.100159
+    },
+    "1002000217": {
+      "statnNm": "잠실새내",
+      "latitude": 37.511687,
+      "longitude": 127.086162
+    },
+    "1002000218": {
+      "statnNm": "종합운동장",
+      "latitude": 37.511022,
+      "longitude": 127.073704
+    },
+    "1002000219": {
+      "statnNm": "삼성",
+      "latitude": 37.508844,
+      "longitude": 127.06316
+    },
+    "1002000220": {
+      "statnNm": "선릉",
+      "latitude": 37.504286,
+      "longitude": 127.048203
+    },
+    "1002000221": {
+      "statnNm": "역삼",
+      "latitude": 37.500622,
+      "longitude": 127.036456
+    },
+    "1002000222": {
+      "statnNm": "강남",
+      "latitude": 37.49799,
+      "longitude": 127.027912
+    },
+    "1002000223": {
+      "statnNm": "교대",
+      "latitude": 37.493961,
+      "longitude": 127.014667
+    },
+    "1002000224": {
+      "statnNm": "서초",
+      "latitude": 37.491897,
+      "longitude": 127.007917
+    },
+    "1002000225": {
+      "statnNm": "방배",
+      "latitude": 37.481426,
+      "longitude": 126.997596
+    },
+    "1002000226": {
+      "statnNm": "사당",
+      "latitude": 37.476538,
+      "longitude": 126.981544
+    },
+    "1002000227": {
+      "statnNm": "낙성대",
+      "latitude": 37.47693,
+      "longitude": 126.963693
+    },
+    "1002000228": {
+      "statnNm": "서울대입구",
+      "latitude": 37.481247,
+      "longitude": 126.952739
+    },
+    "1002000229": {
+      "statnNm": "봉천",
+      "latitude": 37.482362,
+      "longitude": 126.941892
+    },
+    "1002000230": {
+      "statnNm": "신림",
+      "latitude": 37.484201,
+      "longitude": 126.929715
+    },
+    "1002000231": {
+      "statnNm": "신대방",
+      "latitude": 37.487462,
+      "longitude": 126.913149
+    },
+    "1002000232": {
+      "statnNm": "구로디지털단지",
+      "latitude": 37.485266,
+      "longitude": 126.901401
+    },
+    "1002000233": {
+      "statnNm": "대림",
+      "latitude": 37.493243,
+      "longitude": 126.894932
+    },
+    "1002000234": {
+      "statnNm": "신도림",
+      "latitude": 37.508961,
+      "longitude": 126.891084
+    },
+    "1002000235": {
+      "statnNm": "문래",
+      "latitude": 37.517933,
+      "longitude": 126.89476
+    },
+    "1002000236": {
+      "statnNm": "영등포구청",
+      "latitude": 37.525706,
+      "longitude": 126.89661
+    },
+    "1002000237": {
+      "statnNm": "당산",
+      "latitude": 37.534946,
+      "longitude": 126.902767
+    },
+    "1002000238": {
+      "statnNm": "합정",
+      "latitude": 37.549457,
+      "longitude": 126.913808
+    },
+    "1002000239": {
+      "statnNm": "홍대입구",
+      "latitude": 37.55679,
+      "longitude": 126.923708
+    },
+    "1002000240": {
+      "statnNm": "신촌",
+      "latitude": 37.555131,
+      "longitude": 126.936926
+    },
+    "1002000241": {
+      "statnNm": "이대",
+      "latitude": 37.556733,
+      "longitude": 126.946013
+    },
+    "1002000242": {
+      "statnNm": "아현",
+      "latitude": 37.557345,
+      "longitude": 126.956141
+    },
+    "1002000243": {
+      "statnNm": "충정로",
+      "latitude": 37.559704,
+      "longitude": 126.964378
+    }
+  }
+}
