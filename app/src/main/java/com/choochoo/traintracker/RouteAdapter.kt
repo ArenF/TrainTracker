@@ -28,8 +28,8 @@ class RouteAdapter {
             val node = Node(
                 id = obj.getString("id"),
                 name = obj.getString("name"),
-                x = obj.getDouble("x"),
-                y = obj.getDouble("y")
+                x = obj.getDouble("x").toFloat(),
+                y = obj.getDouble("y").toFloat()
             )
             require(result.put(node.id, node) == null) {
                 "중복된 Node id : ${node.id}"
@@ -78,6 +78,6 @@ data class Line(
 data class Node(
     val id: String,
     val name: String,
-    val x: Double,
-    val y: Double
+    val x: Float,
+    val y: Float
 )

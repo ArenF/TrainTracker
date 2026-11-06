@@ -17,7 +17,7 @@ class MainActivity : AppCompatActivity() {
 
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent { MapCanvas() }
+            setContent { MapCanvas(context).SubwayMap() }
         }
         findViewById<FrameLayout>(R.id.compose_container).addView(composeView)
 
@@ -26,7 +26,5 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-
     }
 }
