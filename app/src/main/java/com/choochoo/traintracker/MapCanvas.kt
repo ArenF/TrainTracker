@@ -28,14 +28,12 @@ class MapCanvas(
     ) {
 //        노드 ID별 노선 컬러 매핑
         val colorMap: MutableMap<String, Color> = mutableMapOf()
-        lines.forEach { it ->
-//            edge에서 Set 데이터타입으로 중복값을 삭제.
-            val edgeSet:Set<String> = setOf()
-            edgeSet.plus(it.edges.map { edge -> edge.first })
-            edgeSet.plus(it.edges.map { edge -> edge.second })
 
+        lines.forEach { ln ->
+//            edge에서 Set 데이터타입으로 중복값을 삭제.
+            val edgeSet:Set<String> = ln.edges.flatMap { setOf(it.first, it.second) }.toSet()
 //            edgeSet의 모든 값에 해당 노선의 컬러로 매핑
-            edgeSet.forEach { ed -> colorMap[ed] = it.color }
+            edgeSet.forEach { ed -> colorMap[ed] = ln.color }
         }
 
         Canvas(modifier = modifier.fillMaxSize()) {
