@@ -17,7 +17,8 @@ class MainActivity : AppCompatActivity() {
 
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent { MapCanvas(context).SubwayMap() }
+            val mapCanvas = MapCanvas(context)
+            setContent { mapCanvas.SubwayMap() }
         }
         findViewById<FrameLayout>(R.id.compose_container).addView(composeView)
 
