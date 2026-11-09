@@ -1,5 +1,6 @@
 import {setGlobalOptions} from "firebase-functions";
 import {onRequest} from "firebase-functions/v2/https";
+import type {TrainRow} from "../types/train"
 
 setGlobalOptions({maxInstances: 1});
 
@@ -35,17 +36,29 @@ export const testFetchTrainData = onRequest(
             });
             return;
         }
-
+        
+        // 데이터 수집, 가공
         const result = await apiResponse.json();
 
         const subwayData = result.realtimePosition;
-        const trains = subwayData?.row ?? [];
+        const rows = (subwayData?.row ?? []) as TrainRow[];
+        const trains = rows.map((row) => {
+            return {
+                trainNo: row.trainNo,
+                statnNm:row.statnNm,
+                updnLine:row.updnLine,
+                trainSttus:row.trainSttus,
+                statnTnm:row.statnTnm,
+                recptnDt:row.recptnDt
+            };
+        })
 
+        console.log(trains);
 
         response.status(200).json({
             data: {
                 trains,
-                trainCount: trains.length
+                trainCount: trains.length // api에서 받아온 열차의 개수
             },
             error: null
         }); 
