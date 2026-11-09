@@ -32,32 +32,33 @@ class FirebaseArrivalDao : ArrivalDao {
             // 방향별 데이터 확인
             for (directionSnapshot in stationSnapshot.children) {
 
-                // 열차별 데이터 확인
+                // 역 이름 데이터는 건너뛰기
+                if (directionSnapshot.key == "statnNm") {
+                    continue
+                }
+
+                // 방향별 열차 데이터 확인
                 for (trainSnapshot in directionSnapshot.children) {
+
+                    val trainNo = trainSnapshot.key ?: ""
+
+                    // 열차 번호가 없으면 건너뛰기
+                    if (trainNo == "") {
+                        continue
+                    }
 
                     val arrival = Arrival(
                         subwayId = "1002",
-
                         statnNm = stationName,
-
                         trainLineNm = trainSnapshot.child("trainLineNm").value as? String ?: "",
-
-                        btrainNo = trainSnapshot.key ?: "",
-
-                        barvlDt = (trainSnapshot.child("barvlDt").value as? Number)
-                            ?.toInt() ?: 0,
-
+                        btrainNo = trainNo,
+                        barvlDt = (trainSnapshot.child("barvlDt").value as? Number)?.toLong() ?: 0L,
                         arvlMsg2 = trainSnapshot.child("arvlMsg2").value as? String ?: "",
-
                         arvlCd = (trainSnapshot.child("arvlCd").value as? Number)?.toInt() ?: 0,
-
                         recptnDt = trainSnapshot.child("recptnDt").value as? String ?: ""
                     )
 
-                    // 열차 번호가 있는 데이터만 저장
-                    if (arrival.btrainNo != "") {
-                        arrivalList.add(arrival)
-                    }
+                    arrivalList.add(arrival)
                 }
             }
         }

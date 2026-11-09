@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
                                 "현재역: ${train.statnNm}, " +
                                 "종착역: ${train.statnTnm}, " +
                                 "방향: ${train.formatDirection()}, " +
-                                "상태: ${train.formatTrainStatus()}"
+                                "상태: ${train.getTrainStatus()}"
                     )
                 }
 
@@ -57,12 +57,18 @@ class MainActivity : AppCompatActivity() {
                 Log.d("ArrivalTest", "도착 정보 개수: ${arrivals.size}")
 
                 for (arrival in arrivals) {
+
+                    val minutes = arrival.barvlDt / 60
+                    val seconds = arrival.barvlDt % 60
+
+                    val arrivalTimeText = "${minutes}분 ${seconds}초"
+
                     Log.d(
                         "ArrivalTest",
                         "역 이름: ${arrival.statnNm}, " +
                                 "열차 번호: ${arrival.btrainNo}, " +
                                 "도착 메시지: ${arrival.arvlMsg2}, " +
-                                "남은 시간: ${arrival.formatArrivalTime()}"
+                                "남은 시간: $arrivalTimeText"
                     )
                 }
 
