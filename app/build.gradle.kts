@@ -1,3 +1,4 @@
+import com.android.build.gradle.ProguardFiles.getDefaultProguardFile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,6 +8,11 @@ plugins {
     id("com.google.gms.google-services")
 }
 android {
+
+    buildFeatures {
+        viewBinding = true
+    }
+
     namespace = "com.choochoo.traintracker"
     compileSdk = 37
 
@@ -50,6 +56,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.material)
     // Compose
     implementation(platform(libs.compose.bom))
