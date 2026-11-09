@@ -1,20 +1,74 @@
 package com.choochoo.traintracker
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
+import com.choochoo.traintracker.data.dao.FirebaseTrainDao
+import com.choochoo.traintracker.data.repository.ArrivalRepository
+import com.choochoo.traintracker.data.repository.TrainRepository
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        lifecycleScope.launch {
+            Log.d("TrainTest", "앱 실행 확인")
+
+            try {
+                val dao = FirebaseTrainDao()
+                val repository = TrainRepository(dao)
+                val trains = repository.getTrains()
+
+                // Firebase 열차 정보 확인
+                //줄이 안 맞는건 죄송합니다.
+                for (train in trains) {
+                    Log.d(
+                        "TrainTest",
+                        "열차번호: ${train.trainNo}, " +
+                                "현재역: ${train.statnNm}, " +
+                                "종착역: ${train.statnTnm}, " +
+                                "방향: ${train.formatDirection()}, " +
+                                "상태: ${train.formatTrainStatus()}"
+                    )
+                }
+
+                // Firebase 도착 정보 확인
+                Log.d("ArrivalTest", "도착 정보 조회 시작")
+
+                val arrivalDao = FirebaseArrivalDao()
+                val arrivalRepository = ArrivalRepository(arrivalDao)
+                val arrivals = arrivalRepository.getArrivals("신도림")
+
+                Log.d("ArrivalTest", "도착 정보 개수: ${arrivals.size}")
+
+                for (arrival in arrivals) {
+                    Log.d(
+                        "ArrivalTest",
+                        "역 이름: ${arrival.statnNm}, " +
+                                "열차 번호: ${arrival.btrainNo}, " +
+                                "도착 메시지: ${arrival.arvlMsg2}, " +
+                                "남은 시간: ${arrival.formatArrivalTime()}"
+                    )
+                }
+
+            } catch (e: Exception) {
+                Log.e("TrainTest", "오류 발생: ${e.message}", e)
+            }
         }
     }
 }
