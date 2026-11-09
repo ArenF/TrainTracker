@@ -8,7 +8,7 @@ plugins {
 }
 android {
     namespace = "com.choochoo.traintracker"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.choochoo.traintracker"
