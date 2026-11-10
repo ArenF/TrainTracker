@@ -59,8 +59,7 @@ class MainScreen(
                 }
                 SCREEN.VIEW -> {
                     BackHandler {
-                        val nav = navController
-                        if (nav == null || !nav.popBackStack()) {
+                        if (navController == null || !(navController!!.popBackStack())) {
                             curScreen = SCREEN.COMPOSE
                         }
                     }
