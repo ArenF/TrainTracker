@@ -16,6 +16,8 @@ import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
+import com.choochoo.traintracker.data.ui.detail.DetailFragment
+import com.choochoo.traintracker.data.ui.search.SearchFragment
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -25,13 +27,14 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        val searchFragment by lazy { SearchFragment() }
+        val detailFragment by lazy { DetailFragment() }
+
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent { MapCanvas(context).MainUI(
                 modifier = Modifier,
-                onClick = {
-                    //TODO : 화면 전환 로직
-                }
+                onClick = {}
             ) }
         }
         findViewById<FrameLayout>(R.id.compose_container).addView(composeView)
