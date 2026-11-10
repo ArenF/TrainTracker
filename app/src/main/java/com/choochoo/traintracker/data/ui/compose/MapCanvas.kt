@@ -2,26 +2,58 @@ package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.unit.dp
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
 import com.choochoo.traintracker.data.route.RouteAdapter
 import com.choochoo.traintracker.data.route.RouteMap
 
 class MapCanvas(
-    context: Context
+    val context: Context,
 ) {
 
     val route: RouteMap = RouteAdapter().load(context)
     val lineStroke: Float = 4f;
     val nodeRadius: Float = 6f;
+
+    @Composable
+    fun MainUI(
+        modifier:Modifier = Modifier,
+        onClick:Unit
+    ) {
+        Box(
+            modifier = modifier.fillMaxSize()
+        ) {
+            SubwayMap(modifier = modifier.fillMaxSize())
+            Button(
+                modifier = Modifier
+                    .size(48.dp)
+                    .align(Alignment.BottomEnd)
+                    .padding(10.dp),
+                shape = CircleShape,
+                enabled = true,
+                onClick = { onClick }
+            ) {
+                Text("+")
+            }
+        }
+    }
 
     @Composable
     fun SubwayMap(
