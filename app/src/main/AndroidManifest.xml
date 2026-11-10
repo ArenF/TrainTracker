@@ -11,8 +11,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TrainTracker">
+        <!-- UI 미리보기 진입점: 실행 즉시 fragment_search 로 들어간다 -->
         <activity
-            android:name=".MainActivity"
+            android:name=".UiPreviewActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -21,6 +22,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 기존 ComposeView(지하철 지도) 화면. 런처에서 제외했을 뿐 그대로 유지. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
