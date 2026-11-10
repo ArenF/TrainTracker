@@ -1,4 +1,4 @@
-package com.choochoo.traintracker
+package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
@@ -10,6 +10,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import com.choochoo.traintracker.data.route.Line
+import com.choochoo.traintracker.data.route.Node
+import com.choochoo.traintracker.data.route.RouteAdapter
+import com.choochoo.traintracker.data.route.RouteMap
 
 class MapCanvas(
     context: Context
