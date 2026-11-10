@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI 미리보기 전용 네비게이션 그래프.
+  ComposeView(지도)를 거치지 않고 검색 → 상세 화면만 바로 보기 위한 용도.
+  시작 지점 = SearchFragment.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_ui_preview"
+    app:startDestination="@id/searchFragment">
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.choochoo.traintracker.data.ui.search.SearchFragment"
+        android:label="검색">
+        <action
+            android:id="@+id/action_search_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.choochoo.traintracker.data.ui.detail.DetailFragment"
+        android:label="상세">
+        <argument
+            android:name="stationName"
+            app:argType="string" />
+    </fragment>
+</navigation>

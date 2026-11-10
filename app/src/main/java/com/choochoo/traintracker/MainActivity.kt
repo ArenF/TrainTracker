@@ -5,6 +5,7 @@ import android.util.Log
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -16,6 +17,7 @@ import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
+import com.choochoo.traintracker.data.ui.compose.MainScreen
 import com.choochoo.traintracker.data.ui.detail.DetailFragment
 import com.choochoo.traintracker.data.ui.search.SearchFragment
 import kotlinx.coroutines.launch
@@ -27,15 +29,12 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        val searchFragment by lazy { SearchFragment() }
-        val detailFragment by lazy { DetailFragment() }
-
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent { MapCanvas(context).MainUI(
-                modifier = Modifier,
-                onClick = {}
-            ) }
+            setContent {
+                val screen = remember { MainScreen(MapCanvas(context)) }
+                screen.Setup()
+            }
         }
         findViewById<FrameLayout>(R.id.compose_container).addView(composeView)
 
