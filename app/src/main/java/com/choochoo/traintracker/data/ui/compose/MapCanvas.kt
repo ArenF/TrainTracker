@@ -46,7 +46,6 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.collections.mutableMapOf
-import kotlin.math.hypot
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsSubway
 import androidx.compose.ui.geometry.Size
@@ -54,6 +53,12 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.choochoo.traintracker.data.model.Train
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 
 class MapCanvas(
     val context: Context,
@@ -81,26 +86,23 @@ class MapCanvas(
     val trainBadgeRadius: Float = 10f
     val trainIconSize: Float = 13f
     val trainColor = Color(0xFF173A52)
-    val trainSideOffset: Float = 6f
 
-//    열차 위치 계산용: 역 이름 → ID, 간선 순서상 다음/이전 역
-//    본선(간선이 가장 많은 노선)을 먼저 넣어서 성수·신도림에서는 본선 방향이 우선되게 한다.
+//    파장 이펙트
+    val rippleColor = Color(0xFF00A84D)
+
+//    같은 역에 있는 열차 수 배지
+    val countBadgeRadius: Float = 6f
+    val countBadgeColor = Color(0xFFE5484D)
+    val countTextStyle = TextStyle(
+        fontSize = 7.sp,
+        fontWeight = FontWeight.Bold,
+        color = Color.White
+    )
+    val rippleMaxRadius: Float = 26f
+    val rippleDurationMs: Int = 1600
+
+//    열차 위치 계산용: 역 이름 → 역 ID
     private val nodeIdByName: Map<String, String> = route.nodes.values.associate { it.name to it.id }
-    private val nextOf = mutableMapOf<String, String>()
-    private val prevOf = mutableMapOf<String, String>()
-    private val ringCenter: Offset
-
-    init {
-        route.lines.sortedByDescending { it.edges.size }.forEach { ln ->
-            ln.edges.forEach { (a, b) ->
-                nextOf.putIfAbsent(a, b)
-                prevOf.putIfAbsent(b, a)
-            }
-        }
-        val main = route.lines.maxBy { it.edges.size }
-        val ringNodes = main.edges.mapNotNull { route.nodes[it.first] }
-        ringCenter = Offset(ringNodes.map { it.x }.average().toFloat(), ringNodes.map { it.y }.average().toFloat())
-    }
 
 //    역마다 이름을 놓을 방향 (처음 한 번만 계산)
     val labelDirs: Map<String, Offset> = computeLabelDirs()
@@ -163,6 +165,14 @@ class MapCanvas(
         var offset by remember { mutableStateOf(Offset.Zero) }
         val textMeasurer = rememberTextMeasurer(cacheSize = 64)
         val trainIcon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
+//        열차 파장 관련 변수와 animate 함수
+        val ripple = rememberInfiniteTransition(label = "trainRipple")
+        val ripplePhase by ripple.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(rippleDurationMs, easing = LinearEasing), RepeatMode.Restart),
+            label = "ripplePhase"
+        )
 
         val nodesX = nodes.values.map { it.x }
         val nodesY = nodes.values.map { it.y }
@@ -207,7 +217,7 @@ class MapCanvas(
                         colorMap = colorMap,
                         textMeasurer = textMeasurer
                     )
-                    drawTrains(trains, trainIcon)
+                    drawTrains(trains, trainIcon, ripplePhase, textMeasurer)
                 }
             }
         }
@@ -249,46 +259,56 @@ class MapCanvas(
         }
     }
 
-//    설계서 7.4 열차 상태 → 노선도 위치
-//    0 진입: 이전 역→기준역 구간 끝 / 1 도착: 기준역 위 / 2 출발: 기준역→다음 역 구간 앞 / 3 전역출발: 이전 역→기준역 구간 앞
-//    updnLine 1(외선·하행) 은 간선 순서대로(시청→을지로입구, 시계 방향), 0(내선·상행) 은 반대로 진행한다.
-//    아이콘은 외선이면 선로 바깥쪽, 내선이면 안쪽으로 살짝 띄운다.
-    fun trainPosition(train: Train): Offset? {
-        val id = nodeIdByName[train.statnNm.substringBefore("(").trim()] ?: return null
-        val outer = train.updnLine == 1
-        val next = if (outer) nextOf[id] else prevOf[id]
-        val prev = if (outer) prevOf[id] else nextOf[id]
+//    열차가 있는 역 ID (괄호가 붙은 역명은 괄호 앞부분만 사용)
+    fun trainStationId(train: Train): String? =
+        nodeIdByName[train.statnNm.substringBefore("(").trim()]
 
-        val (fromId, toId, t) = when (train.trainSttus) {
-            0 -> Triple(prev ?: id, id, 0.8f)
-            1 -> Triple(prev ?: id, id, 1f)
-            2 -> Triple(id, next ?: id, 0.2f)
-            3 -> Triple(prev ?: id, id, 0.25f)
-            else -> return null
+    fun DrawScope.drawTrains(trains: List<Train>, icon: Painter, phase: Float, textMeasurer: TextMeasurer) {
+//        같은 역에 있는 열차는 상태·방향과 상관없이 역 점 위 한 자리에 묶는다. 값 = 그 역의 열차 수
+        val groups: Map<Offset, Int> = trains
+            .mapNotNull { trainStationId(it) }
+            .groupingBy { it }
+            .eachCount()
+            .mapNotNull { (id, count) -> route.nodes[id]?.let { Offset(it.x, it.y) to count } }
+            .toMap()
+        val positions = groups.keys
+
+//        1) 파장 먼저 전부: 반 박자 어긋난 원 두 개가 커지면서 점점 투명해진다
+        for (p in positions) {
+            for (shift in floatArrayOf(0f, 0.5f)) {
+                val f = (phase + shift) % 1f
+                drawCircle(
+                    color = rippleColor.copy(alpha = 0.35f * (1f - f)),
+                    radius = trainBadgeRadius + (rippleMaxRadius - trainBadgeRadius) * f,
+                    center = p
+                )
+            }
         }
-        val a = route.nodes[fromId] ?: return null
-        val b = route.nodes[toId] ?: return null
-        val p = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
 
-        val dx = b.x - a.x
-        val dy = b.y - a.y
-        val len = hypot(dx, dy)
-        if (len == 0f) return p
-        var normal = Offset(-dy / len, dx / len)
-        val awayFromCenter = (normal.x * (p.x - ringCenter.x) + normal.y * (p.y - ringCenter.y)) > 0
-        if (awayFromCenter != outer) normal = -normal
-        return p + normal * trainSideOffset
-    }
-
-    fun DrawScope.drawTrains(trains: List<Train>, icon: Painter) {
-        for (train in trains) {
-            val p = trainPosition(train) ?: continue
+//        2) 아이콘은 파장 위에
+        for (p in positions) {
             drawCircle(Color.White, radius = trainBadgeRadius + 2f, center = p)
             drawCircle(trainColor, radius = trainBadgeRadius, center = p)
             translate(p.x - trainIconSize / 2f, p.y - trainIconSize / 2f) {
                 with(icon) {
                     draw(Size(trainIconSize, trainIconSize), colorFilter = ColorFilter.tint(Color.White))
                 }
+            }
+        }
+
+//        3) 2대 이상 겹친 자리는 오른쪽 위에 숫자 배지
+        val pxToDp = 1f / density
+        for ((p, count) in groups) {
+            if (count < 2) continue
+            val c = p + Offset(trainBadgeRadius * 0.8f, -trainBadgeRadius * 0.8f)
+            drawCircle(Color.White, radius = countBadgeRadius + 1.5f, center = c)
+            drawCircle(countBadgeColor, radius = countBadgeRadius, center = c)
+            val text = textMeasurer.measure(count.toString(), countTextStyle)
+            withTransform({
+                translate(c.x, c.y)
+                scale(pxToDp, pxToDp, pivot = Offset.Zero)
+            }) {
+                drawText(text, topLeft = Offset(-text.size.width / 2f, -text.size.height / 2f))
             }
         }
     }
