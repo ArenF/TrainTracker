@@ -20,7 +20,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -76,20 +78,30 @@ class MapCanvas(
         Canvas(
             modifier = modifier
                 .fillMaxSize()
+                .clipToBounds()
+                .transformable(transformState)
                 .graphicsLayer(
                     scaleX = scale,
                     scaleY = scale,
                     translationX = offset.x,
                     translationY = offset.y
                 )
-                .transformable(transformState)
         ) {
+            val k = scale * density
+            val visible = Rect(
+                left = (-center.x - offset.x) / k + midX,
+                top = (-center.y - offset.y) / k + midY,
+                right = (size.width - center.x - offset.x) / k + midX,
+                bottom = (size.height - center.y - offset.y) / k + midY,
+            )
+
 //            좌표·반지름·선 굵기를 dp 단위로 해석 (1 단위 = 1dp)
             scale(density, pivot = Offset.Zero) {
                 translate(
                     left = center.x / density - midX,
                     top = center.y / density - midY
                 ) {
+                    drawMapBackground(visible, tileSizePx(k))
                     drawEdges(lines, nodes)
                     drawNodes(
                         nodes.map { (_, node) -> node },
