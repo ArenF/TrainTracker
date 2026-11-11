@@ -46,29 +46,6 @@ class MapCanvas(
     val colorMap: MutableMap<String, Color> = mutableMapOf()
 
     @Composable
-    fun MainUI(
-        modifier:Modifier = Modifier,
-        onClick:Unit
-    ) {
-        Box(
-            modifier = modifier.fillMaxSize()
-        ) {
-            SubwayMap(modifier = modifier.fillMaxSize())
-            Button(
-                modifier = Modifier
-                    .size(48.dp)
-                    .align(Alignment.BottomEnd)
-                    .padding(10.dp),
-                shape = CircleShape,
-                enabled = true,
-                onClick = { onClick }
-            ) {
-                Text("+")
-            }
-        }
-    }
-
-    @Composable
     fun SubwayMap(
         modifier: Modifier = Modifier,
 
