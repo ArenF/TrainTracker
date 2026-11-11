@@ -29,6 +29,13 @@ import androidx.compose.ui.viewinterop.AndroidViewBinding
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
+import android.util.Log
+import androidx.compose.runtime.LaunchedEffect
+import com.choochoo.traintracker.data.dao.FirebaseTrainDao
+import com.choochoo.traintracker.data.model.Train
+import com.choochoo.traintracker.data.repository.TrainRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 enum class SCREEN {
     COMPOSE, VIEW
@@ -45,12 +52,28 @@ class MainScreen(
         var curScreen by remember { mutableStateOf(SCREEN.COMPOSE) }
         var navController by remember { mutableStateOf<NavController?>(null) }
 
+//        열차 위치: 1분마다 Firebase 에서 다시 받아온다 (서버 갱신 주기와 동일)
+        val trainRepository = remember { TrainRepository(FirebaseTrainDao()) }
+        var trains by remember { mutableStateOf<List<Train>>(emptyList()) }
+        LaunchedEffect(Unit) {
+            while (true) {
+                try {
+                    trains = trainRepository.getTrains()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e("TrainMap", "열차 위치 불러오기 실패: ${e.message}", e)
+                }
+                delay(60_000L)
+            }
+        }
+
         Box(
             modifier = modifier.fillMaxSize(),
         ) {
             when (curScreen) {
                 SCREEN.COMPOSE -> {
-                    canvasCompose.SubwayMap(modifier.fillMaxSize())
+                    canvasCompose.SubwayMap(modifier.fillMaxSize(), trains = trains)
                     IconButton(
                         modifier = Modifier
                             .size(64.dp)

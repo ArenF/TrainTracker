@@ -46,6 +46,14 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.collections.mutableMapOf
+import kotlin.math.hypot
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DirectionsSubway
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import com.choochoo.traintracker.data.model.Train
 
 class MapCanvas(
     val context: Context,
@@ -68,6 +76,31 @@ class MapCanvas(
         color = Color(0xFF17302A)
     )
     val labelGap: Float = 2f
+
+//    열차 아이콘 (남색 배지 + 흰 지하철 아이콘)
+    val trainBadgeRadius: Float = 10f
+    val trainIconSize: Float = 13f
+    val trainColor = Color(0xFF173A52)
+    val trainSideOffset: Float = 6f
+
+//    열차 위치 계산용: 역 이름 → ID, 간선 순서상 다음/이전 역
+//    본선(간선이 가장 많은 노선)을 먼저 넣어서 성수·신도림에서는 본선 방향이 우선되게 한다.
+    private val nodeIdByName: Map<String, String> = route.nodes.values.associate { it.name to it.id }
+    private val nextOf = mutableMapOf<String, String>()
+    private val prevOf = mutableMapOf<String, String>()
+    private val ringCenter: Offset
+
+    init {
+        route.lines.sortedByDescending { it.edges.size }.forEach { ln ->
+            ln.edges.forEach { (a, b) ->
+                nextOf.putIfAbsent(a, b)
+                prevOf.putIfAbsent(b, a)
+            }
+        }
+        val main = route.lines.maxBy { it.edges.size }
+        val ringNodes = main.edges.mapNotNull { route.nodes[it.first] }
+        ringCenter = Offset(ringNodes.map { it.x }.average().toFloat(), ringNodes.map { it.y }.average().toFloat())
+    }
 
 //    역마다 이름을 놓을 방향 (처음 한 번만 계산)
     val labelDirs: Map<String, Offset> = computeLabelDirs()
@@ -115,7 +148,8 @@ class MapCanvas(
         modifier: Modifier = Modifier,
 
         lines: List<Line> = route.lines,
-        nodes: Map<String, Node> = route.nodes
+        nodes: Map<String, Node> = route.nodes,
+        trains: List<Train> = emptyList()
     ) {
 
         lines.forEach { ln ->
@@ -128,6 +162,7 @@ class MapCanvas(
         var scale by remember { mutableFloatStateOf(1f) }
         var offset by remember { mutableStateOf(Offset.Zero) }
         val textMeasurer = rememberTextMeasurer(cacheSize = 64)
+        val trainIcon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
 
         val nodesX = nodes.values.map { it.x }
         val nodesY = nodes.values.map { it.y }
@@ -172,6 +207,7 @@ class MapCanvas(
                         colorMap = colorMap,
                         textMeasurer = textMeasurer
                     )
+                    drawTrains(trains, trainIcon)
                 }
             }
         }
@@ -209,6 +245,50 @@ class MapCanvas(
                     dir.x * w / 2f - w / 2f,
                     dir.y * h / 2f - h / 2f
                 ))
+            }
+        }
+    }
+
+//    설계서 7.4 열차 상태 → 노선도 위치
+//    0 진입: 이전 역→기준역 구간 끝 / 1 도착: 기준역 위 / 2 출발: 기준역→다음 역 구간 앞 / 3 전역출발: 이전 역→기준역 구간 앞
+//    updnLine 1(외선·하행) 은 간선 순서대로(시청→을지로입구, 시계 방향), 0(내선·상행) 은 반대로 진행한다.
+//    아이콘은 외선이면 선로 바깥쪽, 내선이면 안쪽으로 살짝 띄운다.
+    fun trainPosition(train: Train): Offset? {
+        val id = nodeIdByName[train.statnNm.substringBefore("(").trim()] ?: return null
+        val outer = train.updnLine == 1
+        val next = if (outer) nextOf[id] else prevOf[id]
+        val prev = if (outer) prevOf[id] else nextOf[id]
+
+        val (fromId, toId, t) = when (train.trainSttus) {
+            0 -> Triple(prev ?: id, id, 0.8f)
+            1 -> Triple(prev ?: id, id, 1f)
+            2 -> Triple(id, next ?: id, 0.2f)
+            3 -> Triple(prev ?: id, id, 0.25f)
+            else -> return null
+        }
+        val a = route.nodes[fromId] ?: return null
+        val b = route.nodes[toId] ?: return null
+        val p = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+
+        val dx = b.x - a.x
+        val dy = b.y - a.y
+        val len = hypot(dx, dy)
+        if (len == 0f) return p
+        var normal = Offset(-dy / len, dx / len)
+        val awayFromCenter = (normal.x * (p.x - ringCenter.x) + normal.y * (p.y - ringCenter.y)) > 0
+        if (awayFromCenter != outer) normal = -normal
+        return p + normal * trainSideOffset
+    }
+
+    fun DrawScope.drawTrains(trains: List<Train>, icon: Painter) {
+        for (train in trains) {
+            val p = trainPosition(train) ?: continue
+            drawCircle(Color.White, radius = trainBadgeRadius + 2f, center = p)
+            drawCircle(trainColor, radius = trainBadgeRadius, center = p)
+            translate(p.x - trainIconSize / 2f, p.y - trainIconSize / 2f) {
+                with(icon) {
+                    draw(Size(trainIconSize, trainIconSize), colorFilter = ColorFilter.tint(Color.White))
+                }
             }
         }
     }
