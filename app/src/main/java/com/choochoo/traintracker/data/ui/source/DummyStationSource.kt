@@ -1,6 +1,5 @@
 package com.choochoo.traintracker.data.ui.source
 
-import com.choochoo.traintracker.data.ui.source.StationSource
 import com.choochoo.traintracker.data.model.StationInfo
 /** 2호선 순환 본선 43개 역 (시청 기준 외선 방향 순서) */
 class DummyStationSource : StationSource {

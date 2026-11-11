@@ -1,11 +1,11 @@
 package com.choochoo.traintracker.data.ui.source
 
-import com.choochoo.traintracker.data.ui.source.ArrivalSource
 import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
 import com.choochoo.traintracker.data.ui.detail.formatEta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlin.time.Duration.Companion.milliseconds
 
 /** 1분 주기 갱신을 흉내 내는 더미. 어떤 역을 골라도 같은 데이터를 준다. */
 class DummyArrivalSource : ArrivalSource {
@@ -13,7 +13,7 @@ class DummyArrivalSource : ArrivalSource {
     override fun observeArrivals(stationName: String): Flow<List<ArrivalUiModel>> = flow {
         while (true) {
             emit(SAMPLE)
-            delay(60_000)
+            delay(60_000.milliseconds)
         }
     }
 
