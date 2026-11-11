@@ -5,15 +5,21 @@ import android.util.Log
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.choochoo.traintracker.data.ui.compose.MapCanvas
 import androidx.lifecycle.lifecycleScope
 import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
+import com.choochoo.traintracker.data.ui.compose.MainScreen
+import com.choochoo.traintracker.data.ui.detail.DetailFragment
+import com.choochoo.traintracker.data.ui.search.SearchFragment
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -25,8 +31,10 @@ class MainActivity : AppCompatActivity() {
 
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            val mapCanvas = MapCanvas(context)
-            setContent { mapCanvas.SubwayMap() }
+            setContent {
+                val screen = remember { MainScreen(MapCanvas(context)) }
+                screen.Setup()
+            }
         }
         findViewById<FrameLayout>(R.id.compose_container).addView(composeView)
 

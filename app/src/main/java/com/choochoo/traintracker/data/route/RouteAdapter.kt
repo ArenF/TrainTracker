@@ -1,9 +1,8 @@
-package com.choochoo.traintracker
+package com.choochoo.traintracker.data.route
 
 import android.content.Context
 import androidx.compose.ui.graphics.Color
 import org.json.JSONObject
-import java.io.File
 
 /*
     stationsRoute.json 에서 JSON 데이터를 추출해서

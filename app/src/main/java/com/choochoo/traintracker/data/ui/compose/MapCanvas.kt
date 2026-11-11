@@ -1,11 +1,19 @@
-package com.choochoo.traintracker
+package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -17,12 +25,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.unit.dp
+import com.choochoo.traintracker.data.route.Line
+import com.choochoo.traintracker.data.route.Node
+import com.choochoo.traintracker.data.route.RouteAdapter
+import com.choochoo.traintracker.data.route.RouteMap
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlin.collections.mutableMapOf
 
 class MapCanvas(
-    context: Context
+    val context: Context,
 ) {
 
     val route: RouteMap = RouteAdapter().load(context)
