@@ -70,6 +70,10 @@ class MapCanvas(
     val route: RouteMap = RouteAdapter().load(context).let { map ->
         map.copy(nodes = map.nodes.mapValues { (_, n) -> n.copy(x = n.x * mapScale, y = n.y * mapScale) })
     }
+//    본선 역 이름 (간선 순서 = 외선 진행 방향, 시청 → 을지로입구 → …)
+    val ringStationNames: List<String> = route.lines.maxBy { it.edges.size }.edges
+        .mapNotNull { route.nodes[it.first]?.name }
+
     val lineStroke: Float = 7f;
     val nodeRadius: Float = 8f;
     val nodeBorder: Float = 3.5f

@@ -36,10 +36,15 @@ import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.repository.TrainRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.mutableIntStateOf
 
 enum class SCREEN {
     COMPOSE, VIEW
 }
+
+//    데모 열차: 발표 시연용. false 로 바꾸면 데모 열차가 사라진다.
+private const val DEMO_TRAIN = true
+private const val DEMO_STEP_MS = 2_000L
 
 class MainScreen(
     val canvasCompose: MapCanvas,
@@ -68,12 +73,33 @@ class MainScreen(
             }
         }
 
+//        데모 열차: DEMO_STEP_MS 마다 본선을 따라 다음 역으로 한 칸씩 이동 (외선, 시계 방향)
+        val ring = canvasCompose.ringStationNames
+        var demoIndex by remember { mutableIntStateOf(0) }
+        if (DEMO_TRAIN) {
+            LaunchedEffect(Unit) {
+                while (true) {
+                    delay(DEMO_STEP_MS)
+                    demoIndex = (demoIndex + 1) % ring.size
+                }
+            }
+        }
+        val demoTrain = Train(
+            trainNo = "DEMO",
+            statnNm = ring[demoIndex],
+            updnLine = 1,
+            trainSttus = 1,
+            statnTnm = "",
+            recptnDt = ""
+        )
+        val mapTrains = if (DEMO_TRAIN) trains + demoTrain else trains
+
         Box(
             modifier = modifier.fillMaxSize(),
         ) {
             when (curScreen) {
                 SCREEN.COMPOSE -> {
-                    canvasCompose.SubwayMap(modifier.fillMaxSize(), trains = trains)
+                    canvasCompose.SubwayMap(modifier.fillMaxSize(), trains = mapTrains)
                     IconButton(
                         modifier = Modifier
                             .size(64.dp)
