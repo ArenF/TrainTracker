@@ -67,6 +67,7 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.ui.viewbinding)
     implementation(libs.material3)
+    implementation(libs.androidx.material.icons.extended.android)
     debugImplementation(libs.compose.ui.tooling)
 //    Firebase
     implementation(platform(libs.firebase.bom))
