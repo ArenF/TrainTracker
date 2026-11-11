@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
 import com.choochoo.traintracker.data.ui.detail.DetailViewModel
-import com.choochoo.traintracker.data.ui.search.SearchViewModel
 
 /** S01 검색 뷰: 역 이름 입력 → 자동완성 → 역 선택 시 상세 뷰로 이동 */
 class SearchFragment : Fragment(R.layout.fragment_search) {
