@@ -85,3 +85,10 @@ dependencies {
     debugImplementation(libs.androidx.fragment.testing.manifest)
 
 }
+configurations.all {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "androidx.lifecycle") {
+            useVersion("2.10.0")
+        }
+    }
+}
