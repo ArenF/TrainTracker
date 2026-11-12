@@ -23,7 +23,7 @@ class StationSheetViewModel(handle: SavedStateHandle) : ViewModel() {
     private val arrivalSource: ArrivalSource = DummyArrivalSource()
     private val stationSource: StationSource = DummyStationSource()
 
-    private val allStations = stationSource.stationNames()
+    private val allStations = stationSource.stations().map { it.stationName }
     private val station = MutableStateFlow(handle.get<String>(ARG_STATION).orEmpty())
     private val selectedTrainNo = MutableStateFlow<String?>(null)
 
