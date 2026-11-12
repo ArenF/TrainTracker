@@ -87,10 +87,19 @@ class MainScreen(
         )
         val mapTrains = if (DEMO_TRAIN) trains + demoTrain else trains
 
+        if (curScreen == SCREEN.VIEW) {
+            BackHandler {
+                if (navController?.popBackStack() != true) {
+                    navController = null
+                    curScreen = SCREEN.COMPOSE
+                }
+            }
+        }
+
         Column(modifier = modifier.fillMaxSize()) {
             Box(modifier = Modifier.weight(1f).fillMaxSize()) {
                 when (curScreen) {
-                    SCREEN.COMPOSE -> canvasCompose.SubwayMap(Modifier.fillMaxSize())
+                    SCREEN.COMPOSE -> canvasCompose.SubwayMap(Modifier.fillMaxSize(), trains = mapTrains)
                     SCREEN.VIEW -> AndroidViewBinding(
                         ActivityUiPreviewBinding::inflate,
                         modifier = Modifier.fillMaxSize()
