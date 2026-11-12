@@ -11,4 +11,9 @@ class TrainRepository(
     suspend fun getTrains(): List<Train> {
         return trainDao.getTrains()
     }
+
+    // 열차 번호로 특정 열차 정보 가져오기
+    suspend fun getTrain(trainNo: String): Train? {
+        return trainDao.getTrain(trainNo)
+    }
 }
