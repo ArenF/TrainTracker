@@ -58,12 +58,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         binding.nextButton.setOnClickListener {
             viewModel.uiState.value.nextStation?.let(viewModel::changeStation)
         }
-        binding.trackButton.setOnClickListener {
-            val trainNo = viewModel.uiState.value.selectedTrainNo ?: return@setOnClickListener
-            parentFragmentManager.setFragmentResult(RESULT_TRACK, bundleOf(KEY_TRAIN_NO to trainNo))
-            dismiss()
-        }
-
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect(::render)
