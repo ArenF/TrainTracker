@@ -33,4 +33,20 @@ class TestTrainDao : TrainDao {
 
         return trainList
     }
+
+    // 열차 번호로 특정 열차 정보 가져오기
+    override suspend fun getTrain(trainNo: String): Train? {
+
+        // 전체 열차 목록에서 번호가 일치하는 열차 찾기
+        val trainList = getTrains()
+
+        for (train in trainList) {
+            if (train.trainNo == trainNo) {
+                return train
+            }
+        }
+
+        // 일치하는 열차가 없으면 null 반환
+        return null
+    }
 }

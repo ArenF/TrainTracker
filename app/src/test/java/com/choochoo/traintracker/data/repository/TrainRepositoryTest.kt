@@ -22,4 +22,19 @@ class TrainRepositoryTest {
         assertEquals("2159", trains[0].trainNo)
         assertEquals("홍대입구", trains[0].statnNm)
     }
+
+    //getTrain
+    @Test
+    fun getTrainTest() = runBlocking {
+        val trainDao = TestTrainDao()
+        val repository = TrainRepository(trainDao)
+
+        val train = repository.getTrain("2159")
+
+        // 조회한 열차 번호 확인
+        assertEquals("2159", train?.trainNo)
+
+        // 조회한 열차 역 이름 확인
+        assertEquals("홍대입구", train?.statnNm)
+    }
 }
