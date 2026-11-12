@@ -20,18 +20,24 @@
         android:text="2호선 역 이름을 입력하세요"
         android:textSize="14sp" />
 
-    <AutoCompleteTextView
+    <EditText
         android:id="@+id/searchInput"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_search_input"
-        android:completionThreshold="1"
         android:hint="예: 신도림"
         android:imeOptions="actionSearch"
         android:inputType="text"
         android:maxLines="1"
         android:paddingHorizontal="14dp" />
+
+<!-- 검색 목록 레이아웃 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/resultList"
+        android:layout_width="match_parent"
+        android:layout_weight="1"
+        android:layout_height="0dp" />
 
     <TextView
         android:id="@+id/emptyText"
@@ -42,4 +48,5 @@
         android:text="일치하는 역이 없어요\n2호선 역 이름으로 검색해 주세요"
         android:textSize="15sp"
         android:visibility="gone" />
+
 </LinearLayout>
