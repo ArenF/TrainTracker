@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
 import com.choochoo.traintracker.data.ui.detail.DetailViewModel
+import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 
 /** S01 검색 뷰: 역 이름 입력 → 자동완성 → 역 선택 시 상세 뷰로 이동 */
 class SearchFragment : Fragment(R.layout.fragment_search) {
@@ -57,10 +58,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private fun openDetail(stationName: String) {
         val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(binding.searchInput.windowToken, 0)
-        findNavController().navigate(
-            R.id.action_search_to_detail,
-            bundleOf(DetailViewModel.ARG_STATION to stationName)
-        )
+        // 역 선택 → 상세 하단 시트 (#15)
+        StationDetailSheet.show(childFragmentManager, stationName)
     }
 
     override fun onDestroyView() {
