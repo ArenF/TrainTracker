@@ -11,11 +11,10 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
 import com.choochoo.traintracker.data.ui.detail.DetailViewModel
-import com.choochoo.traintracker.data.ui.search.SearchViewModel
-import com.choochoo.traintracker.data.ui.search.StationSuggestAdapter
 
 /** S01 검색 뷰: 역 이름 입력 → 자동완성 → 역 선택 시 상세 뷰로 이동 */
 class SearchFragment : Fragment(R.layout.fragment_search) {
@@ -28,19 +27,20 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
 
-        val adapter = StationSuggestAdapter(requireContext()) { viewModel.filter(it) }
-        binding.searchInput.setAdapter(adapter)
-        binding.searchInput.threshold = 1
+        val stationAdapter = StationListAdapter{ stationName -> openDetail(stationName) }
 
-        // 빈 결과 안내
+        binding.resultList.layoutManager = LinearLayoutManager(requireContext())
+        binding.resultList.adapter = stationAdapter
+
+        // 검색어가 바뀔 때마다 처리
         binding.searchInput.doAfterTextChanged { text ->
             val query = text?.toString().orEmpty()
-            binding.emptyText.isVisible = query.isNotBlank() && viewModel.filter(query).isEmpty()
-        }
+            val results = viewModel.filter(query)
 
-        // 자동완성 항목 선택 → 상세 뷰
-        binding.searchInput.setOnItemClickListener { _, _, position, _ ->
-            adapter.getItem(position)?.let(::openDetail)
+            stationAdapter.updateStations(results)
+
+            binding.resultList.isVisible = results.isNotEmpty()
+            binding.emptyText.isVisible = query.isNotBlank() && results.isEmpty()
         }
 
         // 키보드 검색 버튼
