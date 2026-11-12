@@ -1,5 +1,6 @@
 package com.choochoo.traintracker.data.ui.source
 
+import com.choochoo.traintracker.data.model.StationInfo
 import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
 import kotlinx.coroutines.flow.Flow
 
@@ -9,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
  * Phase 2: assets 번들 JSON(T2, 역할 4 소유)을 읽는 구현으로 교체
  */
 interface StationSource {
-    fun stationNames(): List<String>
+    fun stations(): List<StationInfo>
 }
 
 /**

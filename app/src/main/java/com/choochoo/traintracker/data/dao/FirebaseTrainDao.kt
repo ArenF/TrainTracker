@@ -54,4 +54,27 @@ class FirebaseTrainDao : TrainDao {
 
         return trainList
     }
+
+    // 열차 번호로 특정 열차 정보 가져오기(getTrain함수 추가)
+    override suspend fun getTrain(trainNo: String): Train? {
+
+        val snapshot = database.child("trains")
+            .child("1002")
+            .child(trainNo)
+            .get()
+            .await()
+
+        if (!snapshot.exists()) {
+            return null
+        }
+
+        return Train(
+            trainNo = snapshot.key ?: "",
+            statnNm = snapshot.child("statnNm").value as? String ?: "",
+            updnLine = (snapshot.child("updnLine").value as? Number)?.toInt() ?: 0,
+            trainSttus = (snapshot.child("trainSttus").value as? Number)?.toInt() ?: 0,
+            statnTnm = snapshot.child("statnTnm").value as? String ?: "",
+            recptnDt = snapshot.child("recptnDt").value as? String ?: ""
+        )
+    }
 }

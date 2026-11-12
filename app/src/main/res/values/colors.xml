@@ -2,4 +2,20 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+<!--  지하철 호선 색상  -->
+    <color name="line_1">#0052A4</color>
+    <color name="line_2">#00A84D</color>
+    <color name="line_3">#EF7C1C</color>
+    <color name="line_4">#00A5DE</color>
+    <color name="line_5">#996CAC</color>
+    <color name="line_6">#CD7C2F</color>
+    <color name="line_7">#747F00</color>
+    <color name="line_8">#E6186C</color>
+    <color name="line_9">#BDB092</color>
+
+    <color name="line_gyeongui_jungang">#77C4A3</color>
+    <color name="line_suin_bundang">#F5A200</color>
+    <color name="line_shinbundang">#D31145</color>
+    <color name="line_airport_railroad">#0090D2</color>
 </resources>
