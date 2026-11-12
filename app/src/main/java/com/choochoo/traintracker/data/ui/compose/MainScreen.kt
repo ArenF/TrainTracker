@@ -9,6 +9,9 @@ import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +41,11 @@ enum class SCREEN {
 //    데모 열차: 발표 시연용. false 로 바꾸면 데모 열차가 사라진다.
 private const val DEMO_TRAIN = true
 private const val DEMO_STEP_MS = 2_000L
+
+//    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
+private val NavSelected = Color(0xFF00A84D)
+private val NavIndicator = Color(0xFFE4F6EC)
+private val NavUnselected = Color(0xFF6E847C)
 
 class MainScreen(
     val canvasCompose: MapCanvas,
@@ -111,7 +119,18 @@ class MainScreen(
                 }
             }
 
-            NavigationBar {
+//            MainActivity 가 이미 시스템 바 여백을 주므로 탭에서는 여백을 다시 넣지 않는다
+            val navItemColors = NavigationBarItemDefaults.colors(
+                selectedIconColor = NavSelected,
+                selectedTextColor = NavSelected,
+                indicatorColor = NavIndicator,
+                unselectedIconColor = NavUnselected,
+                unselectedTextColor = NavUnselected
+            )
+            NavigationBar(
+                containerColor = Color.White,
+                windowInsets = WindowInsets(0, 0, 0, 0)
+            ) {
                 NavigationBarItem(
                     selected = curScreen == SCREEN.COMPOSE,
                     onClick = {
@@ -119,7 +138,8 @@ class MainScreen(
                         curScreen = SCREEN.COMPOSE
                     },
                     icon = { Icon(Icons.Filled.Map, contentDescription = "지도") },
-                    label = { Text("지도") }
+                    label = { Text("지도") },
+                    colors = navItemColors
                 )
                 NavigationBarItem(
                     selected = curScreen == SCREEN.VIEW,
@@ -132,7 +152,8 @@ class MainScreen(
                         }
                     },
                     icon = { Icon(Icons.Filled.Search, contentDescription = "검색") },
-                    label = { Text("검색") }
+                    label = { Text("검색") },
+                    colors = navItemColors
                 )
             }
         }
