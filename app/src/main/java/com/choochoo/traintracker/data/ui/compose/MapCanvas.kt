@@ -59,6 +59,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
 
 class MapCanvas(
     val context: Context,
@@ -103,6 +107,10 @@ class MapCanvas(
         color = Color.White
     )
     val rippleMaxRadius: Float = 26f
+
+//    추적 모드 확대 배율과 이동 시간
+    val focusScale: Float = 2.5f
+    val focusDurationMs: Int = 700
     val rippleDurationMs: Int = 1600
 
 //    열차 위치 계산용: 역 이름 → 역 ID
@@ -155,7 +163,10 @@ class MapCanvas(
 
         lines: List<Line> = route.lines,
         nodes: Map<String, Node> = route.nodes,
-        trains: List<Train> = emptyList()
+        trains: List<Train> = emptyList(),
+//        추적 모드: focusKey 가 바뀔 때마다 focusStation 위치로 확대 이동한다
+        focusStation: String? = null,
+        focusKey: Int = 0
     ) {
 
         lines.forEach { ln ->
@@ -186,6 +197,25 @@ class MapCanvas(
         val transformState = rememberTransformableState { zoomChange, panChange, rotationChange ->
             scale *= zoomChange
             offset += panChange
+        }
+
+//        추적 모드 포커스: 역 좌표 p 가 화면 가운데 오려면
+//        화면 위치 = 가운데 + (p - 지도중심) * density * scale + offset 이므로
+//        offset = -(p - 지도중심) * density * scale
+        val density = LocalDensity.current.density
+        LaunchedEffect(focusKey) {
+            val name = focusStation ?: return@LaunchedEffect
+            val node = nodeIdByName[name.substringBefore("(").trim()]?.let { nodes[it] } ?: return@LaunchedEffect
+            val startScale = scale
+            val startOffset = offset
+            val endOffset = Offset(
+                -(node.x - midX) * density * focusScale,
+                -(node.y - midY) * density * focusScale
+            )
+            animate(0f, 1f, animationSpec = tween(focusDurationMs, easing = FastOutSlowInEasing)) { t, _ ->
+                scale = startScale + (focusScale - startScale) * t
+                offset = startOffset + (endOffset - startOffset) * t
+            }
         }
 
         Canvas(
