@@ -32,6 +32,11 @@ import com.choochoo.traintracker.data.repository.TrainRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.ViewModelProvider
+import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.R
 
 enum class SCREEN {
@@ -95,6 +100,22 @@ class MainScreen(
         )
         val mapTrains = if (DEMO_TRAIN) trains + demoTrain else trains
 
+//        추적 모드: 시트의 추적 버튼 → 지도 탭으로 돌아와 열차 위치로 확대
+//        지도에 같은 번호의 열차가 있으면 그 열차가 있는 역, 없으면 시트에서 고른 역으로 간다.
+        val activity = LocalContext.current as ComponentActivity
+        val tracking = remember { ViewModelProvider(activity)[TrackingViewModel::class.java] }
+        val trackRequest by tracking.request.collectAsState()
+        var focusStation by remember { mutableStateOf<String?>(null) }
+        var focusKey by remember { mutableIntStateOf(0) }
+        LaunchedEffect(trackRequest) {
+            val req = trackRequest ?: return@LaunchedEffect
+            focusStation = mapTrains.firstOrNull { it.trainNo == req.trainNo }?.statnNm ?: req.stationName
+            focusKey++
+            navController = null
+            curScreen = SCREEN.COMPOSE
+            tracking.consume()
+        }
+
         if (curScreen == SCREEN.VIEW) {
             BackHandler {
                 if (navController?.popBackStack() != true) {
@@ -107,7 +128,12 @@ class MainScreen(
         Column(modifier = modifier.fillMaxSize()) {
             Box(modifier = Modifier.weight(1f).fillMaxSize()) {
                 when (curScreen) {
-                    SCREEN.COMPOSE -> canvasCompose.SubwayMap(Modifier.fillMaxSize(), trains = mapTrains)
+                    SCREEN.COMPOSE -> canvasCompose.SubwayMap(
+                        Modifier.fillMaxSize(),
+                        trains = mapTrains,
+                        focusStation = focusStation,
+                        focusKey = focusKey
+                    )
                     SCREEN.VIEW -> AndroidViewBinding(
                         ActivityUiPreviewBinding::inflate,
                         modifier = Modifier.fillMaxSize()
@@ -135,6 +161,7 @@ class MainScreen(
                     selected = curScreen == SCREEN.COMPOSE,
                     onClick = {
                         navController = null
+                        focusStation = null
                         curScreen = SCREEN.COMPOSE
                     },
                     icon = { Icon(Icons.Filled.Map, contentDescription = "지도") },
@@ -148,6 +175,7 @@ class MainScreen(
                             navController?.popBackStack(R.id.searchFragment, false)
                         } else {
                             navController = null
+                            focusStation = null
                             curScreen = SCREEN.VIEW
                         }
                     },

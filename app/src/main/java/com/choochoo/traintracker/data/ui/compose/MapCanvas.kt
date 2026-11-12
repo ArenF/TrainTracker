@@ -2,18 +2,10 @@ package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.unit.dp
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
 import com.choochoo.traintracker.data.route.RouteAdapter
@@ -59,6 +50,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
 
 class MapCanvas(
     val context: Context,
@@ -66,6 +61,9 @@ class MapCanvas(
 
 //    노선도 좌표 배율. 역 사이 간격만 넓히고 원·선·글자 크기는 그대로 둔다.
     val mapScale: Float = 2.2f
+//    팬/줌 배율 설정 변수
+    val scaleLimit: ClosedFloatingPointRange<Float> = 0.5f..5.0f
+    val movementLimit: ClosedFloatingPointRange<Float> = -2000.0f..2000.0f
 
     val route: RouteMap = RouteAdapter().load(context).let { map ->
         map.copy(nodes = map.nodes.mapValues { (_, n) -> n.copy(x = n.x * mapScale, y = n.y * mapScale) })
@@ -103,6 +101,10 @@ class MapCanvas(
         color = Color.White
     )
     val rippleMaxRadius: Float = 26f
+
+//    추적 모드 확대 배율과 이동 시간
+    val focusScale: Float = 2.5f
+    val focusDurationMs: Int = 700
     val rippleDurationMs: Int = 1600
 
 //    열차 위치 계산용: 역 이름 → 역 ID
@@ -155,7 +157,10 @@ class MapCanvas(
 
         lines: List<Line> = route.lines,
         nodes: Map<String, Node> = route.nodes,
-        trains: List<Train> = emptyList()
+        trains: List<Train> = emptyList(),
+//        추적 모드: focusKey 가 바뀔 때마다 focusStation 위치로 확대 이동한다
+        focusStation: String? = null,
+        focusKey: Int = 0
     ) {
 
         lines.forEach { ln ->
@@ -183,9 +188,40 @@ class MapCanvas(
         val midX = (nodesX.min() + nodesX.max()) / 2f
         val midY = (nodesY.min() + nodesY.max()) / 2f
 
+        val halfW = nodesX.max() - midX
+        val halfH = nodesY.max() - midY
+
+        //        LocalDensity : 화면 정보를 담음 Compose 객체
+        val density = LocalDensity.current.density
+
         val transformState = rememberTransformableState { zoomChange, panChange, rotationChange ->
-            scale *= zoomChange
-            offset += panChange
+
+            scale = (scale * zoomChange).coerceIn(scaleLimit)
+
+//            여기서 계산해야 매 반영마다 거리가 재계산됨.
+            val maxX = halfW * density * scale
+            val maxY = halfH * density * scale
+
+            offset = Offset(
+                (offset.x + panChange.x).coerceIn(-maxX, maxX),
+                (offset.y + panChange.y).coerceIn(-maxY, maxY)
+            )
+        }
+
+//        추적 모드 포커스: 역 좌표 p 가 화면 가운데
+        LaunchedEffect(focusKey) {
+            val name = focusStation ?: return@LaunchedEffect
+            val node = nodeIdByName[name.substringBefore("(").trim()]?.let { nodes[it] } ?: return@LaunchedEffect
+            val startScale = scale
+            val startOffset = offset
+            val endOffset = Offset(
+                -(node.x - midX) * density * focusScale,
+                -(node.y - midY) * density * focusScale
+            )
+            animate(0f, 1f, animationSpec = tween(focusDurationMs, easing = FastOutSlowInEasing)) { t, _ ->
+                scale = startScale + (focusScale - startScale) * t
+                offset = startOffset + (endOffset - startOffset) * t
+            }
         }
 
         Canvas(
