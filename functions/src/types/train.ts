@@ -1,8 +1,8 @@
 export interface TrainRow {
   trainNo: string;
   statnNm: string;
-  updnLine: number;
-  trainSttus: number;
+  updnLine: string;
+  trainSttus: string;
   statnTnm: string;
   recptnDt: string;
 }

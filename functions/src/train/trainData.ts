@@ -1,6 +1,7 @@
-import {setGlobalOptions} from "firebase-functions";
-import {onRequest} from "firebase-functions/v2/https";
-import type {TrainRow} from "../types/train"
+import { setGlobalOptions } from "firebase-functions";
+import { onRequest } from "firebase-functions/v2/https";
+import type { TrainRow } from "../types/train"
+import { getDatabase } from "firebase-admin/database";
 
 setGlobalOptions({maxInstances: 1});
 
@@ -40,25 +41,37 @@ export const testFetchTrainData = onRequest(
         // 데이터 수집, 가공
         const result = await apiResponse.json();
 
-        const subwayData = result.realtimePosition;
-        const rows = (subwayData?.row ?? []) as TrainRow[];
+        console.log("서울시 API 원본 응답:", result);
+
+        const rows = (result.realtimePositionList ?? []) as TrainRow[];
         const trains = rows.map((row) => {
             return {
                 trainNo: row.trainNo,
                 statnNm:row.statnNm,
-                updnLine:row.updnLine,
-                trainSttus:row.trainSttus,
+                updnLine:Number(row.updnLine),
+                trainSttus:Number(row.trainSttus),
                 statnTnm:row.statnTnm,
                 recptnDt:row.recptnDt
             };
         })
+
+        const db = getDatabase();
+
+        const updatedAt = Date.now();
+        const trainCount = trains.length;
+
+        await db.ref().update({
+            trains,
+            "metadata/updatedAt" : updatedAt,
+            "metadata/trainCount" : trainCount
+        });
 
         console.log(trains);
 
         response.status(200).json({
             data: {
                 trains,
-                trainCount: trains.length // api에서 받아온 열차의 개수
+                trainCount// api에서 받아온 열차의 개수
             },
             error: null
         }); 
