@@ -10,24 +10,14 @@ data class SheetUiState(
     val stationName: String,
     val prevStation: String? = null,
     val nextStation: String? = null,
-    /** 내선순환 방면 (updnLine = 0) */
-    val inner: List<ArrivalUiModel> = emptyList(),
-    /** 외선순환 방면 (updnLine = 1) */
-    val outer: List<ArrivalUiModel> = emptyList(),
+    /** 이전 역 방면으로 가는 열차 (왼쪽 카드) */
+    val towardPrev: List<ArrivalUiModel> = emptyList(),
+    /** 다음 역 방면으로 가는 열차 (오른쪽 카드) */
+    val towardNext: List<ArrivalUiModel> = emptyList(),
     val selectedTrainNo: String? = null,
     val updatedAt: String = "",
     val isLoading: Boolean = true
 )
-
-/**
- * 순환선이라 첫 역의 이전 역은 마지막 역, 마지막 역의 다음 역은 첫 역이다.
- * 목록에 없는 역이면 null.
- */
-fun neighborsOf(all: List<String>, name: String): Pair<String, String>? {
-    val i = all.indexOf(name)
-    if (i < 0 || all.size < 2) return null
-    return all[(i - 1 + all.size) % all.size] to all[(i + 1) % all.size]
-}
 
 /** "오후 5:30" 형태 */
 fun formatClock(millis: Long): String =

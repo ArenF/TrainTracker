@@ -160,7 +160,9 @@ class MapCanvas(
         trains: List<Train> = emptyList(),
 //        추적 모드: focusKey 가 바뀔 때마다 focusStation 위치로 확대 이동한다
         focusStation: String? = null,
-        focusKey: Int = 0
+        focusKey: Int = 0,
+//        포커스한 역을 화면 가운데보다 위로 올리는 양(dp). 하단 시트가 올라올 때 역이 가려지지 않게 한다
+        focusShiftDp: Float = 0f
     ) {
 
         lines.forEach { ln ->
@@ -216,7 +218,7 @@ class MapCanvas(
             val startOffset = offset
             val endOffset = Offset(
                 -(node.x - midX) * density * focusScale,
-                -(node.y - midY) * density * focusScale
+                -(node.y - midY) * density * focusScale - focusShiftDp * density
             )
             animate(0f, 1f, animationSpec = tween(focusDurationMs, easing = FastOutSlowInEasing)) { t, _ ->
                 scale = startScale + (focusScale - startScale) * t

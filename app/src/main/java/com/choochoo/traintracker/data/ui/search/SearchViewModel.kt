@@ -1,26 +1,19 @@
 package com.choochoo.traintracker.data.ui.search
 
-import androidx.lifecycle.ViewModel
-import com.choochoo.traintracker.data.model.StationInfo
-import com.choochoo.traintracker.data.ui.source.DummyStationSource
-import com.choochoo.traintracker.data.ui.source.StationSource
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
 
-class SearchViewModel : ViewModel() {
+class SearchViewModel(application: Application) : AndroidViewModel(application) {
 
-    // TODO(Phase 2): assets JSON(T2)을 읽는 StationSource 구현으로 교체
-    private val source: StationSource = DummyStationSource()
-    private val stations: List<StationInfo> = source.stations()
+    private val names: List<String> = StationCatalogLoader.get(application).names
 
-    //
-    fun filter(query: String): List<StationInfo> = filterStations(stations, query)
+    fun filter(query: String): List<String> = filterStations(names, query)
 
-    /** 키보드 검색 버튼용: 정확히 일치하는 역이 있을 때만 반환 */
-    fun findExact(query: String): String? = stations.map { it.stationName }.firstOrNull { it == query.trim() }
+    fun findExact(query: String): String? = names.firstOrNull { it == query.trim() }
 }
-
-/** 부분 일치. 앞글자가 맞는 역을 위로 올린다. 빈 입력은 빈 목록. */
-fun filterStations(stations: List<StationInfo>, query: String): List<StationInfo> {
+fun filterStations(all: List<String>, query: String): List<String> {
     val q = query.trim()
     if (q.isEmpty()) return emptyList()
-    return stations.filter { it.stationName.contains(q) }.sortedBy { if (it.stationName.startsWith(q)) 0 else 1 }
+    return all.filter { it.contains(q) }.sortedBy { if (it.startsWith(q)) 0 else 1 }
 }

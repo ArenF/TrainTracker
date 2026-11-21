@@ -9,11 +9,12 @@ import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.fragment.app.activityViewModels
+import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
 import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.databinding.SheetStationDetailBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -22,22 +23,24 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.launch
 
 /**
- * 역 상세 하단 시트. 위로 끌어올리면 펼쳐지고, 아래로 내리면 역 이름만 보이게 접힌다.
- * (한 번 더 내리면 닫힌다)
+ * 역 상세 하단 시트. 위로 끌어올리면 펼쳐지고, 아래로 내리면 접히고, 더 내리면 닫힌다.
  *
  * 사용:   StationDetailSheet.show(childFragmentManager, "신도림")
- * 추적:   추적 버튼을 누르면 TrackingViewModel(Activity 범위)에 열차번호와 역 이름을 넘기고 시트를 닫는다.
- *         지도 화면(MainScreen)이 이 요청을 받아 지도 탭으로 돌아가 열차 위치로 확대한다.
+ * 추적:   추적 버튼을 누르면 FragmentResult로 열차번호를 전달한다. (show에 쓴 FragmentManager에서 받는다)
+ *   childFragmentManager.setFragmentResultListener(
+ *       StationDetailSheet.RESULT_TRACK, viewLifecycleOwner
+ *   ) { _, bundle -> val trainNo = bundle.getString(StationDetailSheet.KEY_TRAIN_NO) ... }
  */
 class StationDetailSheet : BottomSheetDialogFragment() {
 
     private var _binding: SheetStationDetailBinding? = null
     private val binding get() = _binding!!
     private val viewModel: StationSheetViewModel by viewModels()
-    private val trackingViewModel: TrackingViewModel by activityViewModels()
+    private val tracking: TrackingViewModel by activityViewModels()
+    private val selection: StationSelectViewModel by activityViewModels()
 
-    private val innerAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
-    private val outerAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
+    private val prevAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
+    private val nextAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -49,32 +52,32 @@ class StationDetailSheet : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.innerList.adapter = innerAdapter
-        binding.outerList.adapter = outerAdapter
+        binding.prevList.adapter = prevAdapter
+        binding.nextList.adapter = nextAdapter
 
         binding.prevButton.setOnClickListener {
-            viewModel.uiState.value.prevStation?.let(viewModel::changeStation)
+            viewModel.uiState.value.prevStation?.let(::moveTo)
         }
         binding.nextButton.setOnClickListener {
-            viewModel.uiState.value.nextStation?.let(viewModel::changeStation)
+            viewModel.uiState.value.nextStation?.let(::moveTo)
         }
+        binding.trackButton.setOnClickListener {
+            val trainNo = viewModel.uiState.value.selectedTrainNo ?: return@setOnClickListener
+            Toast.makeText(requireContext(), "추적모드 : 열차 $trainNo", Toast.LENGTH_SHORT).show()
+            tracking.track(trainNo, viewModel.uiState.value.stationName)
+            dismiss()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect(::render)
             }
         }
-        binding.trackButton.setOnClickListener {
-            val state = viewModel.uiState.value
-            val trainNo = state.selectedTrainNo ?: return@setOnClickListener
-            Toast.makeText(requireContext(), "추적모드 : 열차 $trainNo", Toast.LENGTH_SHORT).show()
-            // 지도 화면에 추적 요청 → 지도 탭으로 돌아가 열차 위치로 확대
-            trackingViewModel.track(trainNo, state.stationName)
-            dismiss()
-        }
     }
 
     override fun onStart() {
         super.onStart()
+        dialog?.window?.setDimAmount(0f)   // 뒤의 지도가 어두워지지 않게
         val sheet = (dialog as? BottomSheetDialog)
             ?.findViewById<FrameLayout>(com.google.android.material.R.id.design_bottom_sheet)
             ?: return
@@ -86,25 +89,33 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** 시트의 역을 바꾸고, 지도도 같은 역으로 따라가게 한다 */
+    private fun moveTo(station: String) {
+        viewModel.changeStation(station)
+        selection.focusOn(station)
+    }
+
     private fun render(state: SheetUiState) = with(binding) {
         titleText.text = state.stationName
         currentStationText.text = state.stationName
         prevButton.text = state.prevStation?.let { "‹ $it" }.orEmpty()
         nextButton.text = state.nextStation?.let { "$it ›" }.orEmpty()
-        clockText.text = "실시간  ·  ${state.updatedAt}  ⟳"
+        prevHeader.text = state.prevStation?.let { "$it 방면" }.orEmpty()
+        nextHeader.text = state.nextStation?.let { "$it 방면" }.orEmpty()
+        clockText.text = if (state.isLoading) "불러오는 중…" else "실시간  ·  ${state.updatedAt}  ⟳"
 
-        innerAdapter.submitList(state.inner)
-        outerAdapter.submitList(state.outer)
-        innerEmpty.isVisible = !state.isLoading && state.inner.isEmpty()
-        outerEmpty.isVisible = !state.isLoading && state.outer.isEmpty()
+        prevAdapter.submitList(state.towardPrev)
+        nextAdapter.submitList(state.towardNext)
+        prevEmpty.isVisible = !state.isLoading && state.towardPrev.isEmpty()
+        nextEmpty.isVisible = !state.isLoading && state.towardNext.isEmpty()
 
         trackButton.isEnabled = state.selectedTrainNo != null
         trackButton.text = state.selectedTrainNo?.let { "$it 열차 추적하기" } ?: "열차를 선택하세요"
     }
 
     override fun onDestroyView() {
-        binding.innerList.adapter = null
-        binding.outerList.adapter = null
+        binding.prevList.adapter = null
+        binding.nextList.adapter = null
         _binding = null
         super.onDestroyView()
     }

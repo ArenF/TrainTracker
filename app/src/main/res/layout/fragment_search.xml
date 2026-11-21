@@ -20,7 +20,7 @@
         android:text="2호선 역 이름을 입력하세요"
         android:textSize="14sp" />
 
-    <EditText
+    <AutoCompleteTextView
         android:id="@+id/searchInput"
         android:layout_width="match_parent"
         android:layout_height="52dp"
