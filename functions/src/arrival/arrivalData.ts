@@ -22,7 +22,7 @@ export async function fetchAndSaveArrivalData() {
     throw new Error("서울시 API 인증키가 없습니다.");
   }
 
-  const url = `http://swopenAPI.seoul.go.kr/api/subway/${apiKey}/xml/realtimeStationArrival/ALL`;
+  const url = `http://swopenAPI.seoul.go.kr/api/subway/${apiKey}/json/realtimeStationArrival/ALL`;
 
   const apiResponse = await fetch(url);
 
