@@ -4,12 +4,14 @@ import type {TrainRow} from "../types/train";
 import {getDatabase} from "firebase-admin/database";
 
 interface SeoulApiResponse {
-  status?: number;
-  code?: string;
-  message?: string;
-  link?: string;
-  developerMessage?: string;
-  total?: number;
+  errorMessage?: {
+    status?: number;
+    code?: string;
+    message?: string;
+    link?: string;
+    developerMessage?: string;
+    total?: number;
+  };
   realtimePositionList?: TrainRow[];
 }
 
@@ -35,8 +37,10 @@ export async function fetchAndSaveTrainData() {
 
   console.log("서울시 API 원본 응답:", result);
 
+  const errorMeta = result.errorMessage;
+
   // 운행 데이터가 없는 경우
-  if (result.code === "INFO-200") {
+  if (errorMeta?.code === "INFO-200") {
     const db = getDatabase();
     const updatedAt = Date.now();
 
@@ -55,9 +59,12 @@ export async function fetchAndSaveTrainData() {
     };
   }
 
-  if ((result.status !== 200) || (result.code !== "INFO-000")) {
+  if (
+    !errorMeta ||
+    (errorMeta.status !== 200) ||
+    (errorMeta.code !== "INFO-000")) {
     throw new Error(
-      result.message ?? "서울시 API 응답 오류"
+      errorMeta?.message ?? "서울시 API 응답 오류"
     );
   }
 
