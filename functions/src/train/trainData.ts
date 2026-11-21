@@ -35,8 +35,6 @@ export async function fetchAndSaveTrainData() {
 
   const result = await apiResponse.json() as SeoulApiResponse;
 
-  console.log("서울시 API 원본 응답:", result);
-
   const errorMeta = result.errorMessage;
 
   // 운행 데이터가 없는 경우
