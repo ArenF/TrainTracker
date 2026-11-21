@@ -13,7 +13,7 @@ export const syncRealtimeTrainData = onSchedule(
 
       console.log("자동 수집 완료:", {
         trainCount: result.trainCount,
-        updatedAt: result.updatedAt,
+        trainUpdatedAt: result.trainUpdatedAt,
       });
     } catch (error) {
       console.error("자동 수집 실패:", error);
