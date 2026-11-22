@@ -6,3 +6,15 @@ export interface TrainRow {
   statnTnm: string;
   recptnDt: string;
 }
+
+export interface SeoulTrainResponse {
+  errorMessage?: {
+    status?: number;
+    code?: string;
+    message?: string;
+    link?: string;
+    developerMessage?: string;
+    total?: number;
+  };
+  realtimePositionList?: TrainRow[];
+}
