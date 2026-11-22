@@ -6,7 +6,7 @@ import {getDatabase} from "firebase-admin/database";
  * 서울시 실시간 열차 데이터를 수집하고 Firebase RTDB에 저장한다.
  */
 export async function fetchAndSaveTrainData() {
-  const apiKey = process.env.SEOUL_API_KEY;
+  const apiKey = process.env.SEOUL_API_KEY_02;
 
   if (!apiKey) {
     throw new Error("서울시 API 인증키가 없습니다.");
@@ -98,7 +98,7 @@ export async function fetchAndSaveTrainData() {
 export const testFetchTrainData = onRequest(
   {
     region: "asia-southeast1",
-    secrets: ["SEOUL_API_KEY"],
+    secrets: ["SEOUL_API_KEY_02"],
   },
   async (_request, response) => {
     try {

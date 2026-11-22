@@ -2,9 +2,10 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 import {fetchAndSaveArrivalData} from "./arrivalData";
 
 export const syncRealtimeArrivalData = onSchedule({
-  schedule: "every 1 minutes",
+  schedule: "*/2 0-1,5-23 * * *",
   region: "asia-southeast1",
-  secrets: ["SEOUL_API_KEY"],
+  timeZone: "Asia/Seoul",
+  secrets: ["SEOUL_API_KEY_01"],
 },
 async () => {
   try {
