@@ -4,9 +4,9 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
@@ -17,12 +17,14 @@ import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
+import com.choochoo.traintracker.data.ui.ScreenMananger
 import com.choochoo.traintracker.data.ui.compose.MainScreen
-import com.choochoo.traintracker.data.ui.detail.DetailFragment
-import com.choochoo.traintracker.data.ui.search.SearchFragment
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+
+
+    private val screenManager by viewModels<ScreenMananger>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val screen = remember { MainScreen(MapCanvas(context)) }
+                val screen = remember { MainScreen(context, screenManager) }
                 screen.Setup()
             }
         }

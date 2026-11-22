@@ -8,7 +8,8 @@
     android:paddingStart="16dp"
     android:paddingTop="8dp"
     android:paddingEnd="16dp"
-    android:paddingBottom="16dp">
+    android:paddingBottom="16dp"
+    android:id="@+id/sheet_station_detail">
 
     <!-- 드래그 핸들 -->
     <View
@@ -202,18 +203,4 @@
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
-
-    <!-- 추적 버튼 -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/trackButton"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="14dp"
-        android:enabled="false"
-        android:text="열차를 선택하세요"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/sheet_button_tint"
-        app:cornerRadius="12dp" />
 </LinearLayout>

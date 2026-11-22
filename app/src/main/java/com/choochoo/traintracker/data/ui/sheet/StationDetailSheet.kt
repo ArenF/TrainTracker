@@ -5,16 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.databinding.SheetStationDetailBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -26,15 +23,12 @@ import kotlinx.coroutines.launch
  * (한 번 더 내리면 닫힌다)
  *
  * 사용:   StationDetailSheet.show(childFragmentManager, "신도림")
- * 추적:   추적 버튼을 누르면 TrackingViewModel(Activity 범위)에 열차번호와 역 이름을 넘기고 시트를 닫는다.
- *         지도 화면(MainScreen)이 이 요청을 받아 지도 탭으로 돌아가 열차 위치로 확대한다.
  */
 class StationDetailSheet : BottomSheetDialogFragment() {
 
     private var _binding: SheetStationDetailBinding? = null
     private val binding get() = _binding!!
     private val viewModel: StationSheetViewModel by viewModels()
-    private val trackingViewModel: TrackingViewModel by activityViewModels()
 
     private val innerAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
     private val outerAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
@@ -63,14 +57,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
                 viewModel.uiState.collect(::render)
             }
         }
-        binding.trackButton.setOnClickListener {
-            val state = viewModel.uiState.value
-            val trainNo = state.selectedTrainNo ?: return@setOnClickListener
-            Toast.makeText(requireContext(), "추적모드 : 열차 $trainNo", Toast.LENGTH_SHORT).show()
-            // 지도 화면에 추적 요청 → 지도 탭으로 돌아가 열차 위치로 확대
-            trackingViewModel.track(trainNo, state.stationName)
-            dismiss()
-        }
     }
 
     override fun onStart() {
@@ -97,9 +83,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         outerAdapter.submitList(state.outer)
         innerEmpty.isVisible = !state.isLoading && state.inner.isEmpty()
         outerEmpty.isVisible = !state.isLoading && state.outer.isEmpty()
-
-        trackButton.isEnabled = state.selectedTrainNo != null
-        trackButton.text = state.selectedTrainNo?.let { "$it 열차 추적하기" } ?: "열차를 선택하세요"
     }
 
     override fun onDestroyView() {
@@ -111,8 +94,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
 
     companion object {
         const val TAG = "StationDetailSheet"
-        const val RESULT_TRACK = "station_sheet_track"
-        const val KEY_TRAIN_NO = "trainNo"
         private const val PEEK_DP = 150
 
         fun show(fm: FragmentManager, stationName: String) {

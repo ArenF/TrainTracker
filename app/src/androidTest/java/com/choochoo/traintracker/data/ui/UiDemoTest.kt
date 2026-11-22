@@ -13,8 +13,6 @@ import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.isEnabled
-import androidx.test.espresso.matcher.ViewMatchers.isNotEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withParent
 import androidx.test.espresso.matcher.ViewMatchers.withText
@@ -67,18 +65,15 @@ class UiDemoTest {
         selectSuggestion("신도림")
         eventually { onView(withId(R.id.arrivalList)).check(matches(isDisplayed())) }
         onView(allOf(withText("신도림"), isDescendantOfA(withId(R.id.toolbar)))).check(matches(isDisplayed()))
-        onView(withId(R.id.trackButton)).check(matches(allOf(isNotEnabled(), withText("열차를 선택하세요"))))
         pause()
 
-        // 5. 열차 2145 선택 → 추적 버튼 활성화
+        // 5. 열차 2145 선택
         onView(row("2145")).perform(click())
-        onView(withId(R.id.trackButton)).check(matches(allOf(isEnabled(), withText("2145 열차 추적하기"))))
         pause()
 
-        // 6. 외선 탭 → 외선 열차 목록, 선택 초기화
+        // 6. 외선 탭 → 외선 열차 목록
         onView(withText("외선")).perform(click())
         onView(withText("2146")).check(matches(isDisplayed()))
-        onView(withId(R.id.trackButton)).check(matches(isNotEnabled()))
         pause()
 
         // 7. 뒤로 가기 → 검색 화면
