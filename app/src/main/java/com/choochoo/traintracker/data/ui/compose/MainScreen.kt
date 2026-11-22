@@ -1,7 +1,6 @@
 package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
-import android.view.View
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,15 +19,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidViewBinding
-import androidx.navigation.fragment.NavHostFragment
 import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
-import com.choochoo.traintracker.R
-import com.choochoo.traintracker.data.ui.SCREEN
-import com.choochoo.traintracker.data.ui.ScreenMananger
+import com.choochoo.traintracker.data.ui.ScreenViewModel
+import com.choochoo.traintracker.data.ui.Tab
 
 class MainScreen(
     val context: Context,
-    val screenManager: ScreenMananger
+    val screenViewModel: ScreenViewModel
 ) {
 
     //    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
@@ -60,18 +57,20 @@ class MainScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
-            if (screenManager.curScreen == SCREEN.MAP) {
-                MapCanvas(context).SubwayMap()
-            }
  //            캔버스 화면
-            AndroidViewBinding(
-                factory = ActivityUiPreviewBinding::inflate,
-                modifier = Modifier.fillMaxSize()
-            ) {
-                val navHost = navHostUiPreview.getFragment<NavHostFragment>()
-                screenManager.navController = navHost.navController
-
-                root.visibility = if (screenManager.curScreen == SCREEN.MAP) View.GONE else View.VISIBLE
+            when (screenViewModel.curTab) {
+                Tab.MAP -> {
+                    MapCanvas(context, screenViewModel).SubwayMap()
+                }
+                Tab.SEARCH -> {
+                    AndroidViewBinding(
+                        factory = ActivityUiPreviewBinding::inflate,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+                else -> {
+                    return@Column
+                }
             }
         }
     }
@@ -87,8 +86,7 @@ class MainScreen(
             unselectedTextColor = NavUnselected
         )
 
-        val curScreen = screenManager.curScreen
-        val navController = screenManager.navController
+        val curTab = screenViewModel.curTab
 
         NavigationBar(
             containerColor = Color.White,
@@ -96,20 +94,19 @@ class MainScreen(
 
         ) {
             NavigationBarItem(
-                selected = curScreen == SCREEN.MAP,
-                onClick = { screenManager.switchTo(SCREEN.MAP) },
+                selected = curTab == Tab.MAP,
+                onClick = {
+                    if (curTab != Tab.MAP)
+                    screenViewModel.showMap()
+                },
                 icon = { Icon(Icons.Filled.Map, contentDescription = "지도") },
                 label = { Text("지도") },
                 colors = navItemColors
             )
             NavigationBarItem(
-                selected = curScreen == SCREEN.SEARCH,
+                selected = curTab == Tab.SEARCH,
                 onClick = {
-                    if (curScreen == SCREEN.SEARCH) {
-                        navController?.popBackStack(R.id.searchFragment, false)
-                    } else {
-                        screenManager.switchTo(SCREEN.SEARCH)
-                    }
+                    screenViewModel.showSearch()
                 },
                 icon = { Icon(Icons.Filled.Search, contentDescription = "검색") },
                 label = { Text("검색") },

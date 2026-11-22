@@ -4,27 +4,29 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.choochoo.traintracker.data.ui.compose.MapCanvas
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
-import com.choochoo.traintracker.data.ui.ScreenMananger
+import com.choochoo.traintracker.data.ui.NavEvent
+import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.compose.MainScreen
+import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
 
-    private val screenManager by viewModels<ScreenMananger>()
+    private val screenViewModel = ScreenViewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val screen = remember { MainScreen(context, screenManager) }
+                val screen = remember { MainScreen(context, screenViewModel) }
                 screen.Setup()
             }
         }
@@ -94,6 +96,18 @@ class MainActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 Log.e("TrainTest", "오류 발생: ${e.message}", e)
+            }
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                screenViewModel.events.collect { e ->
+                    when (e) {
+                        is NavEvent.OpenStationDetail -> {
+                            StationDetailSheet.show(supportFragmentManager, e.stationName)
+                        }
+                    }
+                }
             }
         }
     }

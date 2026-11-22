@@ -37,9 +37,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
-import com.choochoo.traintracker.R
-import com.choochoo.traintracker.data.ui.SCREEN
-import com.choochoo.traintracker.data.ui.ScreenMananger
+import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.compose.settings.MapAnimator
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
@@ -51,7 +49,8 @@ import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 */
 
 class MapCanvas(
-    val context: Context
+    val context: Context,
+    val screenViewModel: ScreenViewModel
 ) {
 
     private val drawingSettings: MapDrawingSettings = MapDrawingSettings(context)
@@ -127,9 +126,7 @@ class MapCanvas(
 
                         if (chosen == null) return@detectTapGestures
 
-                        val fm = (context as? androidx.appcompat.app.AppCompatActivity)?.supportFragmentManager
-                            ?: return@detectTapGestures
-                        StationDetailSheet.show(fm, chosen.name)
+                        screenViewModel.showDetail(stationName = chosen.name)
                     }
                 }
         ) {
