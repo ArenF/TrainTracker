@@ -2,8 +2,8 @@ package com.choochoo.traintracker.data.ui.compose
 
 import android.content.Context
 import android.view.View
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Map
@@ -12,8 +12,10 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,18 +40,26 @@ class MainScreen(
     fun Setup(
         modifier: Modifier = Modifier,
     ) {
-        Column(modifier = modifier.fillMaxSize()) {
-            Box(modifier = Modifier.weight(1f).fillMaxSize()) {
-                SwitchableScreen(modifier)
-                NavFooter()
-            }
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize(),
+            bottomBar = { NavFooter() }
+        ) { innerPadding ->
+            SwitchableScreen(modifier, innerPadding)
         }
     }
 
 
     @Composable
-    private fun SwitchableScreen(modifier:Modifier = Modifier) {
-        Column(modifier.fillMaxSize()) {
+    private fun SwitchableScreen(
+        modifier: Modifier = Modifier,
+        innerPadding: PaddingValues,
+    ) {
+        Column(
+            modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        ) {
             if (screenManager.curScreen == SCREEN.MAP) {
                 MapCanvas(context).SubwayMap()
             }
@@ -82,7 +92,8 @@ class MainScreen(
 
         NavigationBar(
             containerColor = Color.White,
-            windowInsets = WindowInsets(0, 0, 0, 0)
+            windowInsets = WindowInsets(0, 0, 0, 0),
+
         ) {
             NavigationBarItem(
                 selected = curScreen == SCREEN.MAP,
