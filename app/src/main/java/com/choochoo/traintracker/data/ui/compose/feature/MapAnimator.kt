@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.compose.settings
+package com.choochoo.traintracker.data.ui.compose.feature
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -8,6 +8,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 
 /*
     애니메이션 기능 분리.

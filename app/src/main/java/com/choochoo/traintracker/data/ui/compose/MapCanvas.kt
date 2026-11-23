@@ -38,10 +38,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
 import com.choochoo.traintracker.data.ui.ScreenViewModel
-import com.choochoo.traintracker.data.ui.compose.settings.MapAnimator
+import com.choochoo.traintracker.data.ui.compose.feature.MapAnimator
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
-import com.choochoo.traintracker.data.ui.compose.settings.MapTracker
-import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
+import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
 
 /*
     데이터를 2가지로 분리.
