@@ -10,38 +10,60 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
 
-/** S01 검색 뷰: 역 이름 입력 -> 자동완성 -> 역 선택 시 지도 탭에 선택 사실을 알린다 */
+/** S01 검색 뷰: 역 이름 입력 -> 호선 배지가 있는 결과 목록 -> 역 선택 시 지도에 전달 */
 class SearchFragment : Fragment(R.layout.fragment_search) {
 
     private var _binding: FragmentSearchBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SearchViewModel by viewModels()
     private val selection: StationSelectViewModel by activityViewModels()
+    private var selectedLineName: String? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
 
-        val adapter = StationSuggestAdapter(requireContext()) { viewModel.filter(it) }
-        binding.searchInput.setAdapter(adapter)
-        binding.searchInput.threshold = 1
+        val stationAdapter = StationListAdapter(::openDetail)
+        binding.resultList.layoutManager = LinearLayoutManager(requireContext())
+        binding.resultList.adapter = stationAdapter
 
-        // 일치하는 역이 없으면 안내 문구
+        val updateResults: (String) -> Unit = { query ->
+            val results = viewModel.filter(query, selectedLineName)
+            stationAdapter.updateStations(results)
+            binding.resultList.isVisible = results.isNotEmpty()
+            binding.emptyText.isVisible = (query.isNotBlank() || selectedLineName != null) && results.isEmpty()
+        }
+
+        binding.lineFilterButton.text = lineFilterLabel(null)
+        binding.lineFilterButton.setOnClickListener {
+            val options: List<String?> = listOf(null) + viewModel.lineNames
+            val labels = options.map(::lineFilterLabel).toTypedArray()
+            val selectedIndex = options.indexOf(selectedLineName)
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("호선 선택")
+                .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
+                    selectedLineName = options[which]
+                    binding.lineFilterButton.text = lineFilterLabel(selectedLineName)
+                    updateResults(binding.searchInput.text?.toString().orEmpty())
+                    dialog.dismiss()
+                }
+                .setNegativeButton("닫기", null)
+                .show()
+        }
+
         binding.searchInput.doAfterTextChanged { text ->
-            val query = text?.toString().orEmpty()
-            binding.emptyText.isVisible = query.isNotBlank() && viewModel.filter(query).isEmpty()
+            updateResults(text?.toString().orEmpty())
         }
-
-        binding.searchInput.setOnItemClickListener { _, _, position, _ ->
-            adapter.getItem(position)?.let(::openDetail)
-        }
+        updateResults(binding.searchInput.text?.toString().orEmpty())
 
         binding.searchInput.setOnEditorActionListener { v, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                viewModel.findExact(v.text.toString())?.let(::openDetail)
+                viewModel.findExact(v.text.toString(), selectedLineName)?.let(::openDetail)
                 true
             } else {
                 false
@@ -53,6 +75,17 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(binding.searchInput.windowToken, 0)
         selection.select(stationName)   // 지도 화면(MainScreen)이 받아서 이동 + 시트 표시
+    }
+
+    private fun lineFilterLabel(lineName: String?): String = when (lineName) {
+        null -> "전체 호선"
+        else -> when {
+            lineName.toIntOrNull() != null -> "${lineName}호선"
+            lineName == "경의중앙" -> "경의중앙선"
+            lineName == "수인분당" -> "수인분당선"
+            lineName == "신분당" -> "신분당선"
+            else -> lineName
+        }
     }
 
     override fun onDestroyView() {
