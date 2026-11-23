@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalDensity
 import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.compose.settings.MapAnimator
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
+import com.choochoo.traintracker.data.ui.compose.settings.MapTracker
 import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 
 /*
@@ -55,6 +56,7 @@ class MapCanvas(
 
     private val drawingSettings: MapDrawingSettings = MapDrawingSettings(context)
     private val mapAnimator: MapAnimator = MapAnimator(drawingSettings)
+    private val mapTracker: MapTracker = MapTracker()
 
     @Composable
     fun SubwayMap(

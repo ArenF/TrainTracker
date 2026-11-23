@@ -4,9 +4,8 @@ import androidx.compose.runtime.Composable
 
 class MapTracker {
 
-
     @Composable
-    fun trackButton() {
+    fun TrackButton() {
 
     }
 }
