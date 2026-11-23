@@ -19,6 +19,10 @@ data class MapDrawingSettings(
     val context: Context,
 //    노선도 좌표 배율. 역 사이 간격만 넓히고 원·선·글자 크기는 그대로 둔다.
     val mapScale: Float = 2.2f,
+//    타원 비율. x·y 축을 다르게 늘려 원을 타원으로 만든다 (둘 다 1.0 = 정원).
+//    예: X=1.3, Y=1.0 → 가로로 긴 타원 / X=1.0, Y=1.3 → 세로로 긴 타원
+    val ellipseRatioX: Float = 1.3f,
+    val ellipseRatioY: Float = 1.0f,
 //    팬/줌 배율 설정 변수
     val scaleLimit: ClosedFloatingPointRange<Float> = 0.5f..5.0f,
     val movementLimit: ClosedFloatingPointRange<Float> = -2000.0f..2000.0f,
@@ -58,7 +62,9 @@ data class MapDrawingSettings(
 
 ) {
     val route: RouteMap = RouteAdapter().load(context).let { map ->
-        map.copy(nodes = map.nodes.mapValues { (_, n) -> n.copy(x = n.x * mapScale, y = n.y * mapScale) })
+        map.copy(nodes = map.nodes.mapValues { (_, n) ->
+            n.copy(x = n.x * mapScale * ellipseRatioX, y = n.y * mapScale * ellipseRatioY)
+        })
     }
     //    본선 역 이름 (간선 순서 = 외선 진행 방향, 시청 → 을지로입구 → …)
     val ringStationNames: List<String> = route.lines.maxBy { it.edges.size }.edges
@@ -106,20 +112,29 @@ data class MapDrawingSettings(
                 .sorted()
             if (angles.isEmpty()) return@mapValues Offset(0f, 1f)
 
-            var bestAngle = 0f
-            var bestScore = Float.NEGATIVE_INFINITY
-            for (i in angles.indices) {
-                val start = angles[i]
-                val end = if (i + 1 < angles.size) angles[i + 1] else angles[0] + 2 * PI.toFloat()
-                val gap = end - start
-                val mid = start + gap / 2
-                val score = gap + 0.1f * sin(mid)
-                if (score > bestScore) {
-                    bestScore = score
-                    bestAngle = mid
-                }
-            }
-            Offset(cos(bestAngle), sin(bestAngle))
+//            노선도 중심(안쪽)을 향하는 각도
+            val toCenter = routeCenter - Offset(node.x, node.y)
+            val inwardAngle = atan2(toCenter.y, toCenter.x)
+            bestLabelDir(angles, inwardAngle)
         }
+    }
+
+    //    연결선 각도들 사이의 빈 틈새(gap) 중, 안쪽(inwardAngle)을 향하고(cos 항)
+    //    충분히 넓은(gap 항) 쪽을 골라 라벨 방향 단위 벡터로 돌려준다.
+    private fun bestLabelDir(angles: List<Float>, inwardAngle: Float): Offset {
+        var bestAngle = 0f
+        var bestScore = Float.NEGATIVE_INFINITY
+        for (i in angles.indices) {
+            val start = angles[i]
+            val end = if (i + 1 < angles.size) angles[i + 1] else angles[0] + 2 * PI.toFloat()
+            val gap = end - start
+            val mid = start + gap / 2
+            val score = cos(mid - inwardAngle) + 0.2f * gap
+            if (score > bestScore) {
+                bestScore = score
+                bestAngle = mid
+            }
+        }
+        return Offset(cos(bestAngle), sin(bestAngle))
     }
 }

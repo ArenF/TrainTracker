@@ -176,7 +176,7 @@ class MapCanvas(
                 center = Offset(x, y)
             )
 
-//            역 이름: labelDirs 방향으로 원 바깥에 둔다. 글자는 px 로 측정되므로 1/density 로 되돌려 그린다.
+//            역 이름: labelDirs(선이 안 지나가는 안쪽 틈새 방향)로 둔다. 글자는 px 로 측정되므로 1/density 로 되돌려 그린다.
             val dir = drawingSettings.labelDirs[id] ?: Offset(0f, 1f)
             val anchor = Offset(x, y) + dir * (drawingSettings.nodeRadius + drawingSettings.labelGap)
             val label = textMeasurer.measure(name, drawingSettings.labelStyle)
