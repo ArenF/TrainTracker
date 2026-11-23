@@ -38,7 +38,6 @@
             android:layout_height="22dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_line_badge"
-            android:backgroundTint="#00A84D"
             android:gravity="center"
             android:text="2"
             android:textColor="#FFFFFF"
@@ -80,7 +79,6 @@
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:background="@drawable/bg_line_badge"
-                android:backgroundTint="#00A84D"
                 android:gravity="center"
                 android:text="2"
                 android:textColor="#FFFFFF"
@@ -143,20 +141,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingBottom="6dp"
-                android:text="내선순환 방면"
+                android:id="@+id/prevHeader"
+                android:maxLines="1"
                 android:textColor="#4F655D"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/innerList"
+                android:id="@+id/prevList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <TextView
-                android:id="@+id/innerEmpty"
+                android:id="@+id/prevEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
@@ -179,20 +178,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingBottom="6dp"
-                android:text="외선순환 방면"
+                android:id="@+id/nextHeader"
+                android:maxLines="1"
                 android:textColor="#4F655D"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/outerList"
+                android:id="@+id/nextList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <TextView
-                android:id="@+id/outerEmpty"
+                android:id="@+id/nextEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="8dp"

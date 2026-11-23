@@ -32,12 +32,16 @@ import com.choochoo.traintracker.data.repository.TrainRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModelProvider
 import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.R
+import androidx.fragment.app.FragmentActivity
+import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 
 enum class SCREEN {
     COMPOSE, VIEW
@@ -46,6 +50,9 @@ enum class SCREEN {
 //    데모 열차: 발표 시연용. false 로 바꾸면 데모 열차가 사라진다.
 private const val DEMO_TRAIN = true
 private const val DEMO_STEP_MS = 2_000L
+
+//    검색에서 역을 고르면 하단 시트가 올라오므로, 그만큼 역을 화면 위쪽에 둔다 (dp)
+private const val SHEET_FOCUS_SHIFT_DP = 140f
 
 //    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
 private val NavSelected = Color(0xFF00A84D)
@@ -107,13 +114,39 @@ class MainScreen(
         val trackRequest by tracking.request.collectAsState()
         var focusStation by remember { mutableStateOf<String?>(null) }
         var focusKey by remember { mutableIntStateOf(0) }
+        var focusShiftDp by remember { mutableFloatStateOf(0f) }
         LaunchedEffect(trackRequest) {
             val req = trackRequest ?: return@LaunchedEffect
             focusStation = mapTrains.firstOrNull { it.trainNo == req.trainNo }?.statnNm ?: req.stationName
+            focusShiftDp = 0f
             focusKey++
             navController = null
             curScreen = SCREEN.COMPOSE
             tracking.consume()
+        }
+
+//        검색에서 역 선택: 지도 탭으로 이동 -> 그 역으로 확대 -> 지도 위에 상세 시트를 띄운다
+        val selection = remember { ViewModelProvider(activity)[StationSelectViewModel::class.java] }
+        val selectedStation by selection.selected.collectAsState()
+        LaunchedEffect(selectedStation) {
+            val name = selectedStation ?: return@LaunchedEffect
+            focusStation = name
+            focusShiftDp = SHEET_FOCUS_SHIFT_DP
+            focusKey++
+            navController = null
+            curScreen = SCREEN.COMPOSE
+            selection.consume()
+            StationDetailSheet.show((activity as FragmentActivity).supportFragmentManager, name)
+        }
+
+//        시트에서 이전/다음 역 선택: 시트는 유지하고 지도만 그 역으로 이동
+        val focusRequest by selection.focus.collectAsState()
+        LaunchedEffect(focusRequest) {
+            val name = focusRequest ?: return@LaunchedEffect
+            focusStation = name
+            focusShiftDp = SHEET_FOCUS_SHIFT_DP
+            focusKey++
+            selection.consumeFocus()
         }
 
         if (curScreen == SCREEN.VIEW) {
@@ -132,7 +165,8 @@ class MainScreen(
                         Modifier.fillMaxSize(),
                         trains = mapTrains,
                         focusStation = focusStation,
-                        focusKey = focusKey
+                        focusKey = focusKey,
+                        focusShiftDp = focusShiftDp
                     )
                     SCREEN.VIEW -> AndroidViewBinding(
                         ActivityUiPreviewBinding::inflate,

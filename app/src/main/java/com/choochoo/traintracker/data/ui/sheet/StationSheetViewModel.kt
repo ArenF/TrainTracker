@@ -1,13 +1,16 @@
 package com.choochoo.traintracker.data.ui.sheet
 
+import android.app.Application
+import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
+import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
 import com.choochoo.traintracker.data.ui.source.ArrivalSource
-import com.choochoo.traintracker.data.ui.source.DummyArrivalSource
-import com.choochoo.traintracker.data.ui.source.DummyStationSource
-import com.choochoo.traintracker.data.ui.source.StationSource
+import com.choochoo.traintracker.data.ui.source.RealtimeArrivalSource
+import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,29 +20,41 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class StationSheetViewModel(handle: SavedStateHandle) : ViewModel() {
+class StationSheetViewModel(
+    application: Application,
+    handle: SavedStateHandle
+) : AndroidViewModel(application) {
 
-    // TODO(Phase 2): 실제 Repository 어댑터 / assets JSON 구현으로 교체 (이 두 줄만 바꾸면 된다)
-    private val arrivalSource: ArrivalSource = DummyArrivalSource()
-    private val stationSource: StationSource = DummyStationSource()
+    private val catalog = StationCatalogLoader.get(application)
+    private val arrivalSource: ArrivalSource =
+        RealtimeArrivalSource(ArrivalRepository(FirebaseArrivalDao()))
 
-    private val allStations = stationSource.stations().map { it.stationName }
     private val station = MutableStateFlow(handle.get<String>(ARG_STATION).orEmpty())
     private val selectedTrainNo = MutableStateFlow<String?>(null)
 
     val uiState: StateFlow<SheetUiState> = station.flatMapLatest { name ->
+        val prev = catalog.prevOf(name)
+        val next = catalog.nextOf(name)
         combine(arrivalSource.observeArrivals(name), selectedTrainNo) { all, selected ->
-            val inner = all.filter { it.updnLine == 0 }.take(MAX_ROWS)
-            val outer = all.filter { it.updnLine == 1 }.take(MAX_ROWS)
+            val towardPrev = all.filter { prev != null && it.headingTo == prev }.take(MAX_ROWS)
+            val towardNext = all.filter { next != null && it.headingTo == next }.take(MAX_ROWS)
+
+            // 방면이 이전/다음 역과 맞지 않는 열차(지선 등)는 표시하지 않는다. 원인 확인용 로그만 남긴다.
+            val shown = towardPrev.size + towardNext.size
+            if (all.size > shown) {
+                Log.d(TAG, "$name: 방면 불일치 ${all.size - shown}건 -> " +
+                    all.filter { it !in towardPrev && it !in towardNext }
+                        .joinToString { "${it.trainNo}(${it.headingTo.ifEmpty { "?" }})" })
+            }
+
             // 갱신으로 선택한 열차가 사라지면 선택을 해제한다
-            val keep = selected?.takeIf { s -> (inner + outer).any { it.trainNo == s } }
-            val neighbors = neighborsOf(allStations, name)
+            val keep = selected?.takeIf { s -> (towardPrev + towardNext).any { it.trainNo == s } }
             SheetUiState(
                 stationName = name,
-                prevStation = neighbors?.first,
-                nextStation = neighbors?.second,
-                inner = inner.withSelection(keep),
-                outer = outer.withSelection(keep),
+                prevStation = prev,
+                nextStation = next,
+                towardPrev = towardPrev.withSelection(keep),
+                towardNext = towardNext.withSelection(keep),
                 selectedTrainNo = keep,
                 updatedAt = formatClock(System.currentTimeMillis()),
                 isLoading = false
@@ -61,6 +76,7 @@ class StationSheetViewModel(handle: SavedStateHandle) : ViewModel() {
 
     companion object {
         const val ARG_STATION = "stationName"
+        private const val TAG = "StationSheet"
         private const val MAX_ROWS = 3
     }
 }

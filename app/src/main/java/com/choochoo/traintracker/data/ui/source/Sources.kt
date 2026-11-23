@@ -1,22 +1,12 @@
 package com.choochoo.traintracker.data.ui.source
 
-import com.choochoo.traintracker.data.model.StationInfo
 import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
 import kotlinx.coroutines.flow.Flow
 
 /**
- * 검색 뷰가 쓰는 역 목록.
- * Phase 1: DummyStationSource (하드코딩 43개 역)
- * Phase 2: assets 번들 JSON(T2, 역할 4 소유)을 읽는 구현으로 교체
- */
-interface StationSource {
-    fun stations(): List<StationInfo>
-}
-
-/**
- * 상세 뷰가 쓰는 도착 정보.
- * Phase 1: DummyArrivalSource
- * Phase 2: ArrivalRepository(역할 2)를 감싸 ArrivalUiModel로 바꿔주는 어댑터로 교체
+ * 시트가 쓰는 도착 정보.
+ * 구현: RealtimeArrivalSource (ArrivalRepository를 감싸 주기적으로 갱신)
+ * 인터페이스로 둔 이유: 테스트에서 가짜 구현으로 갈아 끼울 수 있게 하려는 것.
  */
 interface ArrivalSource {
     fun observeArrivals(stationName: String): Flow<List<ArrivalUiModel>>

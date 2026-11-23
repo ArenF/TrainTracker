@@ -20,7 +20,7 @@
         android:text="2호선 역 이름을 입력하세요"
         android:textSize="14sp" />
 
-    <EditText
+    <AutoCompleteTextView
         android:id="@+id/searchInput"
         android:layout_width="match_parent"
         android:layout_height="52dp"
@@ -32,12 +32,26 @@
         android:maxLines="1"
         android:paddingHorizontal="14dp" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/lineFilterButton"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_gravity="start"
+        android:layout_marginTop="8dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="40dp"
+        android:text="호선 전체"
+        android:textAllCaps="false" />
+
 <!-- 검색 목록 레이아웃 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/resultList"
         android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_height="0dp" />
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/emptyText"
@@ -45,7 +59,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:gravity="center"
-        android:text="일치하는 역이 없어요\n2호선 역 이름으로 검색해 주세요"
+        android:text="일치하는 역이 없어요\n검색어나 호선을 확인해 주세요"
         android:textSize="15sp"
         android:visibility="gone" />
 

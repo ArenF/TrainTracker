@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  이미 nav_graph가 있다면 아래 두 <fragment> 블록만 기존 그래프에 복사해서 붙인다.
-  (startDestination은 팀 전체 구성에 맞춰 조정 — 하단 탭 구성은 아직 미확정)
--->
+<!-- 기존 상세 화면(DetailFragment)을 지운 뒤의 nav graph. 팀 구성에 맞춰 startDestination은 조정한다. -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:startDestination="@id/searchFragment">
@@ -10,19 +7,5 @@
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.choochoo.traintracker.data.ui.search.SearchFragment"
-        android:label="검색">
-        <action
-            android:id="@+id/action_search_to_detail"
-            app:destination="@id/detailFragment" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/detailFragment"
-        android:name="com.choochoo.traintracker.data.ui.detail.DetailFragment"
-        android:label="상세">
-        <argument
-            android:name="stationName"
-            app:argType="string" />
-        <!-- TODO(경로 B): 추적 모드(역할 4) 화면이 생기면 action_detail_to_tracking 추가 -->
-    </fragment>
+        android:label="검색" />
 </navigation>
