@@ -13,6 +13,7 @@ import com.choochoo.traintracker.data.ui.source.RealtimeArrivalSource
 import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -31,11 +32,13 @@ class StationSheetViewModel(
 
     private val station = MutableStateFlow(handle.get<String>(ARG_STATION).orEmpty())
     private val selectedTrainNo = MutableStateFlow<String?>(null)
+    private val refreshRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     val uiState: StateFlow<SheetUiState> = station.flatMapLatest { name ->
+        val lineNames = catalog.stations.firstOrNull {it.stationName == name}?.lineNames.orEmpty()
         val prev = catalog.prevOf(name)
         val next = catalog.nextOf(name)
-        combine(arrivalSource.observeArrivals(name), selectedTrainNo) { all, selected ->
+        combine(arrivalSource.observeArrivals(name, refreshRequests), selectedTrainNo) { all, selected ->
             val towardPrev = all.filter { prev != null && it.headingTo == prev }.take(MAX_ROWS)
             val towardNext = all.filter { next != null && it.headingTo == next }.take(MAX_ROWS)
 
@@ -51,6 +54,7 @@ class StationSheetViewModel(
             val keep = selected?.takeIf { s -> (towardPrev + towardNext).any { it.trainNo == s } }
             SheetUiState(
                 stationName = name,
+                lineNames = lineNames,
                 prevStation = prev,
                 nextStation = next,
                 towardPrev = towardPrev.withSelection(keep),
@@ -60,7 +64,12 @@ class StationSheetViewModel(
                 isLoading = false
             )
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SheetUiState(station.value))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SheetUiState(station.value,
+        lineNames = catalog.stations
+            .firstOrNull { it.stationName == station.value }
+            ?. lineNames
+            .orEmpty())
+    )
 
     /** 이전/다음 역을 누르면 시트 안에서 역을 바꾼다. 선택은 초기화한다. */
     fun changeStation(name: String) {
@@ -72,6 +81,10 @@ class StationSheetViewModel(
     /** 한 번에 한 열차만 선택. 같은 열차를 다시 누르면 해제 */
     fun toggleTrain(trainNo: String) {
         selectedTrainNo.value = if (selectedTrainNo.value == trainNo) null else trainNo
+    }
+
+    fun refresh() {
+        refreshRequests.tryEmit(Unit)
     }
 
     companion object {

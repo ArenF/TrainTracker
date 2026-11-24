@@ -9,6 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.merge
 
 /**
  * ArrivalRepository(Firebase)를 일정 간격으로 다시 읽어 흘려보낸다.
@@ -22,9 +23,16 @@ class RealtimeArrivalSource(
     private val intervalMs: Long = DEFAULT_INTERVAL_MS
 ) : ArrivalSource {
 
-    override fun observeArrivals(stationName: String): Flow<List<ArrivalUiModel>> = flow {
+    override fun observeArrivals(stationName: String, refreshes: Flow<Unit>): Flow<List<ArrivalUiModel>> = flow {
         var hasData = false
-        while (true) {
+        val ticks = flow {
+            emit(Unit)
+            while (true) {
+                delay(intervalMs)
+                emit(Unit)
+            }
+        }
+        merge(ticks, refreshes).collect {
             val result = try {
                 ArrivalMapper.toUiModels(repository.getArrivals(stationName))
             } catch (e: CancellationException) {
@@ -40,7 +48,6 @@ class RealtimeArrivalSource(
                 emit(emptyList())
                 hasData = true
             }
-            delay(intervalMs)
         }
     }.flowOn(Dispatchers.IO)
 

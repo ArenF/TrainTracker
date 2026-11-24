@@ -8,6 +8,7 @@ import java.util.Locale
 /** 하단 시트가 그려야 할 모든 값. 시트는 이 객체 하나만 보고 그린다. */
 data class SheetUiState(
     val stationName: String,
+    val lineNames: List<String>,
     val prevStation: String? = null,
     val nextStation: String? = null,
     /** 이전 역 방면으로 가는 열차 (왼쪽 카드) */

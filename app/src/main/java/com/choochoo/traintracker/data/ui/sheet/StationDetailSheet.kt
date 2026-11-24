@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.fragment.app.activityViewModels
 import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.data.ui.LineBadgeRenderer
 import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.databinding.SheetStationDetailBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -67,6 +68,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
             tracking.track(trainNo, viewModel.uiState.value.stationName)
             dismiss()
         }
+        binding.clockText.setOnClickListener { viewModel.refresh() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -97,6 +99,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
 
     private fun render(state: SheetUiState) = with(binding) {
         titleText.text = state.stationName
+        LineBadgeRenderer.render(lineBadges, state.lineNames)
         currentStationText.text = state.stationName
         prevButton.text = state.prevStation?.let { "‹ $it" }.orEmpty()
         nextButton.text = state.nextStation?.let { "$it ›" }.orEmpty()
