@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.detail
+package com.choochoo.traintracker.ui.detail
 
 data class ArrivalUiModel(
     val trainNo: String,

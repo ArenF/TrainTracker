@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.compose
+package com.choochoo.traintracker.ui.compose
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -37,11 +37,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModelProvider
-import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
+import com.choochoo.traintracker.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.R
 import androidx.fragment.app.FragmentActivity
-import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
-import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
+import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.sheet.StationDetailSheet
 
 enum class SCREEN {
     COMPOSE, VIEW

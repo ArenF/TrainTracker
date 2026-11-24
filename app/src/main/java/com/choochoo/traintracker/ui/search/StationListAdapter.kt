@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.search
+package com.choochoo.traintracker.ui.search
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,7 +7,8 @@ import android.widget.TextView
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.choochoo.traintracker.data.model.StationInfo
-import com.choochoo.traintracker.data.ui.LineBadgeRenderer
+import com.choochoo.traintracker.ui.LineBadgeRenderer
+import com.choochoo.traintracker.R
 
 
 class StationListAdapter (

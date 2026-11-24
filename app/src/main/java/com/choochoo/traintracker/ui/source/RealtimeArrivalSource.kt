@@ -1,8 +1,9 @@
-package com.choochoo.traintracker.data.ui.source
+package com.choochoo.traintracker.ui.source
 
 import android.util.Log
 import com.choochoo.traintracker.data.repository.ArrivalRepository
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.mapper.ArrivalMapper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

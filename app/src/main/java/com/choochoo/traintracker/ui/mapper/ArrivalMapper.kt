@@ -1,8 +1,8 @@
-package com.choochoo.traintracker.data.ui.source
+package com.choochoo.traintracker.ui.mapper
 
 import com.choochoo.traintracker.data.model.Arrival
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
-import com.choochoo.traintracker.data.ui.detail.formatEta
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.detail.formatEta
 
 /**
  * Firebase의 Arrival을 화면용 ArrivalUiModel로 바꾼다. (순수 함수라 테스트가 가능하다)

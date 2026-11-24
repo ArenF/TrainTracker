@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui
+package com.choochoo.traintracker.ui
 
 import android.view.View
 import android.widget.ImageButton

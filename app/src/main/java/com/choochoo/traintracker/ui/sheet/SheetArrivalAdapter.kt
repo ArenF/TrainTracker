@@ -1,11 +1,11 @@
-package com.choochoo.traintracker.data.ui.sheet
+package com.choochoo.traintracker.ui.sheet
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
 import com.choochoo.traintracker.databinding.ItemSheetArrivalBinding
 
 private val SheetDiff = object : DiffUtil.ItemCallback<ArrivalUiModel>() {

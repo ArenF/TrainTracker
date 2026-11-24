@@ -1,9 +1,9 @@
-package com.choochoo.traintracker.data.ui.search
+package com.choochoo.traintracker.ui.search
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import com.choochoo.traintracker.data.model.StationInfo
-import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
+import com.choochoo.traintracker.data.station.StationCatalogLoader
 
 class SearchViewModel(application: Application) : AndroidViewModel(application) {
 

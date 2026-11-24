@@ -11,13 +11,13 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.choochoo.traintracker.data.ui.compose.MapCanvas
+import com.choochoo.traintracker.ui.compose.MapCanvas
 import androidx.lifecycle.lifecycleScope
 import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
-import com.choochoo.traintracker.data.ui.compose.MainScreen
+import com.choochoo.traintracker.ui.compose.MainScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {

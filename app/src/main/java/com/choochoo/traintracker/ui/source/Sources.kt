@@ -1,6 +1,6 @@
-package com.choochoo.traintracker.data.ui.source
+package com.choochoo.traintracker.ui.source
 
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 

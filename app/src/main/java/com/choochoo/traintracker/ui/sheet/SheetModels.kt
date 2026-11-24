@@ -1,6 +1,6 @@
-package com.choochoo.traintracker.data.ui.sheet
+package com.choochoo.traintracker.ui.sheet
 
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

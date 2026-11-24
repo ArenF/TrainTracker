@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.search
+package com.choochoo.traintracker.ui.search
 
 import android.content.Context
 import android.os.Bundle

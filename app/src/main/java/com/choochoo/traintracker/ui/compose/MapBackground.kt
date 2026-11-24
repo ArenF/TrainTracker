@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.compose
+package com.choochoo.traintracker.ui.compose
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset

@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.sheet
+package com.choochoo.traintracker.ui.sheet
 
 import android.app.Application
 import android.util.Log
@@ -7,10 +7,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
-import com.choochoo.traintracker.data.ui.detail.ArrivalUiModel
-import com.choochoo.traintracker.data.ui.source.ArrivalSource
-import com.choochoo.traintracker.data.ui.source.RealtimeArrivalSource
-import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
+import com.choochoo.traintracker.ui.detail.ArrivalUiModel
+import com.choochoo.traintracker.ui.source.ArrivalSource
+import com.choochoo.traintracker.ui.source.RealtimeArrivalSource
+import com.choochoo.traintracker.data.station.StationCatalogLoader
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.MutableSharedFlow
