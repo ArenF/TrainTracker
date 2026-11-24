@@ -1,26 +1,31 @@
 package com.choochoo.traintracker.data.ui.search
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import com.choochoo.traintracker.data.model.StationInfo
-import com.choochoo.traintracker.data.ui.source.DummyStationSource
-import com.choochoo.traintracker.data.ui.source.StationSource
+import com.choochoo.traintracker.data.ui.source.StationCatalogLoader
 
-class SearchViewModel : ViewModel() {
+class SearchViewModel(application: Application) : AndroidViewModel(application) {
 
-    // TODO(Phase 2): assets JSON(T2)을 읽는 StationSource 구현으로 교체
-    private val source: StationSource = DummyStationSource()
-    private val stations: List<StationInfo> = source.stations()
+    private val stations: List<StationInfo> = StationCatalogLoader.get(application).stations
+    private val seoulMetroLines = (1..9).map { it.toString() } + listOf("우이신설선", "신림선")
+    val lineNames: List<String> = (seoulMetroLines + stations.flatMap { it.lineNames }
+        .distinct()
+        .sortedWith(compareBy<String> { it.toIntOrNull() ?: Int.MAX_VALUE }.thenBy { it }))
+        .distinct()
 
-    //
-    fun filter(query: String): List<StationInfo> = filterStations(stations, query)
+    fun filter(query: String, lineName: String? = null): List<StationInfo> =
+        filterStations(stations, query, lineName)
 
-    /** 키보드 검색 버튼용: 정확히 일치하는 역이 있을 때만 반환 */
-    fun findExact(query: String): String? = stations.map { it.stationName }.firstOrNull { it == query.trim() }
+    fun findExact(query: String, lineName: String? = null): String? =
+        filter(query, lineName).firstOrNull { it.stationName == query.trim() }?.stationName
 }
-
-/** 부분 일치. 앞글자가 맞는 역을 위로 올린다. 빈 입력은 빈 목록. */
-fun filterStations(stations: List<StationInfo>, query: String): List<StationInfo> {
+fun filterStations(all: List<StationInfo>, query: String, lineName: String? = null): List<StationInfo> {
     val q = query.trim()
-    if (q.isEmpty()) return emptyList()
-    return stations.filter { it.stationName.contains(q) }.sortedBy { if (it.stationName.startsWith(q)) 0 else 1 }
+    return all.filter { station ->
+        (lineName == null || lineName in station.lineNames) &&
+            (q.isEmpty() || station.stationName.contains(q))
+    }.let { matches ->
+        if (q.isEmpty()) matches else matches.sortedBy { if (it.stationName.startsWith(q)) 0 else 1 }
+    }
 }

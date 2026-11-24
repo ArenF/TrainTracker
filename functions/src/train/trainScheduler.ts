@@ -3,9 +3,10 @@ import {fetchAndSaveTrainData} from "./trainData";
 
 export const syncRealtimeTrainData = onSchedule(
   {
-    schedule: "every 1 minutes",
+    schedule: "*/2 0-1,5-23 * * *",
     region: "asia-southeast1",
-    secrets: ["SEOUL_API_KEY"],
+    timeZone: "Asia/Seoul",
+    secrets: ["SEOUL_API_KEY_02"],
   },
   async () => {
     try {
@@ -13,7 +14,7 @@ export const syncRealtimeTrainData = onSchedule(
 
       console.log("자동 수집 완료:", {
         trainCount: result.trainCount,
-        updatedAt: result.updatedAt,
+        trainUpdatedAt: result.trainUpdatedAt,
       });
     } catch (error) {
       console.error("자동 수집 실패:", error);

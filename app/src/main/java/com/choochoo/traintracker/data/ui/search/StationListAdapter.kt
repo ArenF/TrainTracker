@@ -11,28 +11,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.data.model.StationInfo
 
-/**
- * 1. 자동완성 필터를 거친 역 목록을 만든다.
- * 2-1. 받아온 목록을 각 역 이름을 기획한 화면 구성에 맞게 행에 넣는다.
- * 2-2. 행 클릭시 클릭한 해당 역 이름을 onStationClick으로 전달한다.
- * 3. 각 행들을 요청받으면 RecyclerView 가 목록으로 배치하여 화면에 보여진다.
- */
 
-
-// 클릭 콜백 함수를 생성자로 전달받아서 저장
 class StationListAdapter (
     private val onStationClick: (String) -> Unit
 ): RecyclerView.Adapter<StationListAdapter.StationViewHolder>() {
-    // 표시할 역 정보 목록
     private val stations = mutableListOf<StationInfo>()
 
-    // item_search_station 레이아웃에 stationName 뷰와 lineBadges 뷰 찾
+
     class StationViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val stationName: TextView = itemView.findViewById(R.id.stationName)
         val lineBadges: LinearLayout = itemView.findViewById(R.id.lineBadges)
     }
 
-    // ViewHolder 객체 생성
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -72,7 +62,6 @@ class StationListAdapter (
                 val color = ContextCompat.getColor(context, badgeColor(lineName))
                 backgroundTintList = ColorStateList.valueOf(color)
             }
-
 
 
             // 배지 추가

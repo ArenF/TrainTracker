@@ -1,30 +1,18 @@
-
 import {onRequest} from "firebase-functions/v2/https";
-import type {TrainRow} from "../types/train";
+import type {SeoulTrainResponse} from "../types/train";
 import {getDatabase} from "firebase-admin/database";
-
-interface SeoulApiResponse {
-  errorMessage?: {
-    status?: number;
-    code?: string;
-    message?: string;
-    link?: string;
-    developerMessage?: string;
-    total?: number;
-  };
-  realtimePositionList?: TrainRow[];
-}
 
 /**
  * 서울시 실시간 열차 데이터를 수집하고 Firebase RTDB에 저장한다.
  */
 export async function fetchAndSaveTrainData() {
-  const apiKey = process.env.SEOUL_API_KEY;
+  const apiKey = process.env.SEOUL_API_KEY_02;
 
   if (!apiKey) {
     throw new Error("서울시 API 인증키가 없습니다.");
   }
 
+  // 2호선 열차 데이터만 API를 가져온다
   const url = `http://swopenAPI.seoul.go.kr/api/subway/${apiKey}/json/realtimePosition/0/50/2호선`;
 
   const apiResponse = await fetch(url);
@@ -33,18 +21,18 @@ export async function fetchAndSaveTrainData() {
     throw new Error("서울시 API 요청에 실패했습니다.");
   }
 
-  const result = await apiResponse.json() as SeoulApiResponse;
+  const result = await apiResponse.json() as SeoulTrainResponse;
 
   const errorMeta = result.errorMessage;
 
   // 운행 데이터가 없는 경우
   if (errorMeta?.code === "INFO-200") {
     const db = getDatabase();
-    const updatedAt = Date.now();
+    const trainUpdatedAt = Date.now();
 
     await db.ref().update({
       "trains": [],
-      "metadata/updatedAt": updatedAt,
+      "metadata/trainUpdatedAt": trainUpdatedAt,
       "metadata/trainCount": 0,
     });
 
@@ -53,14 +41,15 @@ export async function fetchAndSaveTrainData() {
     return {
       trains: [],
       trainCount: 0,
-      updatedAt,
+      trainUpdatedAt,
     };
   }
 
   if (
     !errorMeta ||
-    (errorMeta.status !== 200) ||
-    (errorMeta.code !== "INFO-000")) {
+    errorMeta.status !== 200 ||
+    errorMeta.code !== "INFO-000"
+  ) {
     throw new Error(
       errorMeta?.message ?? "서울시 API 응답 오류"
     );
@@ -73,7 +62,7 @@ export async function fetchAndSaveTrainData() {
   // 데이터 가공
   const rows = result.realtimePositionList;
 
-  const trains = rows.map((row) => {
+  const trains= rows.map((row) => {
     return {
       trainNo: row.trainNo,
       statnNm: row.statnNm,
@@ -87,12 +76,12 @@ export async function fetchAndSaveTrainData() {
   // RTDB 저장
   const db = getDatabase();
 
-  const updatedAt = Date.now();
+  const trainUpdatedAt = Date.now();
   const trainCount = trains.length;
 
   await db.ref().update({
     trains,
-    "metadata/updatedAt": updatedAt,
+    "metadata/trainUpdatedAt": trainUpdatedAt,
     "metadata/trainCount": trainCount,
   });
 
@@ -101,7 +90,7 @@ export async function fetchAndSaveTrainData() {
   return {
     trains,
     trainCount,
-    updatedAt,
+    trainUpdatedAt,
   };
 }
 
@@ -109,7 +98,7 @@ export async function fetchAndSaveTrainData() {
 export const testFetchTrainData = onRequest(
   {
     region: "asia-southeast1",
-    secrets: ["SEOUL_API_KEY"],
+    secrets: ["SEOUL_API_KEY_02"],
   },
   async (_request, response) => {
     try {
