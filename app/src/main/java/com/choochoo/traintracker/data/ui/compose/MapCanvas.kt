@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
-import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.compose.feature.MapAnimator
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
@@ -50,7 +49,8 @@ import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
 
 class MapCanvas(
     val context: Context,
-    val screenViewModel: ScreenViewModel
+//    역 탭 시 역 이름을 넘긴다 (StationSelectViewModel.select 로 연결)
+    val onStationClick: (String) -> Unit
 ) {
 
     private val drawingSettings: MapDrawingSettings = MapDrawingSettings(context)
@@ -127,7 +127,7 @@ class MapCanvas(
 
                         if (chosen == null) return@detectTapGestures
 
-                        screenViewModel.showDetail(stationName = chosen.name)
+                        onStationClick(chosen.name)
                     }
                 }
         ) {

@@ -25,7 +25,8 @@ import com.choochoo.traintracker.data.ui.Tab
 
 class MainScreen(
     val context: Context,
-    val screenViewModel: ScreenViewModel
+    val screenViewModel: ScreenViewModel,
+    val onStationClick: (String) -> Unit
 ) {
 
     //    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
@@ -60,7 +61,7 @@ class MainScreen(
  //            캔버스 화면
             when (screenViewModel.curTab) {
                 Tab.MAP -> {
-                    MapCanvas(context, screenViewModel).SubwayMap()
+                    MapCanvas(context, onStationClick).SubwayMap()
                 }
                 Tab.SEARCH -> {
                     AndroidViewBinding(

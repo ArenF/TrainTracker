@@ -11,19 +11,26 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
 import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.compose.MainScreen
+import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
 
     private val screenViewModel = ScreenViewModel()
+//    검색 화면·지도·시트가 함께 쓰는 역 선택 (Activity 범위, Fragment 에서는 activityViewModels)
+    private val selection: StationSelectViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -34,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val screen = remember { MainScreen(context, screenViewModel) }
+                val screen = remember { MainScreen(context, screenViewModel) { selection.select(it) } }
                 screen.Setup()
             }
         }
@@ -94,6 +101,18 @@ class MainActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 Log.e("TrainTest", "오류 발생: ${e.message}", e)
+            }
+        }
+
+//        역 선택(지도 탭·검색 결과): 지도 탭으로 전환 -> 상세 시트 표시
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                selection.selected.collect { name ->
+                    name ?: return@collect
+                    screenViewModel.showMap()
+                    StationDetailSheet.show(supportFragmentManager, name)
+                    selection.consume()
+                }
             }
         }
     }
