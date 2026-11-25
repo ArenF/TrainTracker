@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.compose
+package com.choochoo.traintracker.ui.compose
 
 import android.content.Context
 import androidx.compose.foundation.Canvas

@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.source
+package com.choochoo.traintracker.data.station
 
 import android.content.Context
 import com.choochoo.traintracker.data.model.StationInfo

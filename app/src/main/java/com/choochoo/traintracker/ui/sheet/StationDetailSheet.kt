@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.sheet
+package com.choochoo.traintracker.ui.sheet
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,8 +14,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.fragment.app.activityViewModels
-import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
-import com.choochoo.traintracker.data.ui.tracking.TrackingViewModel
+import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.LineBadgeRenderer
+import com.choochoo.traintracker.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.databinding.SheetStationDetailBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -67,6 +68,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
             tracking.track(trainNo, viewModel.uiState.value.stationName)
             dismiss()
         }
+        binding.clockText.setOnClickListener { viewModel.refresh() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -97,6 +99,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
 
     private fun render(state: SheetUiState) = with(binding) {
         titleText.text = state.stationName
+        LineBadgeRenderer.render(lineBadges, state.lineNames)
         currentStationText.text = state.stationName
         prevButton.text = state.prevStation?.let { "‹ $it" }.orEmpty()
         nextButton.text = state.nextStation?.let { "$it ›" }.orEmpty()

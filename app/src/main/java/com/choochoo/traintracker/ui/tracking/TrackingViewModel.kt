@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.tracking
+package com.choochoo.traintracker.ui.tracking
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

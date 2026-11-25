@@ -33,16 +33,13 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+        <LinearLayout
+            android:id="@+id/lineBadges"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:background="@drawable/bg_line_badge"
-            android:gravity="center"
-            android:text="2"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
     </LinearLayout>
 
     <!-- 이전 역 · 현재 역 · 다음 역 -->
@@ -76,16 +73,6 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:background="@drawable/bg_line_badge"
-                android:gravity="center"
-                android:text="2"
-                android:textColor="#FFFFFF"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
                 android:id="@+id/currentStationText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -117,6 +104,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="2dp"
         android:layout_marginTop="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
+        android:contentDescription="도착 정보 새로고침"
         android:textColor="#6B8279"
         android:textSize="12.5sp" />
 
