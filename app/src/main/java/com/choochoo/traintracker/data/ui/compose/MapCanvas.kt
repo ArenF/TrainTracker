@@ -30,14 +30,12 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsSubway
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
 import com.choochoo.traintracker.data.ui.compose.feature.MapAnimator
+import com.choochoo.traintracker.data.ui.compose.feature.drawTrains
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
 
@@ -71,9 +69,8 @@ class MapCanvas(
         var offset by remember { mutableStateOf(Offset.Zero) }
         val textMeasurer = rememberTextMeasurer(cacheSize = 64)
         val trainIcon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
-//        열차 파장 위상 (애니메이션 기능은 MapAnimator 담당)
-        val trainPhase = mapAnimator.rememberRipplePhase(label = "trainPhase")
-        val arrivalPhase = mapAnimator.rememberRipplePhase(label = "arrivalPhase")
+//        열차 파장 위상 (애니메이션 기능은 MapAnimator 담당). 값은 Canvas 그리기 블록 안에서 읽는다
+        val ripple = mapAnimator.rememberRipplePhase()
 
 //        노선도 경계·중심은 route 기준 상수라 MapDrawingSettings 에서 가져온다
         val midX = drawingSettings.routeCenter.x
@@ -152,7 +149,7 @@ class MapCanvas(
                         colorMap = drawingSettings.colorMap,
                         textMeasurer = textMeasurer
                     )
-                    drawTrains(trains, trainIcon, trainPhase, textMeasurer)
+                    drawTrains(trains, trainIcon, ripple.trainPhase, textMeasurer, drawingSettings)
                 }
             }
         }
@@ -191,56 +188,6 @@ class MapCanvas(
                     dir.x * w / 2f - w / 2f,
                     dir.y * h / 2f - h / 2f
                 ))
-            }
-        }
-    }
-
-    fun DrawScope.drawTrains(trains: List<Train>, icon: Painter, phase: Float, textMeasurer: TextMeasurer) {
-//        같은 역에 있는 열차는 상태·방향과 상관없이 역 점 위 한 자리에 묶는다. 값 = 그 역의 열차 수
-        val groups: Map<Offset, Int> = trains
-            .mapNotNull { drawingSettings.trainStationId(it) }
-            .groupingBy { it }
-            .eachCount()
-            .mapNotNull { (id, count) -> drawingSettings.route.nodes[id]?.let { Offset(it.x, it.y) to count } }
-            .toMap()
-        val positions = groups.keys
-
-//        1) 파장 먼저 전부: 반 박자 어긋난 원 두 개가 커지면서 점점 투명해진다
-        for (p in positions) {
-            for (shift in floatArrayOf(0f, 0.5f)) {
-                val f = (phase + shift) % 1f
-                drawCircle(
-                    color = drawingSettings.rippleColor.copy(alpha = 0.35f * (1f - f)),
-                    radius = drawingSettings.trainBadgeRadius + (drawingSettings.rippleMaxRadius - drawingSettings.trainBadgeRadius) * f,
-                    center = p
-                )
-            }
-        }
-
-//        2) 아이콘은 파장 위에
-        for (p in positions) {
-            drawCircle(Color.White, radius = drawingSettings.trainBadgeRadius + 2f, center = p)
-            drawCircle(drawingSettings.trainColor, radius = drawingSettings.trainBadgeRadius, center = p)
-            translate(p.x - drawingSettings.trainIconSize / 2f, p.y - drawingSettings.trainIconSize / 2f) {
-                with(icon) {
-                    draw(Size(drawingSettings.trainIconSize, drawingSettings.trainIconSize), colorFilter = ColorFilter.tint(Color.White))
-                }
-            }
-        }
-
-//        3) 2대 이상 겹친 자리는 오른쪽 위에 숫자 배지
-        val pxToDp = 1f / density
-        for ((p, count) in groups) {
-            if (count < 2) continue
-            val c = p + Offset(drawingSettings.trainBadgeRadius * 0.8f, -drawingSettings.trainBadgeRadius * 0.8f)
-            drawCircle(Color.White, radius = drawingSettings.countBadgeRadius + 1.5f, center = c)
-            drawCircle(drawingSettings.countBadgeColor, radius = drawingSettings.countBadgeRadius, center = c)
-            val text = textMeasurer.measure(count.toString(), drawingSettings.countTextStyle)
-            withTransform({
-                translate(c.x, c.y)
-                scale(pxToDp, pxToDp, pivot = Offset.Zero)
-            }) {
-                drawText(text, topLeft = Offset(-text.size.width / 2f, -text.size.height / 2f))
             }
         }
     }
