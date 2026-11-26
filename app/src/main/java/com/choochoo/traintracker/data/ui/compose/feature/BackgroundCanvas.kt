@@ -10,46 +10,21 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
-import com.choochoo.traintracker.data.ui.compose.BLOCK_OFFSET
-import com.choochoo.traintracker.data.ui.compose.BLOCK_SIZE
-import com.choochoo.traintracker.data.ui.compose.CHUNK
-import com.choochoo.traintracker.data.ui.compose.HORIZONTAL_ROADS
-import com.choochoo.traintracker.data.ui.compose.MAP_COLORS
-import com.choochoo.traintracker.data.ui.compose.MAX_TILES_PER_AXIS
-import com.choochoo.traintracker.data.ui.compose.THIN_ROAD_MIN_TILE_PX
-import com.choochoo.traintracker.data.ui.compose.TILE
-import com.choochoo.traintracker.data.ui.compose.VERTICAL_ROADS
-import com.choochoo.traintracker.data.ui.compose.drawMapBackground
-import com.choochoo.traintracker.data.ui.compose.patternOf
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
-import com.choochoo.traintracker.data.ui.compose.tileSizePx
-import kotlin.div
+import kotlin.collections.getValue
 import kotlin.math.floor
-import kotlin.unaryMinus
 
 
-private val TILE = 25.0f
-private val VERTICAL_ROADS = 25.0f
-private val THIN_ROAD_MIN_TILE_PX = 25.0f
-private val MAX_TILES_PER_AXIS = 25.0f
-private val MAP_COLORS = Color.White
-private val HORIZONTAL_ROADS = 25.0f
-private val CHUNK = 12
-private val BLOCK_SIZE = 25.0f
-private val BLOCK_OFFSET = 12.0f
 
 class BackgroundCanvas(
     val settings: MapDrawingSettings
 ) {
+
+    val constants: BackgroundConstants = BackgroundConstants()
 
     @Composable
     fun Background(
@@ -61,20 +36,20 @@ class BackgroundCanvas(
         Canvas(
             modifier = modifier.fillMaxSize()
         ) {
-            val k = scale * density
+            val viewScale = scale * density
             val midX = settings.routeCenter.x
             val midY = settings.routeCenter.y
             val center = Offset(size.width / 2f, size.height / 2f)
             val visibleRect = Rect(
-                left = (-center.x - offset.x) / k + midX,
-                right = (size.width - center.x - offset.x) / k + midX,
-                top = (-center.y - offset.y) / k + midY,
-                bottom = (size.height - center.y - offset.y) / k + midY
+                left = (-center.x - offset.x) / viewScale + midX,
+                right = (size.width - center.x - offset.x) / viewScale + midX,
+                top = (-center.y - offset.y) / viewScale + midY,
+                bottom = (size.height - center.y - offset.y) / viewScale + midY
             )
 
             drawMapBackground(
                 visible = visibleRect,
-                tilePx = tileSizePx(k)
+                tilePx = constants.tileSizePx(viewScale)
             )
             drawEdges(settings.route.lines, settings.route.nodes)
             drawNodes()
@@ -82,6 +57,18 @@ class BackgroundCanvas(
     }
 
     private fun DrawScope.drawMapBackground(visible: Rect, tilePx: Float) {
+
+        val MAP_COLORS = constants.MAP_COLORS
+        val TILE = constants.TILE
+        val MAX_TILES_PER_AXIS = constants.MAX_TILES_PER_AXIS
+        val CHUNK = constants.CHUNK
+        val THIN_ROAD_MIN_TILE_PX = constants.THIN_ROAD_MIN_TILE_PX
+        val BLOCK_OFFSET = constants.BLOCK_OFFSET
+        val BLOCK_SIZE = constants.BLOCK_SIZE
+
+        val VERTICAL_ROADS = constants.VERTICAL_ROADS
+        val HORIZONTAL_ROADS = constants.HORIZONTAL_ROADS
+
         drawRect(MAP_COLORS.getValue('0'), topLeft = visible.topLeft, size = visible.size)
 
         val firstCol = floor(visible.left / TILE).toInt()
@@ -92,9 +79,13 @@ class BackgroundCanvas(
 
         val showThin = tilePx >= THIN_ROAD_MIN_TILE_PX
 
-        for (chunkY in firstRow.floorDiv(CHUNK)..lastRow.floorDiv(CHUNK)) {
-            for (chunkX in firstCol.floorDiv(CHUNK)..lastCol.floorDiv(CHUNK)) {
-                val pattern = patternOf(chunkX, chunkY)
+        for (chunkY in firstRow.floorDiv(CHUNK)..lastRow.floorDiv(
+            CHUNK
+        )) {
+            for (chunkX in firstCol.floorDiv(CHUNK)..lastCol.floorDiv(
+                CHUNK
+            )) {
+                val pattern = constants.patternOf(chunkX, chunkY)
                 for (localRow in 0 until CHUNK) {
                     for (localCol in 0 until CHUNK) {
                         val color = MAP_COLORS[pattern[localRow][localCol]] ?: continue
