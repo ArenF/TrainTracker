@@ -10,6 +10,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.route.Line
@@ -21,43 +23,51 @@ import kotlin.math.floor
 
 
 class BackgroundCanvas(
-    val settings: MapDrawingSettings
+    val settings: MapDrawingSettings,
 ) {
 
     val constants: BackgroundConstants = BackgroundConstants()
 
     @Composable
     fun Background(
-        scale: Float,
-        density:Float,
-        offset: Offset,
+        state: MapCanvasState,
+        density: Float,
         modifier: Modifier = Modifier,
     ) {
         Canvas(
-            modifier = modifier.fillMaxSize()
+            modifier = modifier
+                .fillMaxSize()
         ) {
-            val viewScale = scale * density
+            val viewScale = state.scale * density
             val midX = settings.routeCenter.x
             val midY = settings.routeCenter.y
             val center = Offset(size.width / 2f, size.height / 2f)
             val visibleRect = Rect(
-                left = (-center.x - offset.x) / viewScale + midX,
-                right = (size.width - center.x - offset.x) / viewScale + midX,
-                top = (-center.y - offset.y) / viewScale + midY,
-                bottom = (size.height - center.y - offset.y) / viewScale + midY
+                left = (-center.x - state.offset.x) / viewScale + midX,
+                right = (size.width - center.x - state.offset.x) / viewScale + midX,
+                top = (-center.y - state.offset.y) / viewScale + midY,
+                bottom = (size.height - center.y - state.offset.y) / viewScale + midY
             )
 
-            drawMapBackground(
-                visible = visibleRect,
-                tilePx = constants.tileSizePx(viewScale)
-            )
-            drawEdges(settings.route.lines, settings.route.nodes)
-            drawNodes()
+            scale(
+                density, pivot = Offset.Zero
+            ) {
+                translate(
+                    left = center.x / density - midX,
+                    top = center.y / density - midY
+                ) {
+                    drawMapBackground(
+                        visible = visibleRect,
+                        tilePx = constants.tileSizePx(viewScale)
+                    )
+                    drawEdges(settings.route.lines, settings.route.nodes)
+                    drawNodes()
+                }
+            }
         }
     }
 
     private fun DrawScope.drawMapBackground(visible: Rect, tilePx: Float) {
-
         val MAP_COLORS = constants.MAP_COLORS
         val TILE = constants.TILE
         val MAX_TILES_PER_AXIS = constants.MAX_TILES_PER_AXIS
@@ -65,17 +75,16 @@ class BackgroundCanvas(
         val THIN_ROAD_MIN_TILE_PX = constants.THIN_ROAD_MIN_TILE_PX
         val BLOCK_OFFSET = constants.BLOCK_OFFSET
         val BLOCK_SIZE = constants.BLOCK_SIZE
-
         val VERTICAL_ROADS = constants.VERTICAL_ROADS
         val HORIZONTAL_ROADS = constants.HORIZONTAL_ROADS
-
-        drawRect(MAP_COLORS.getValue('0'), topLeft = visible.topLeft, size = visible.size)
 
         val firstCol = floor(visible.left / TILE).toInt()
         val lastCol = floor(visible.right / TILE).toInt()
         val firstRow = floor(visible.top / TILE).toInt()
         val lastRow = floor(visible.bottom / TILE).toInt()
         if (lastCol - firstCol > MAX_TILES_PER_AXIS || lastRow - firstRow > MAX_TILES_PER_AXIS) return
+
+        drawRect(MAP_COLORS.getValue('0'), topLeft = visible.topLeft, size = visible.size)
 
         val showThin = tilePx >= THIN_ROAD_MIN_TILE_PX
 
@@ -125,15 +134,11 @@ class BackgroundCanvas(
     fun DrawScope.drawNodes() {
         val (nodes, _) = settings.route
         val nodeList = nodes.values.toList()
-
         val colorMap = settings.colorMap
-
         val textMeasurer = settings.textMeasurer
-
         val labelDirs = settings.labelDirs
         val labelGap = settings.labelGap
         val labelStyle = settings.labelStyle
-
         val nodeRadius = settings.nodeRadius
         val nodeBorder = settings.nodeBorder
 

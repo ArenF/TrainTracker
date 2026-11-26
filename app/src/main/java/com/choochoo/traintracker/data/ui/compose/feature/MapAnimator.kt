@@ -6,18 +6,25 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DirectionsSubway
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
@@ -46,6 +53,35 @@ class MapAnimator(
         val train = transition.animateFloat(0f, 1f, spec, label = "trainPhase")
         val arrival = transition.animateFloat(0f, 1f, spec, label = "arrivalPhase")
         return remember { RipplePhase(train, arrival) }
+    }
+
+    /*
+        열차 레이어. BackgroundCanvas.Background 와 같은 꼴 — 배경 위에 겹치는 Canvas 로,
+        같은 density·중심 보정 변환 안에서 drawTrains 를 그린다. 팬/줌은 바깥 Box 의 graphicsLayer 가 함께 적용한다.
+    */
+    @Composable
+    fun Trains(
+        density: Float,
+        trains: List<Train>,
+        phase: Float,
+        modifier: Modifier = Modifier,
+    ) {
+        val icon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
+        Canvas(
+            modifier = modifier.fillMaxSize()
+        ) {
+            val midX = settings.routeCenter.x
+            val midY = settings.routeCenter.y
+            val center = Offset(size.width / 2f, size.height / 2f)
+            scale(density, pivot = Offset.Zero) {
+                translate(
+                    left = center.x / density - midX,
+                    top = center.y / density - midY
+                ) {
+                    drawTrains(trains, phase, icon)
+                }
+            }
+        }
     }
 
     /*
