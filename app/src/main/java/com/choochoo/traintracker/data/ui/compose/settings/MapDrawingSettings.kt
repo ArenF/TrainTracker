@@ -3,8 +3,13 @@ package com.choochoo.traintracker.data.ui.compose.settings
 import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.route.RouteAdapter
@@ -79,6 +84,21 @@ data class MapDrawingSettings(
             ln.edges.flatMap { setOf(it.first, it.second) }.forEach { ed -> put(ed, ln.color) }
         }
     }
+
+    //    텍스트 측정기. composition 없이 context 로 한 번 만들어 둔다 (열차 수 배지 측정용)
+    val textMeasurer: TextMeasurer = TextMeasurer(
+        createFontFamilyResolver(context),
+        Density(
+            context.resources.displayMetrics.density,
+            context.resources.configuration.fontScale
+        ),
+        LayoutDirection.Ltr,
+    )
+
+    //    열차 수(2,3,…) 배지 텍스트. 값이 몇 안 되니 측정 결과를 캐시한다
+    private val countLabels = mutableMapOf<Int, TextLayoutResult>()
+    fun countLabel(count: Int): TextLayoutResult =
+        countLabels.getOrPut(count) { textMeasurer.measure(count.toString(), countTextStyle) }
 
     //    노선도 전체 경계 (한 번만 계산해 팬/줌·화면 계산에서 재사용)
     val routeCenter: Offset = run {

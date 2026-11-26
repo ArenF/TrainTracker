@@ -35,7 +35,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
 import com.choochoo.traintracker.data.ui.compose.feature.MapAnimator
-import com.choochoo.traintracker.data.ui.compose.feature.drawTrains
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
 
@@ -149,7 +148,7 @@ class MapCanvas(
                         colorMap = drawingSettings.colorMap,
                         textMeasurer = textMeasurer
                     )
-                    drawTrains(trains, trainIcon, ripple.trainPhase, textMeasurer, drawingSettings)
+                    with(mapAnimator) { drawTrains(trains, ripple.trainPhase, trainIcon) }
                 }
             }
         }
