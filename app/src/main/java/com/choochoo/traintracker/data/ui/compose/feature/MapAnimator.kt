@@ -45,7 +45,7 @@ class MapAnimator(
         )
         val train = transition.animateFloat(0f, 1f, spec, label = "trainPhase")
         val arrival = transition.animateFloat(0f, 1f, spec, label = "arrivalPhase")
-        return remember(train, arrival) { RipplePhase(train, arrival) }
+        return remember { RipplePhase(train, arrival) }
     }
 
     /*

@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
+import com.choochoo.traintracker.data.ui.compose.feature.BackgroundCanvas
 import com.choochoo.traintracker.data.ui.compose.feature.MapAnimator
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import com.choochoo.traintracker.data.ui.compose.feature.MapTracker
@@ -53,6 +54,7 @@ class MapCanvas(
     private val drawingSettings: MapDrawingSettings = MapDrawingSettings(context)
     private val mapAnimator: MapAnimator = MapAnimator(drawingSettings)
     private val mapTracker: MapTracker = MapTracker()
+    private val backgroundCanvas: BackgroundCanvas = BackgroundCanvas(drawingSettings)
 
     @Composable
     fun SubwayMap(
@@ -141,72 +143,11 @@ class MapCanvas(
                     left = center.x / density - midX,
                     top = center.y / density - midY
                 ) {
-                    drawMapBackground(visible, tileSizePx(k))
-                    drawEdges(lines, nodes)
-                    drawNodes(
-                        nodes.map { (_, node) -> node },
-                        colorMap = drawingSettings.colorMap,
-                        textMeasurer = textMeasurer
-                    )
+                    backgroundCanvas.Background(scale, density, offset, modifier)
                     with(mapAnimator) { drawTrains(trains, ripple.trainPhase, trainIcon) }
                 }
             }
         }
     }
 
-    fun DrawScope.drawNodes(nodes:List<Node>, colorMap:Map<String, Color>, textMeasurer: TextMeasurer) {
-        for ((id, name, x, y) in nodes) {
-
-            val color: Color = colorMap[id] ?: Color.Green
-//            외원
-            drawCircle(
-                color = color,
-                radius = drawingSettings.nodeRadius,
-                center = Offset(x, y)
-            )
-//            내원
-            drawCircle(
-                color = Color.White,
-                radius = drawingSettings.nodeRadius - drawingSettings.nodeBorder,
-                center = Offset(x, y)
-            )
-
-//            역 이름: labelDirs(선이 안 지나가는 안쪽 틈새 방향)로 둔다. 글자는 px 로 측정되므로 1/density 로 되돌려 그린다.
-            val dir = drawingSettings.labelDirs[id] ?: Offset(0f, 1f)
-            val anchor = Offset(x, y) + dir * (drawingSettings.nodeRadius + drawingSettings.labelGap)
-            val label = textMeasurer.measure(name, drawingSettings.labelStyle)
-            val w = label.size.width.toFloat()
-            val h = label.size.height.toFloat()
-            val pxToDp = 1f / density
-            withTransform({
-                translate(anchor.x, anchor.y)
-                scale(pxToDp, pxToDp, pivot = Offset.Zero)
-            }) {
-//                글자 상자의 가장자리가 anchor 에 닿도록 방향만큼 밀어낸다
-                drawText(label, topLeft = Offset(
-                    dir.x * w / 2f - w / 2f,
-                    dir.y * h / 2f - h / 2f
-                ))
-            }
-        }
-    }
-
-    fun DrawScope.drawEdges(lines:List<Line>, nodes:Map<String, Node>) {
-        for ((_, _, color, edges) in lines) {
-            for ((first, second) in edges) {
-                val a = nodes[first]
-                val b = nodes[second]
-
-                if (a != null && b != null) {
-                    drawLine(
-                        color = color,
-                        start = Offset(a.x, a.y),
-                        end = Offset(b.x, b.y),
-                        strokeWidth = drawingSettings.lineStroke,
-                        cap = StrokeCap.Round
-                    )
-                }
-            }
-        }
-    }
 }
