@@ -20,13 +20,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.model.Train
+import com.choochoo.traintracker.data.ui.compose.etc.DisplayCalc
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 
 /*
@@ -37,6 +37,7 @@ class AnimatorCanvas(
     private val settings: MapDrawingSettings,
 ) {
     private val rippleDurationMs = settings.rippleDurationMs
+    private val calc = DisplayCalc(settings)
 
 //    파장 위상: rippleDurationMs 주기로 0f → 1f 를 무한 반복한다
 //    값(Float)이 아니라 State 를 담아 돌려주므로, 읽는 쪽(Canvas 그리기 블록)에서만 다시 그려진다
@@ -70,14 +71,8 @@ class AnimatorCanvas(
         Canvas(
             modifier = modifier.fillMaxSize()
         ) {
-            val midX = settings.routeCenter.x
-            val midY = settings.routeCenter.y
-            val center = Offset(size.width / 2f, size.height / 2f)
-            scale(density, pivot = Offset.Zero) {
-                translate(
-                    left = center.x / density - midX,
-                    top = center.y / density - midY
-                ) {
+            with(calc) {
+                inMapSpace(density) {
                     drawTrains(trains, phase, icon)
                 }
             }

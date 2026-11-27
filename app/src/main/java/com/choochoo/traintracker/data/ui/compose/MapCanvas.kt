@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import com.choochoo.traintracker.data.ui.compose.etc.DisplayCalc
 import com.choochoo.traintracker.data.ui.compose.feature.AnimatorCanvas
 import com.choochoo.traintracker.data.ui.compose.feature.BackgroundCanvas
 import com.choochoo.traintracker.data.ui.compose.settings.MapCanvasState
@@ -41,6 +43,7 @@ class MapCanvas(
 
     private val backgroundCanvas: BackgroundCanvas = BackgroundCanvas(drawingSettings)
     private val animatorCanvas: AnimatorCanvas = AnimatorCanvas(drawingSettings)
+    private val calc = DisplayCalc(drawingSettings)
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @Composable
@@ -91,19 +94,24 @@ class MapCanvas(
 //                dp -> px: node 값은 px 라 density 로 나눈 뒤 노선도 중심을 더해 map 좌표로 바꾼다.
                     .pointerInput(Unit) {
                         detectTapGestures { tapOffset ->
-                            val center = Offset(size.width / 2f, size.height / 2f)
-                            val mapPoint = Offset(
-                                (tapOffset.x - center.x) / density + drawingSettings.routeCenter.x,
-                                (tapOffset.y - center.y) / density + drawingSettings.routeCenter.y
+                            val mapPoint = calc.localToMap(
+                                tapOffset, density, size
                             )
 
                             val chosen = drawingSettings.route.nodes.values.reversed().find {
-                                (mapPoint - Offset(it.x, it.y)).getDistance() <= (drawingSettings.nodeRadius * 1.5)
+                                (mapPoint - Offset(it.x, it.y)).getDistance() <= (drawingSettings.nodeRadius * 3.0)
                             }
 
                             if (chosen == null) return@detectTapGestures
 
                             onStationClick(chosen.name)
+                            canvasState.move(
+                                1.5f,
+                                Offset(
+                                    chosen.x.dp.toPx(),
+                                    chosen.y.dp.toPx()
+                                )
+                            )
                         }
                     },
                 contentAlignment = Alignment.Center
@@ -119,5 +127,4 @@ class MapCanvas(
             }
         }
     }
-
 }

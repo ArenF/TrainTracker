@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
+import com.choochoo.traintracker.data.ui.compose.etc.DisplayCalc
 import com.choochoo.traintracker.data.ui.compose.settings.MapCanvasState
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import kotlin.collections.getValue
@@ -27,6 +28,7 @@ class BackgroundCanvas(
     val settings: MapDrawingSettings,
 ) {
 
+    val calc = DisplayCalc(settings)
     val constants: BackgroundConstants = BackgroundConstants()
 
     @Composable
@@ -44,19 +46,24 @@ class BackgroundCanvas(
             val midY = settings.routeCenter.y
             val center = Offset(size.width / 2f, size.height / 2f)
             val visibleRect = Rect(
-                left = (-center.x - state.offset.x) / viewScale + midX,
-                right = (size.width - center.x - state.offset.x) / viewScale + midX,
-                top = (-center.y - state.offset.y) / viewScale + midY,
-                bottom = (size.height - center.y - state.offset.y) / viewScale + midY
+                topLeft = calc.screenToMap(
+                    screen = Offset.Zero,
+                    scale = state.scale,
+                    offset = state.offset,
+                    density = density,
+                    size = size
+                ),
+                bottomRight = calc.screenToMap(
+                    screen = Offset(size.width, size.height),
+                    scale = state.scale,
+                    offset = state.offset,
+                    density = density,
+                    size = size
+                )
             )
 
-            scale(
-                density, pivot = Offset.Zero
-            ) {
-                translate(
-                    left = center.x / density - midX,
-                    top = center.y / density - midY
-                ) {
+            with (calc) {
+                inMapSpace(density) {
                     drawMapBackground(
                         visible = visibleRect,
                         tilePx = constants.tileSizePx(viewScale)

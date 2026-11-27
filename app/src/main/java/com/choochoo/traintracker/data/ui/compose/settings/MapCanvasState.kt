@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import com.choochoo.traintracker.data.ui.compose.etc.DisplayCalc
 
 /*
     Canvas 팬·줌 상태 홀더.
@@ -18,6 +19,8 @@ import androidx.compose.ui.geometry.Offset
 class MapCanvasState(
     private val settings: MapDrawingSettings,
 ) {
+    private val calc = DisplayCalc(settings)
+
 //    scale = 확대 비율, offset = 이동 Position. 상태는 transform 으로만 바꾼다
     var scale by mutableFloatStateOf(1f)
         private set
@@ -29,18 +32,22 @@ class MapCanvasState(
     fun transform(zoomChange: Float, panChange: Offset, density: Float) {
         scale = (scale * zoomChange).coerceIn(settings.scaleLimit)
 
-//        scale 이 커질수록 이동 가능한 거리도 넓어지므로 매번 다시 계산한다.
-        val maxX = settings.routeHalfExtent.x * density * scale
-        val maxY = settings.routeHalfExtent.y * density * scale
-
-        offset = Offset(
-            (offset.x + panChange.x).coerceIn(-maxX, maxX),
-            (offset.y + panChange.y).coerceIn(-maxY, maxY),
+        offset = calc.clampOffset(
+            offset = offset + panChange,
+            scale = scale,
+            density = density,
         )
     }
 
+    fun move(scale: Float, moveTo: Offset) {
+        this.scale = scale
+        this.offset = moveTo
+    }
+
     fun reset() {
-        scale = 1.0f
-        offset = Offset.Zero
+        move(
+            1.0f,
+            Offset.Zero
+        )
     }
 }

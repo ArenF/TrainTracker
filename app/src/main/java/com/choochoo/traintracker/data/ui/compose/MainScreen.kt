@@ -22,6 +22,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
@@ -65,7 +66,10 @@ class MainScreen(
  //            캔버스 화면
             when (screenViewModel.curTab) {
                 Tab.MAP -> {
-                    MapCanvas(context, onStationClick).SubwayMap()
+                    val mapCanvas = remember { MapCanvas(context, onStationClick) }
+                    mapCanvas.SubwayMap(
+                        modifier = modifier
+                    )
                 }
                 Tab.SEARCH -> {
                     AndroidViewBinding(
