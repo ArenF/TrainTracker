@@ -1,6 +1,8 @@
 package com.choochoo.traintracker.data.ui.compose
 
+import android.annotation.SuppressLint
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,12 +18,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
 import com.choochoo.traintracker.data.ui.ScreenViewModel
 import com.choochoo.traintracker.data.ui.Tab
+import com.choochoo.traintracker.data.ui.compose.feature.ResetScaleButton
 
 class MainScreen(
     val context: Context,
@@ -34,29 +41,26 @@ class MainScreen(
     private val NavIndicator = Color(0xFFE4F6EC)
     private val NavUnselected = Color(0xFF6E847C)
 
+    @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @Composable
     fun Setup(
         modifier: Modifier = Modifier,
     ) {
         Scaffold(
-            modifier = Modifier
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             bottomBar = { NavFooter() }
-        ) { innerPadding ->
-            SwitchableScreen(modifier, innerPadding)
+        ) { _ ->
+            SwitchableScreen(modifier)
         }
     }
 
 
     @Composable
     private fun SwitchableScreen(
-        modifier: Modifier = Modifier,
-        innerPadding: PaddingValues,
+        modifier: Modifier = Modifier
     ) {
         Column(
-            modifier
-                .padding(innerPadding)
-                .fillMaxSize()
+            modifier = modifier.fillMaxSize()
         ) {
  //            캔버스 화면
             when (screenViewModel.curTab) {

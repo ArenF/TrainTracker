@@ -1,4 +1,4 @@
-package com.choochoo.traintracker.data.ui.compose.feature
+package com.choochoo.traintracker.data.ui.compose.settings
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
-import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 
 /*
     Canvas 팬·줌 상태 홀더.
@@ -38,5 +37,10 @@ class MapCanvasState(
             (offset.x + panChange.x).coerceIn(-maxX, maxX),
             (offset.y + panChange.y).coerceIn(-maxY, maxY),
         )
+    }
+
+    fun reset() {
+        scale = 1.0f
+        offset = Offset.Zero
     }
 }

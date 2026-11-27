@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
+import com.choochoo.traintracker.data.ui.compose.settings.MapCanvasState
 import com.choochoo.traintracker.data.ui.compose.settings.MapDrawingSettings
 import kotlin.collections.getValue
 import kotlin.math.floor
