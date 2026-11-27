@@ -6,6 +6,6 @@
 
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.choochoo.traintracker.data.ui.search.SearchFragment"
+        android:name="com.choochoo.traintracker.ui.search.SearchFragment"
         android:label="검색" />
 </navigation>

@@ -19,10 +19,10 @@ import com.choochoo.traintracker.data.dao.FirebaseArrivalDao
 import com.choochoo.traintracker.data.dao.FirebaseTrainDao
 import com.choochoo.traintracker.data.repository.ArrivalRepository
 import com.choochoo.traintracker.data.repository.TrainRepository
-import com.choochoo.traintracker.data.ui.ScreenViewModel
-import com.choochoo.traintracker.data.ui.compose.MainScreen
-import com.choochoo.traintracker.data.ui.search.StationSelectViewModel
-import com.choochoo.traintracker.data.ui.sheet.StationDetailSheet
+import com.choochoo.traintracker.ui.ScreenViewModel
+import com.choochoo.traintracker.ui.compose.MainScreen
+import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.sheet.StationDetailSheet
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
