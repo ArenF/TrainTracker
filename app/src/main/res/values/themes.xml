@@ -6,7 +6,7 @@
     </style>
 
     <style name="Theme.TrainTracker" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#FFFFFF</item>
+        <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/train_tracker_splash</item>
         <item name="postSplashScreenTheme">@style/Base.Theme.TrainTracker</item>
     </style>

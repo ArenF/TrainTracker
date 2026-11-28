@@ -10,6 +10,11 @@ import com.choochoo.traintracker.R
 /** 호선 이름 목록을 같은 스타일의 배지로 컨테이너에 표시한다. */
 object LineBadgeRenderer {
 
+    fun colorForLineName(context: android.content.Context, lineName: String?): Int {
+        val colorResource = lineName?.let(::badgeColor) ?: android.R.color.darker_gray
+        return ContextCompat.getColor(context, colorResource)
+    }
+
     fun render(container: LinearLayout, lineNames: List<String>) {
         if (container.tag == lineNames) return
         container.tag = lineNames.toList()
@@ -28,7 +33,7 @@ object LineBadgeRenderer {
                     (4 * density).toInt()
                 )
                 setBackgroundResource(R.drawable.bg_line_badge)
-                val color = ContextCompat.getColor(context, badgeColor(lineName))
+                val color = colorForLineName(context, lineName)
                 backgroundTintList = ColorStateList.valueOf(color)
             }
 

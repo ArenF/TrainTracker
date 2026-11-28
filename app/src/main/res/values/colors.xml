@@ -3,6 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- 앱 UI 색상 -->
+    <color name="divider">#DDDDDD</color>
+    <color name="text_primary">#17302A</color>
+    <color name="text_secondary">#6B8279</color>
+    <color name="text_muted">#4F655D</color>
+    <color name="text_navy">#173A52</color>
+    <color name="error">#E5484D</color>
+    <color name="sheet_border">#D5DCD8</color>
+    <color name="arrival_highlight">#E4F6EC</color>
+    <color name="sheet_handle">#C4CCC8</color>
+    <color name="search_border">#00A84D</color>
+    <color name="station_badge_background">#E8F5E9</color>
+    <color name="icon_neutral">#787878</color>
+    <color name="favorite_star">#F3DC01</color>
+    <color name="button_disabled">#C9D4CF</color>
+
 <!--  지하철 호선 색상  -->
     <color name="line_1">#0052A4</color>
     <color name="line_2">#00A84D</color>

@@ -29,17 +29,29 @@
             android:id="@+id/titleText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#17302A"
+            android:textColor="@color/text_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
         <LinearLayout
             android:id="@+id/lineBadges"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal" />
+
+        <ImageButton
+            android:id="@+id/favoriteStationButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src = "@drawable/ic_star_outline"
+            android:contentDescription="즐겨찾기" />
+
     </LinearLayout>
 
     <!-- 이전 역 · 현재 역 · 다음 역 -->
@@ -61,7 +73,7 @@
             android:focusable="true"
             android:gravity="center"
             android:maxLines="1"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="13sp" />
 
         <LinearLayout
@@ -78,7 +90,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:maxLines="1"
-                android:textColor="#173A52"
+                android:textColor="@color/text_navy"
                 android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -93,7 +105,7 @@
             android:focusable="true"
             android:gravity="center"
             android:maxLines="1"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -108,7 +120,7 @@
         android:focusable="true"
         android:background="?attr/selectableItemBackground"
         android:contentDescription="도착 정보 새로고침"
-        android:textColor="#6B8279"
+        android:textColor="@color/text_secondary"
         android:textSize="12.5sp" />
 
     <!-- 방면별 도착 카드 2개 -->
@@ -134,7 +146,7 @@
                 android:paddingBottom="6dp"
                 android:id="@+id/prevHeader"
                 android:maxLines="1"
-                android:textColor="#4F655D"
+                android:textColor="@color/text_muted"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -151,7 +163,7 @@
                 android:layout_height="wrap_content"
                 android:padding="8dp"
                 android:text="도착 예정 열차가 없어요"
-                android:textColor="#6B8279"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -171,7 +183,7 @@
                 android:paddingBottom="6dp"
                 android:id="@+id/nextHeader"
                 android:maxLines="1"
-                android:textColor="#4F655D"
+                android:textColor="@color/text_muted"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -188,7 +200,7 @@
                 android:layout_height="wrap_content"
                 android:padding="8dp"
                 android:text="도착 예정 열차가 없어요"
-                android:textColor="#6B8279"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -202,9 +214,8 @@
         android:layout_marginTop="14dp"
         android:enabled="false"
         android:text="열차를 선택하세요"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:backgroundTint="@color/sheet_button_tint"
         app:cornerRadius="12dp" />
 </LinearLayout>

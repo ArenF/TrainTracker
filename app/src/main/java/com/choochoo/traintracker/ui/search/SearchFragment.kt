@@ -10,10 +10,15 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
+import com.choochoo.traintracker.ui.settings.SettingsViewModel
+import kotlinx.coroutines.launch
 
 /** S01 검색 뷰: 역 이름 입력 -> 호선 배지가 있는 결과 목록 -> 역 선택 시 지도에 전달 */
 class SearchFragment : Fragment(R.layout.fragment_search) {
@@ -23,23 +28,40 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private val viewModel: SearchViewModel by viewModels()
     private val selection: StationSelectViewModel by activityViewModels()
     private var selectedLineName: String? = null
+    private val favorites: SettingsViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
 
-        val stationAdapter = StationListAdapter(::openDetail)
+        val stationListAdapter = StationListAdapter(
+            ::openDetail,
+            onFavoriteClick = { stationName ->
+                favorites.favoriteSave(stationName)
+            }
+        )
+
+        val favoriteListAdapter = FavoriteStationAdapter(::openDetail)
+
+        binding.favoriteList.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.HORIZONTAL,
+            false
+        )
+        binding.favoriteList.adapter = favoriteListAdapter
+
         binding.resultList.layoutManager = LinearLayoutManager(requireContext())
-        binding.resultList.adapter = stationAdapter
+        binding.resultList.adapter = stationListAdapter
+
 
         val updateResults: (String) -> Unit = { query ->
             val results = viewModel.filter(query, selectedLineName)
-            stationAdapter.updateStations(results)
+            stationListAdapter.updateStations(results)
             binding.resultList.isVisible = results.isNotEmpty()
             binding.emptyText.isVisible = (query.isNotBlank() || selectedLineName != null) && results.isEmpty()
         }
 
-        binding.lineFilterButton.text = lineFilterLabel(null)
+        binding.lineFilterButton.contentDescription = lineFilterLabel(null)
         binding.lineFilterButton.setOnClickListener {
             val options: List<String?> = listOf(null) + viewModel.lineNames
             val labels = options.map(::lineFilterLabel).toTypedArray()
@@ -48,7 +70,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 .setTitle("호선 선택")
                 .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
                     selectedLineName = options[which]
-                    binding.lineFilterButton.text = lineFilterLabel(selectedLineName)
+                    binding.lineFilterButton.contentDescription = lineFilterLabel(selectedLineName)
                     updateResults(binding.searchInput.text?.toString().orEmpty())
                     dialog.dismiss()
                 }
@@ -67,6 +89,15 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 true
             } else {
                 false
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                favorites.favoriteStations.collect { favoriteStations ->
+                    stationListAdapter.updateFavorites(favoriteStations)
+                    favoriteListAdapter.updateFavoriteStations(favoriteStations)
+                }
             }
         }
     }

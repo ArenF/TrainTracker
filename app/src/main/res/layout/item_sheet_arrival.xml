@@ -2,7 +2,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_sheet_row"
     android:gravity="center_vertical"
     android:minHeight="48dp"
     android:orientation="horizontal"
@@ -22,7 +21,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="#17302A"
+            android:textColor="@color/text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -30,7 +29,7 @@
             android:id="@+id/trainNo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#6B8279"
+            android:textColor="@color/text_secondary"
             android:textSize="10.5sp" />
     </LinearLayout>
 
@@ -39,7 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
-        android:textColor="#E5484D"
+        android:textColor="@color/error"
         android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>

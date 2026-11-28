@@ -1,5 +1,6 @@
 package com.choochoo.traintracker.ui.sheet
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.core.os.bundleOf
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.viewModels
@@ -14,13 +16,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.fragment.app.activityViewModels
+import com.choochoo.traintracker.R
 import com.choochoo.traintracker.ui.search.StationSelectViewModel
 import com.choochoo.traintracker.ui.LineBadgeRenderer
 import com.choochoo.traintracker.ui.tracking.TrackingViewModel
 import com.choochoo.traintracker.databinding.SheetStationDetailBinding
+import com.choochoo.traintracker.ui.settings.SettingsViewModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -39,9 +44,10 @@ class StationDetailSheet : BottomSheetDialogFragment() {
     private val viewModel: StationSheetViewModel by viewModels()
     private val tracking: TrackingViewModel by activityViewModels()
     private val selection: StationSelectViewModel by activityViewModels()
-
     private val prevAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
     private val nextAdapter = SheetArrivalAdapter { viewModel.toggleTrain(it.trainNo) }
+    private val favorites: SettingsViewModel by activityViewModels()
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -68,13 +74,37 @@ class StationDetailSheet : BottomSheetDialogFragment() {
             tracking.track(trainNo, viewModel.uiState.value.stationName)
             dismiss()
         }
-        binding.clockText.setOnClickListener { viewModel.refresh() }
+        binding.favoriteStationButton.setOnClickListener {
+            favorites.favoriteSave(viewModel.uiState.value.stationName)
+        }
+        binding.clockText.setOnClickListener {
+            viewModel.refresh()
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect(::render)
             }
         }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                combine(
+                    favorites.favoriteStations,
+                    viewModel.uiState
+                ) { stations, state ->
+                    state.stationName in stations
+                }.collect{isFavorite ->
+                    binding.favoriteStationButton.setImageResource(
+                        if (isFavorite) {
+                            R.drawable.ic_star_filled
+                        } else {
+                            R.drawable.ic_star_outline
+                        }
+                    )
+                }
+            }
+        }
+
     }
 
     override fun onStart() {
@@ -98,6 +128,10 @@ class StationDetailSheet : BottomSheetDialogFragment() {
     }
 
     private fun render(state: SheetUiState) = with(binding) {
+        val stationLineColor = LineBadgeRenderer.colorForLineName(
+            requireContext(),
+            state.lineNames.firstOrNull()
+        )
         titleText.text = state.stationName
         LineBadgeRenderer.render(lineBadges, state.lineNames)
         currentStationText.text = state.stationName
@@ -107,12 +141,24 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         nextHeader.text = state.nextStation?.let { "$it 방면" }.orEmpty()
         clockText.text = if (state.isLoading) "불러오는 중…" else "실시간  ·  ${state.updatedAt}  ⟳"
 
+        prevAdapter.setStationLineColor(stationLineColor)
+        nextAdapter.setStationLineColor(stationLineColor)
         prevAdapter.submitList(state.towardPrev)
         nextAdapter.submitList(state.towardNext)
         prevEmpty.isVisible = !state.isLoading && state.towardPrev.isEmpty()
         nextEmpty.isVisible = !state.isLoading && state.towardNext.isEmpty()
 
         trackButton.isEnabled = state.selectedTrainNo != null
+        trackButton.backgroundTintList = ColorStateList(
+            arrayOf(
+                intArrayOf(-android.R.attr.state_enabled),
+                intArrayOf(android.R.attr.state_enabled)
+            ),
+            intArrayOf(
+                ContextCompat.getColor(requireContext(), R.color.button_disabled),
+                stationLineColor
+            )
+        )
         trackButton.text = state.selectedTrainNo?.let { "$it 열차 추적하기" } ?: "열차를 선택하세요"
     }
 
