@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import com.choochoo.traintracker.data.model.Train
@@ -84,36 +85,37 @@ class MapCanvas(
                     .fillMaxSize()
                     .clipToBounds()
                     .transformable(transformState)
-                    .graphicsLayer(
+//                    graphicsLayer가 처음 화면을 생성할 때의 데이터를 좌표를 직접 변경함.
+//                    pointerInput 앞에 두면 변환된 코드가 기존 설정 데이터와 섞여 몇몇 역이 인식이 안됨. 현재는 뒤로 배치하는 것으로 해결.
+                    .pointerInput(Unit) {
+                        detectTapGestures { tapOffset ->
+                            val mapPoint = calc.screenToMap(
+                                screen = tapOffset,
+                                scale = canvasState.scale,
+                                offset = canvasState.offset,
+                                density = density,
+                                size = size
+                            )
+
+                            val chosen = drawingSettings.route.nodes.values.reversed()
+                                .map { it to (mapPoint - Offset(it.x, it.y)).getDistance() }
+                                .filter { it.second <= drawingSettings.nodeRadius * 2 }
+                                .minByOrNull { it.second }?.first
+                                ?: return@detectTapGestures
+
+                            onStationClick(chosen.name)
+                            canvasState.focusOn(
+                                point = Offset(chosen.x, chosen.y),
+                                scale = 2.0f,
+                                density = density
+                            )
+                        }
+                    }.graphicsLayer(
                         scaleX = canvasState.scale,
                         scaleY = canvasState.scale,
                         translationX = canvasState.offset.x,
                         translationY = canvasState.offset.y,
-                    )
-//                graphicsLayer 안쪽(자식)이라 tapOffset 은 팬/줌이 되돌려진 콘텐츠 좌표로 들어온다.
-//                dp -> px: node 값은 px 라 density 로 나눈 뒤 노선도 중심을 더해 map 좌표로 바꾼다.
-                    .pointerInput(Unit) {
-                        detectTapGestures { tapOffset ->
-                            val mapPoint = calc.localToMap(
-                                tapOffset, density, size
-                            )
-
-                            val chosen = drawingSettings.route.nodes.values.reversed().find {
-                                (mapPoint - Offset(it.x, it.y)).getDistance() <= (drawingSettings.nodeRadius * 3.0)
-                            }
-
-                            if (chosen == null) return@detectTapGestures
-
-                            onStationClick(chosen.name)
-                            canvasState.move(
-                                1.5f,
-                                Offset(
-                                    chosen.x.dp.toPx(),
-                                    chosen.y.dp.toPx()
-                                )
-                            )
-                        }
-                    },
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 backgroundCanvas.Background(

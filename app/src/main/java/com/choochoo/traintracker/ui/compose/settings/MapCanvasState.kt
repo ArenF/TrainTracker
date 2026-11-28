@@ -39,6 +39,18 @@ class MapCanvasState(
         )
     }
 
+    fun focusOn(point: Offset, scale: Float, density: Float) {
+        val limitedScale = scale.coerceIn(settings.scaleLimit)
+        move(
+            scale = limitedScale,
+            moveTo = calc.clampOffset(
+                offset = calc.centerOn(point, limitedScale, density),
+                scale = limitedScale,
+                density = density
+            )
+        )
+    }
+
     fun move(scale: Float, moveTo: Offset) {
         this.scale = scale
         this.offset = moveTo

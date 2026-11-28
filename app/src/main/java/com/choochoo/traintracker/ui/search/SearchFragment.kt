@@ -75,6 +75,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(binding.searchInput.windowToken, 0)
         selection.select(stationName)   // 지도 화면(MainScreen)이 받아서 이동 + 시트 표시
+
     }
 
     private fun lineFilterLabel(lineName: String?): String = when (lineName) {

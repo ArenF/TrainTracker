@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.sp
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.route.RouteAdapter
 import com.choochoo.traintracker.data.route.RouteMap
+import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -62,9 +63,7 @@ data class MapDrawingSettings(
         color = Color.White
     ),
     val rippleMaxRadius: Float = 26f,
-
     val rippleDurationMs: Int = 1600,
-
 ) {
     val route: RouteMap = RouteAdapter().load(context).let { map ->
         map.copy(nodes = map.nodes.mapValues { (_, n) ->

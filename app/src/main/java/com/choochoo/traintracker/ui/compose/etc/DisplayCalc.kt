@@ -25,14 +25,18 @@ class DisplayCalc(
     fun mapToLocal(point: Offset, density: Float, size: Size): Offset =
         (point - routeCenter) * density + size.center
 
+    //  의 IntSize 를 바로 받는 버전
+    fun mapToLocal(point: Offset, density: Float, size: IntSize): Offset =
+        mapToLocal(point, density, size.toSize())
+
     // 로컬 px → 맵 : point = (local − canvasCenter) / density + routeCenter
     // graphicsLayer 안쪽 탭 좌표를 맵 좌표로 바꿀 때 쓴다
-    fun localToMap(local: Offset, density: Float, size: Size): Offset =
-        (local - size.center) / density + routeCenter
+    fun localToMap(point: Offset, density: Float, size: Size): Offset =
+        (point - size.center) / density + routeCenter
 
     // pointerInput 의 IntSize 를 바로 받는 버전
-    fun localToMap(local: Offset, density: Float, size: IntSize): Offset =
-        localToMap(local, density, size.toSize())
+    fun localToMap(point: Offset, density: Float, size: IntSize): Offset =
+        localToMap(point, density, size.toSize())
 
     // 맵 → 화면 px : screen = scale·density·(point − routeCenter) + canvasCenter + offset
     fun mapToScreen(point: Offset, scale: Float, offset: Offset, density: Float, size: Size): Offset =
@@ -42,6 +46,9 @@ class DisplayCalc(
     // 화면 모서리를 넣으면 보이는 영역(visibleRect)이 된다
     fun screenToMap(screen: Offset, scale: Float, offset: Offset, density: Float, size: Size): Offset =
         (screen - size.center - offset) / (scale * density) + routeCenter
+
+    fun screenToMap(screen: Offset, scale: Float, offset: Offset, density: Float, size: IntSize): Offset =
+        screenToMap(screen, scale, offset, density, size.toSize())
 
     // 맵 길이 → 화면 px 길이 : length × scale·density (타일 크기 등)
     fun mapLenToPx(length: Float, scale: Float, density: Float): Float =
