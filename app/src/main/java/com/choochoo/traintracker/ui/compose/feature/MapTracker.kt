@@ -7,6 +7,12 @@ import androidx.compose.ui.Modifier
 
 class MapTracker {
 
+    @Composable
+    fun TrackingUI(
+        modifier: Modifier = Modifier
+    ) {
+
+    }
 
     @Composable
     fun CancelButton(
