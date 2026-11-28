@@ -23,6 +23,8 @@ import com.choochoo.traintracker.ui.ScreenViewModel
 import com.choochoo.traintracker.ui.compose.MainScreen
 import com.choochoo.traintracker.ui.search.StationSelectViewModel
 import com.choochoo.traintracker.ui.sheet.StationDetailSheet
+import com.choochoo.traintracker.ui.sheet.StationSheetViewModel
+import com.choochoo.traintracker.ui.tracking.TrackingViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -31,6 +33,9 @@ class MainActivity : AppCompatActivity() {
     private val screenViewModel = ScreenViewModel()
 //    검색 화면·지도·시트가 함께 쓰는 역 선택 (Activity 범위, Fragment 에서는 activityViewModels)
     private val selection: StationSelectViewModel by viewModels()
+    private val sheetViewer: StationSheetViewModel by viewModels()
+//    TODO: 추적모드용 변수 미리 생성
+    private val tracking: TrackingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -41,7 +46,7 @@ class MainActivity : AppCompatActivity() {
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val screen = remember { MainScreen(context, screenViewModel) { selection.select(it) } }
+                val screen = remember { MainScreen(context, screenViewModel, selection) }
                 screen.Setup()
             }
         }
@@ -51,57 +56,6 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
-        }
-
-        lifecycleScope.launch {
-            Log.d("TrainTest", "앱 실행 확인")
-
-            try {
-                val dao = FirebaseTrainDao()
-                val repository = TrainRepository(dao)
-                val trains = repository.getTrains()
-
-                // Firebase 열차 정보 확인
-                //줄이 안 맞는건 죄송합니다.
-                for (train in trains) {
-                    Log.d(
-                        "TrainTest",
-                        "열차번호: ${train.trainNo}, " +
-                                "현재역: ${train.statnNm}, " +
-                                "종착역: ${train.statnTnm}, " +
-                                "방향: ${train.formatDirection()}, " +
-                                "상태: ${train.getTrainStatus()}"
-                    )
-                }
-
-                // Firebase 도착 정보 확인
-                Log.d("ArrivalTest", "도착 정보 조회 시작")
-
-                val arrivalDao = FirebaseArrivalDao()
-                val arrivalRepository = ArrivalRepository(arrivalDao)
-                val arrivals = arrivalRepository.getArrivals("신도림")
-
-                Log.d("ArrivalTest", "도착 정보 개수: ${arrivals.size}")
-
-                for (arrival in arrivals) {
-
-                    val minutes = arrival.barvlDt / 60
-                    val seconds = arrival.barvlDt % 60
-
-                    val arrivalTimeText = "${minutes}분 ${seconds}초"
-
-                    Log.d(
-                        "ArrivalTest",
-                        "역 이름: ${arrival.statnNm}, " +
-                                "열차 번호: ${arrival.btrainNo}, " +
-                                "도착 메시지: ${arrival.arvlMsg2}, " +
-                                "남은 시간: $arrivalTimeText"
-                    )
-                }
-
-            } catch (e: Exception) {
-                Log.e("TrainTest", "오류 발생: ${e.message}", e)
-            }
         }
 
 //        역 선택(지도 탭·검색 결과): 지도 탭으로 전환 -> 상세 시트 표시

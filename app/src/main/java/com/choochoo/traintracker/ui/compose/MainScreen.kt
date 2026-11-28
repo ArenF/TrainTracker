@@ -2,6 +2,7 @@ package com.choochoo.traintracker.ui.compose
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,19 +23,26 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
 import com.choochoo.traintracker.ui.ScreenViewModel
 import com.choochoo.traintracker.ui.Tab
 import com.choochoo.traintracker.ui.compose.feature.ResetScaleButton
+import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.sheet.StationDetailSheet
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class MainScreen(
     val context: Context,
     val screenViewModel: ScreenViewModel,
-    val onStationClick: (String) -> Unit
+    val selection: StationSelectViewModel,
 ) {
 
     //    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
@@ -50,7 +58,7 @@ class MainScreen(
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             bottomBar = { NavFooter() }
-        ) { _ ->
+        ) { _ -> //padding을 넣으면 중심이 무너지기에 무시용으로 언더바 처리.
             SwitchableScreen(modifier)
         }
     }
@@ -60,13 +68,24 @@ class MainScreen(
     private fun SwitchableScreen(
         modifier: Modifier = Modifier
     ) {
+        val mapCanvas = remember {
+            MapCanvas(
+                context = context,
+                onStationClick = { stationName -> selection.select(stationName) }
+            )
+        }
+
+//            바깥에서 온 초점 요청을 지도에 전달한다.
+        LaunchedEffect(Unit) {
+            launch { selection.focus.filterNotNull().collect { mapCanvas.focusOn(it); selection.consumeFocus() } }
+        }
+
         Column(
             modifier = modifier.fillMaxSize()
         ) {
  //            캔버스 화면
             when (screenViewModel.curTab) {
                 Tab.MAP -> {
-                    val mapCanvas = remember { MapCanvas(context, onStationClick) }
                     mapCanvas.SubwayMap(
                         modifier = modifier
                     )

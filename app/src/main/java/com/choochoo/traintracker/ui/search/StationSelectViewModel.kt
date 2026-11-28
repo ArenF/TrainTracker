@@ -12,7 +12,10 @@ class StationSelectViewModel : ViewModel() {
     private val _selected = MutableStateFlow<String?>(null)
     val selected: StateFlow<String?> = _selected
 
-    fun select(stationName: String) { _selected.value = stationName }
+    fun select(stationName: String) {
+        _selected.value = stationName
+        _focus.value = stationName
+    }
     fun consume() { _selected.value = null }
 
     // 시트 안에서 이전/다음 역을 눌렀을 때: 시트는 그대로 두고 지도 카메라만 옮긴다

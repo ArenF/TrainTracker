@@ -46,21 +46,28 @@ class MapCanvas(
     private val animatorCanvas: AnimatorCanvas = AnimatorCanvas(drawingSettings)
     private val calc = DisplayCalc(drawingSettings)
 
+    private val canvasState = MapCanvasState(drawingSettings)
+    private val density = context.resources.displayMetrics.density
+
+    fun focusOn(stationName: String, focusScale: Float = 2.0f) {
+        val node = drawingSettings.nodeIdByName[stationName] ?.let {
+            drawingSettings.route.nodes[it]
+        }?: return
+        canvasState.focusOn(
+            point = Offset(node.x, node.y),
+            scale = focusScale,
+            density = density
+        )
+    }
+
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @Composable
     fun SubwayMap(
         modifier: Modifier = Modifier,
         trains: List<Train> = emptyList(),
     ) {
-
-//        이동 및 줌 상태값(scale·offset)과 보정 로직은 MapCanvasState 상태 홀더가 들고 있다.
-//        recomposition 마다 MapCanvas 가 새로 생성되므로 remember 로 유지해야 리셋되지 않는다.
-        val canvasState = remember { MapCanvasState(drawingSettings) }
 //        열차 파장 위상 (애니메이션 기능은 MapAnimator 담당). 값은 Canvas 그리기 블록 안에서 읽는다
         val ripple = animatorCanvas.rememberRipplePhase()
-
-        //        LocalDensity : 화면 정보를 담음 Compose 객체
-        val density = LocalDensity.current.density
 
         val transformState = rememberTransformableState { zoomChange, panChange, _ ->
             canvasState.transform(zoomChange, panChange, density)
@@ -106,8 +113,8 @@ class MapCanvas(
                             onStationClick(chosen.name)
                             canvasState.focusOn(
                                 point = Offset(chosen.x, chosen.y),
-                                scale = 2.0f,
-                                density = density
+                                density = density,
+                                scale = 2.0f
                             )
                         }
                     }.graphicsLayer(
