@@ -111,11 +111,7 @@ class MapCanvas(
                                 ?: return@detectTapGestures
 
                             onStationClick(chosen.name)
-                            canvasState.focusOn(
-                                point = Offset(chosen.x, chosen.y),
-                                density = density,
-                                scale = 2.0f
-                            )
+
                         }
                     }.graphicsLayer(
                         scaleX = canvasState.scale,
