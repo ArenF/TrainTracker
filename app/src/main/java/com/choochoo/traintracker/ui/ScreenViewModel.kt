@@ -12,7 +12,7 @@ import androidx.lifecycle.ViewModel
 */
 
 enum class Tab {
-    MAP, SEARCH, DETAIL
+    MAP, SEARCH
 }
 
 // ViewModel로 인스턴스 형태로 앱 내부에 공유 및 저장.

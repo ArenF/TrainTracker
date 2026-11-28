@@ -14,7 +14,6 @@ import androidx.compose.ui.unit.sp
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.route.RouteAdapter
 import com.choochoo.traintracker.data.route.RouteMap
-import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
