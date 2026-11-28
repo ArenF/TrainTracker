@@ -1,10 +1,9 @@
-package com.choochoo.traintracker.ui.compose.feature
+package com.choochoo.traintracker.ui.compose.settings
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
-
 
 data class BackgroundConstants(
     val MAP_COLORS: Map<Char, Color> = mapOf(
@@ -75,6 +74,3 @@ data class BackgroundConstants(
 
     fun tileSizePx(worldToPx: Float): Float = TILE * worldToPx
 }
-
-
-

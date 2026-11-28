@@ -10,13 +10,12 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.drawText
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
 import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
+import com.choochoo.traintracker.ui.compose.settings.BackgroundConstants
 import com.choochoo.traintracker.ui.compose.settings.MapCanvasState
 import com.choochoo.traintracker.ui.compose.settings.MapDrawingSettings
 import kotlin.collections.getValue
