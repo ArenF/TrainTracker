@@ -17,6 +17,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidViewBinding
@@ -24,6 +26,7 @@ import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
 import com.choochoo.traintracker.ui.ScreenViewModel
 import com.choochoo.traintracker.ui.Tab
 import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.tracking.TrackingViewModel
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -31,6 +34,7 @@ class MainScreen(
     val context: Context,
     val screenViewModel: ScreenViewModel,
     val selection: StationSelectViewModel,
+    val tracking: TrackingViewModel
 ) {
 
     //    하단 탭 색 (디자인 기준서: 2호선 초록 / 선택 배경 민트 / 보조 글자)
@@ -63,6 +67,8 @@ class MainScreen(
             )
         }
 
+        val trains by tracking.trains.collectAsState()
+
 //            바깥에서 온 초점 요청을 지도에 전달한다.
         LaunchedEffect(Unit) {
             launch { selection.focus.filterNotNull().collect { mapCanvas.focusOn(it); selection.consumeFocus() } }
@@ -75,7 +81,8 @@ class MainScreen(
             when (screenViewModel.curTab) {
                 Tab.MAP -> {
                     mapCanvas.SubwayMap(
-                        modifier = modifier
+                        modifier = modifier,
+                        trains = trains
                     )
                 }
                 Tab.SEARCH -> {

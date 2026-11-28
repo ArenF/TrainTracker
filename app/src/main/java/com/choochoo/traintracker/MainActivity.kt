@@ -27,7 +27,6 @@ class MainActivity : AppCompatActivity() {
     private val screenViewModel = ScreenViewModel()
 //    검색 화면·지도·시트가 함께 쓰는 역 선택 (Activity 범위, Fragment 에서는 activityViewModels)
     private val selection: StationSelectViewModel by viewModels()
-//    TODO: 추적모드용 변수 미리 생성
     private val tracking: TrackingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,7 +38,7 @@ class MainActivity : AppCompatActivity() {
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val screen = remember { MainScreen(context, screenViewModel, selection) }
+                val screen = remember { MainScreen(context, screenViewModel, selection, tracking) }
                 screen.Setup()
             }
         }
