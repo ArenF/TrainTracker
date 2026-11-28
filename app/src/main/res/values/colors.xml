@@ -13,7 +13,7 @@
     <color name="sheet_border">#D5DCD8</color>
     <color name="arrival_highlight">#E4F6EC</color>
     <color name="sheet_handle">#C4CCC8</color>
-    <color name="search_border">#00A84D</color>
+    <color name="app_green">#00A84D</color>
     <color name="station_badge_background">#E8F5E9</color>
     <color name="icon_neutral">#787878</color>
     <color name="favorite_star">#F3DC01</color>

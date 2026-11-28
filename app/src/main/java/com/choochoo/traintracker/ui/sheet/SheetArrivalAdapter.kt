@@ -22,14 +22,6 @@ class SheetArrivalAdapter(
     private val onClick: (ArrivalUiModel) -> Unit
 ) : ListAdapter<ArrivalUiModel, SheetArrivalAdapter.VH>(SheetDiff) {
 
-    private var stationLineColor: Int = android.graphics.Color.GRAY
-
-    fun setStationLineColor(color: Int) {
-        if (stationLineColor == color) return
-        stationLineColor = color
-        notifyItemRangeChanged(0, itemCount)
-    }
-
     class VH(val binding: ItemSheetArrivalBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
@@ -51,7 +43,10 @@ class SheetArrivalAdapter(
         val selected = GradientDrawable().apply {
             cornerRadius = 12 * density
             setColor(ContextCompat.getColor(root.context, com.choochoo.traintracker.R.color.arrival_highlight))
-            setStroke((2 * density).toInt(), stationLineColor)
+            setStroke(
+                (2 * density).toInt(),
+                ContextCompat.getColor(root.context, com.choochoo.traintracker.R.color.app_green)
+            )
         }
         val normal = GradientDrawable().apply {
             cornerRadius = 12 * density

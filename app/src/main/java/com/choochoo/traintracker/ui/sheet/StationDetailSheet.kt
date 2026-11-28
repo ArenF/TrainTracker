@@ -128,10 +128,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
     }
 
     private fun render(state: SheetUiState) = with(binding) {
-        val stationLineColor = LineBadgeRenderer.colorForLineName(
-            requireContext(),
-            state.lineNames.firstOrNull()
-        )
+        val appAccentColor = ContextCompat.getColor(requireContext(), R.color.app_green)
         titleText.text = state.stationName
         LineBadgeRenderer.render(lineBadges, state.lineNames)
         currentStationText.text = state.stationName
@@ -141,8 +138,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         nextHeader.text = state.nextStation?.let { "$it 방면" }.orEmpty()
         clockText.text = if (state.isLoading) "불러오는 중…" else "실시간  ·  ${state.updatedAt}  ⟳"
 
-        prevAdapter.setStationLineColor(stationLineColor)
-        nextAdapter.setStationLineColor(stationLineColor)
         prevAdapter.submitList(state.towardPrev)
         nextAdapter.submitList(state.towardNext)
         prevEmpty.isVisible = !state.isLoading && state.towardPrev.isEmpty()
@@ -156,7 +151,7 @@ class StationDetailSheet : BottomSheetDialogFragment() {
             ),
             intArrayOf(
                 ContextCompat.getColor(requireContext(), R.color.button_disabled),
-                stationLineColor
+                appAccentColor
             )
         )
         trackButton.text = state.selectedTrainNo?.let { "$it 열차 추적하기" } ?: "열차를 선택하세요"
