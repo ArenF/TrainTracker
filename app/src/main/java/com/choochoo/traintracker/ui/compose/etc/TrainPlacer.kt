@@ -91,6 +91,7 @@ class TrainPlacer(
             val isTracked: Boolean = trackedTrainNo != null && group.any { train -> train.trainNo == trackedTrainNo }
 
             return@mapNotNull TrainBadgeData(
+                id = group.minOf { train -> train.trainNo },
                 position = position,
                 heading = heading,
                 status = key.status,

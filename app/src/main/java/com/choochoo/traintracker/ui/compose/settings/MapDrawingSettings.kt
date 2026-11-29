@@ -57,6 +57,7 @@ data class MapDrawingSettings(
     val trainBadgeRadius: Float = 10f,
     val trainIconSize: Float = 13f,
     val trainColor: Color = Color(0xFF173A52),
+    val trainMoveDurationMs: Int = 2000,
 
 //    파장 이펙트
     val rippleGreenColor: Color = Color(0xFF00A84D),

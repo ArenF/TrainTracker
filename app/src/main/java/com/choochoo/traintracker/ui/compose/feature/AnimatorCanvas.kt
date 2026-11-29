@@ -1,5 +1,10 @@
 package com.choochoo.traintracker.ui.compose.feature
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.AnimationVector2D
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -7,32 +12,31 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsSubway
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.tooling.preview.Preview
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.model.TrainStatus
 import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
@@ -83,7 +87,6 @@ class AnimatorCanvas(
 
 //        위치·방향·묶기 계산은 열차 목록이 바뀔 때(30초마다)만 한다.
 //        파장 애니메이션 때문에 Canvas 는 매 프레임 다시 그려지므로, 그리기 안에서 계산하지 않는다.
-//        TODO: 추적 모드를 연결하면 추적 열차 번호·목표 역을 넘겨 링·빨간 파장을 켠다
         val badges: List<TrainBadgeData> = remember(trains) {
             placer.place(
                 trains = trains,
@@ -92,13 +95,15 @@ class AnimatorCanvas(
             )
         }
 
+        val movingBadges: List<TrainBadgeData> by rememberBadgesMove(badges)
+
         Canvas(
             modifier = modifier.fillMaxSize()
         ) {
             with(calc) {
                 inMapSpace(density) {
                     drawTrains(
-                        badges = badges,
+                        badges = movingBadges,
                         phase = phase,
                         icon = icon
                     )
@@ -107,24 +112,36 @@ class AnimatorCanvas(
         }
     }
 
-    /*
-        미리보기용: 지도 없이 배지 목록만 바로 그린다.
-        inMapSpace 처럼 density 배로 키워서, 좌표를 dp 로 주면 실제 지도와 같은 크기로 보인다.
-    */
     @Composable
-    fun Badges(
-        badges: List<TrainBadgeData>,
-        phase: Float,
-        modifier: Modifier = Modifier,
-    ) {
-        val icon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
-        Canvas(modifier = modifier) {
-            scale(density, pivot = Offset.Zero) {
-                badges.forEach { badge ->
-                    drawTrainBadge(
-                        data = badge,
-                        phase = phase,
-                        icon = icon
+    fun rememberBadgesMove(
+        badges: List<TrainBadgeData>
+    ): State<List<TrainBadgeData>> {
+        val track: MoveTrack = remember { MoveTrack() }
+
+        val progress: Animatable<Float, AnimationVector1D> = remember(badges) {
+            track.retarget(badges)
+        }
+
+        LaunchedEffect(progress) {
+            progress.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(
+                    durationMillis = settings.trainMoveDurationMs,
+                    easing = FastOutSlowInEasing
+                )
+            )
+        }
+
+        return remember(badges) {
+            derivedStateOf {
+                val fraction: Float = progress.value
+                badges.map { badge ->
+                    badge.copy(
+                        position = MoveTrack.positionAt(
+                            badge = badge,
+                            from = track.from,
+                            fraction = fraction
+                        )
                     )
                 }
             }
@@ -299,6 +316,7 @@ class AnimatorCanvas(
 }
 
 data class TrainBadgeData(
+    val id: String,
     val position: Offset,
     val heading: Offset,
     val status: TrainStatus,
@@ -319,131 +337,38 @@ class RipplePhase(
     val arrivalPhase get() = arrival.value
 }
 
-// ---------------- 프리뷰: 열차 배지 상태별 ----------------
-//  좌표는 dp. 가로선이 노선, 첫 줄의 역은 x = 60 / 180 / 300.
-//  오른쪽(→)으로 가는 열차는 선 아래, 왼쪽(←)으로 가는 열차는 선 위로 비켜 그린다 (TrainPlacer 의 LANE_GAP = 12).
+private class MoveTrack {
 
-private const val LINE_Y: Float = 70.0f
-private const val PREVIEW_LANE: Float = 12.0f
-private val PREVIEW_STATIONS: List<Float> = listOf(60.0f, 180.0f, 300.0f)
+//    목표 데이터 & 애니메이션 진행률
+    private var target: List<TrainBadgeData> = emptyList()
+    private var progress: Animatable<Float, AnimationVector1D> = Animatable(1f)
 
-//  세 번째 줄: 같은 역에 양방향 열차가 둘 다 도착한 경우. 비켜 그리는 간격별로 비교
-//  왼쪽 역(x = 100): ±6  /  오른쪽 역(x = 260): ±12
-private const val BOTH_Y: Float = LINE_Y + 140.0f
-private val BOTH_STATIONS: List<Float> = listOf(100.0f, 260.0f)
+//    열차를 따로 저장하는 방식
+    var from:Map<String, Offset> = emptyMap()
 
-private val RIGHT = Offset(x = 1.0f, y = 0.0f)
-private val LEFT = Offset(x = -1.0f, y = 0.0f)
-private val PREVIEW_LINE_COLOR = Color(0xFF00A84D)
-
-//  미리보기용 배지 하나 (개수 · 추적 여부는 기본값 1 · false)
-private fun previewBadge(
-    x: Float,
-    y: Float,
-    heading: Offset,
-    status: TrainStatus,
-    count: Int = 1,
-    isTracked: Boolean = false,
-    isAtTarget: Boolean = false,
-): TrainBadgeData = TrainBadgeData(
-    position = Offset(x = x, y = y),
-    heading = heading,
-    status = status,
-    count = count,
-    isTracked = isTracked,
-    isAtTarget = isAtTarget,
-)
-
-private val previewBadges: List<TrainBadgeData> = listOf(
-//    → 방향 (선 아래)
-//    도착: 초록 파장
-    previewBadge(x = 60.0f, y = LINE_Y + PREVIEW_LANE, heading = RIGHT, status = TrainStatus.ARRIVED),
-//    출발(+0.2): 노랑 파장
-    previewBadge(x = 204.0f, y = LINE_Y + PREVIEW_LANE, heading = RIGHT, status = TrainStatus.DEPARTED),
-//    진입(-0.2)
-    previewBadge(x = 276.0f, y = LINE_Y + PREVIEW_LANE, heading = RIGHT, status = TrainStatus.ENTERING),
-
-//    ← 방향 (선 위)
-//    전역출발(-0.5)
-    previewBadge(x = 120.0f, y = LINE_Y - PREVIEW_LANE, heading = LEFT, status = TrainStatus.PREVIOUS_STATION_DEPARTED),
-//    같은 자리 2대: 숫자 배지
-    previewBadge(x = 180.0f, y = LINE_Y - PREVIEW_LANE, heading = LEFT, status = TrainStatus.ARRIVED, count = 2),
-//    추적 열차가 목표 역 도착: 빨간 파장 + 링
-    previewBadge(x = 300.0f, y = LINE_Y - PREVIEW_LANE, heading = LEFT, status = TrainStatus.ARRIVED, isTracked = true, isAtTarget = true),
-
-//    두 번째 줄: 추적 중이지만 목표 역이 아님 (링만), 방향 모름 (화살표 없음)
-    previewBadge(x = 120.0f, y = LINE_Y + 70.0f, heading = RIGHT, status = TrainStatus.DEPARTED, isTracked = true),
-    previewBadge(x = 240.0f, y = LINE_Y + 70.0f, heading = Offset.Zero, status = TrainStatus.ARRIVED),
-
-//    세 번째 줄: 같은 역 양방향 동시 도착 (→ 는 선 아래, ← 는 선 위)
-    previewBadge(x = 100.0f, y = BOTH_Y + 6.0f, heading = RIGHT, status = TrainStatus.ARRIVED),
-    previewBadge(x = 100.0f, y = BOTH_Y - 6.0f, heading = LEFT, status = TrainStatus.ARRIVED),
-    previewBadge(x = 260.0f, y = BOTH_Y + 12.0f, heading = RIGHT, status = TrainStatus.ARRIVED),
-    previewBadge(x = 260.0f, y = BOTH_Y - 12.0f, heading = LEFT, status = TrainStatus.ARRIVED),
-)
-
-//  미리보기용 역 점 (흰 바탕 + 초록 테두리)
-private fun DrawScope.drawPreviewStation(center: Offset) {
-    drawCircle(
-        color = Color.White,
-        radius = 8.0f,
-        center = center
-    )
-    drawCircle(
-        color = PREVIEW_LINE_COLOR,
-        radius = 8.0f,
-        center = center,
-        style = Stroke(width = 3.5f)
-    )
-}
-
-@Composable
-private fun BadgePreviewContent(phase: Float) {
-    val context = LocalContext.current
-    val animator = remember { AnimatorCanvas(MapDrawingSettings(context)) }
-
-    Box(modifier = Modifier.fillMaxSize()) {
-//        노선과 역 (배경 대신 간단히)
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            scale(scale = density, pivot = Offset.Zero) {
-                for (lineY in listOf(LINE_Y, LINE_Y + 70.0f, BOTH_Y)) {
-                    drawLine(
-                        color = PREVIEW_LINE_COLOR,
-                        start = Offset(x = 20.0f, y = lineY),
-                        end = Offset(x = 340.0f, y = lineY),
-                        strokeWidth = 7.0f,
-                        cap = StrokeCap.Round
-                    )
-                }
-                PREVIEW_STATIONS.forEach { stationX ->
-                    drawPreviewStation(center = Offset(x = stationX, y = LINE_Y))
-                }
-                BOTH_STATIONS.forEach { stationX ->
-                    drawPreviewStation(center = Offset(x = stationX, y = BOTH_Y))
-                }
-            }
-        }
-
-        animator.Badges(
-            badges = previewBadges,
-            phase = phase,
-            modifier = Modifier.fillMaxSize()
-        )
+//    재갱신된 데이터로 최신화.
+    fun retarget(badges: List<TrainBadgeData>): Animatable<Float, AnimationVector1D> {
+        val fraction: Float = progress.value
+        from = target.associate { badge -> badge.id to positionAt(badge, from, fraction) }
+        target = badges
+        progress = Animatable(0f)
+        return progress
     }
-}
 
-//  정지 화면: 파장이 보이도록 위상을 고정
-@Preview(name = "열차 배지 (정지)", widthDp = 360, heightDp = 250, showBackground = true, backgroundColor = 0xFFECEEE6)
-@Composable
-private fun TrainBadgePreview() {
-    BadgePreviewContent(phase = 0.4f)
-}
+    companion object {
+        //    갱신되면 위치, 목표 위치 이대로.
+        fun positionAt(
+            badge: TrainBadgeData,
+            from: Map<String, Offset>,
+            fraction: Float
+        ): Offset {
+            val start: Offset = from[badge.id] ?: return badge.position
+            return lerp(
+                start = start,
+                stop = badge.position,
+                fraction = fraction
+            )
+        }
+    }
 
-//  움직이는 화면: Preview 의 Interactive(▶) 모드에서 파장이 실제처럼 움직인다
-@Preview(name = "열차 배지 (애니메이션)", widthDp = 360, heightDp = 250, showBackground = true, backgroundColor = 0xFFECEEE6)
-@Composable
-private fun TrainBadgeAnimatedPreview() {
-    val context = LocalContext.current
-    val animator = remember { AnimatorCanvas(MapDrawingSettings(context)) }
-    BadgePreviewContent(phase = animator.rememberRipplePhase().trainPhase)
 }
