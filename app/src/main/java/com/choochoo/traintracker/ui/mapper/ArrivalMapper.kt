@@ -31,7 +31,8 @@ object ArrivalMapper {
             trainNo = a.btrainNo,
             destination = destination,
             headingTo = heading,
-            etaText = formatEta(a.barvlDt, a.arvlMsg2)
+            etaText = formatEta(a.barvlDt, a.arvlMsg2),
+            updnLine = a.updnLine
         )
     }
 
