@@ -16,8 +16,6 @@ import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.isEnabled
-import androidx.test.espresso.matcher.ViewMatchers.isNotEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withParent
@@ -146,26 +144,21 @@ class SearchDetailFlowTest {
     }
 
     @Test
-    fun detail_selectTrain_enablesTrackButton_andTogglesOff() {
+    fun detail_selectTrain_togglesSelection() {
         openDetailBySuggestion("신도", "신도림")
-
-        onView(withId(R.id.trackButton)).check(matches(allOf(isNotEnabled(), withText("열차를 선택하세요"))))
 
         // 선택
         onView(arrivalRow("2145")).perform(click())
         onView(arrivalRow("2145")).check(matches(isActivated()))
-        onView(withId(R.id.trackButton)).check(matches(allOf(isEnabled(), withText("2145 열차 추적하기"))))
 
         // 다른 열차를 고르면 단일 선택으로 바뀐다
         onView(arrivalRow("2147")).perform(click())
         onView(arrivalRow("2147")).check(matches(isActivated()))
         onView(arrivalRow("2145")).check(matches(not(isActivated())))
-        onView(withId(R.id.trackButton)).check(matches(withText("2147 열차 추적하기")))
 
         // 같은 열차를 다시 누르면 해제
         onView(arrivalRow("2147")).perform(click())
         onView(arrivalRow("2147")).check(matches(not(isActivated())))
-        onView(withId(R.id.trackButton)).check(matches(allOf(isNotEnabled(), withText("열차를 선택하세요"))))
     }
 
     @Test
@@ -173,10 +166,9 @@ class SearchDetailFlowTest {
         openDetailBySuggestion("신도", "신도림")
 
         onView(arrivalRow("2145")).perform(click())
-        onView(withId(R.id.trackButton)).check(matches(isEnabled()))
+        onView(arrivalRow("2145")).check(matches(isActivated()))
 
         onView(withText("외선")).perform(click())
-        onView(withId(R.id.trackButton)).check(matches(allOf(isNotEnabled(), withText("열차를 선택하세요"))))
 
         // 내선으로 돌아와도 선택은 초기화된 상태
         onView(withText("내선")).perform(click())
@@ -205,14 +197,13 @@ class SearchDetailFlowTest {
 
     /** 전체 시나리오: 검색 → 상세 → 외선 선택 → 열차 선택 → 뒤로 → 다른 역 검색 */
     @Test
-    fun fullFlow_searchSelectTrackBackAndSearchAgain() {
+    fun fullFlow_searchSelectBackAndSearchAgain() {
         openDetailBySuggestion("신도", "신도림")
         onView(toolbarTitle("신도림")).check(matches(isDisplayed()))
 
         onView(withText("외선")).perform(click())
         onView(arrivalRow("2148")).perform(click())
-        onView(withId(R.id.trackButton)).check(matches(allOf(isEnabled(), withText("2148 열차 추적하기"))))
-        onView(withId(R.id.trackButton)).perform(click())   // 현재는 Toast 만 띄움 (T10 연결 예정)
+        onView(arrivalRow("2148")).check(matches(isActivated()))
 
         onView(allOf(isAssignableFrom(ImageButton::class.java), withParent(withId(R.id.toolbar))))
             .perform(click())
@@ -220,8 +211,6 @@ class SearchDetailFlowTest {
 
         openDetailBySuggestion("잠실새", "잠실새내")
         onView(toolbarTitle("잠실새내")).check(matches(isDisplayed()))
-        // 새 상세 화면은 선택 상태 없이 시작한다
-        onView(withId(R.id.trackButton)).check(matches(isNotEnabled()))
     }
 
     // ---------------------------------------------------------------- helpers

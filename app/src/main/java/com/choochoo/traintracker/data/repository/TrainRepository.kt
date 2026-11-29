@@ -3,7 +3,7 @@ package com.choochoo.traintracker.data.repository
 import com.choochoo.traintracker.data.dao.TrainDao
 import com.choochoo.traintracker.data.model.Train
 //열차 정보 관리 클래스
-class TrainRepository(
+class   TrainRepository(
     private val trainDao: TrainDao
 ) {
 
