@@ -1,6 +1,10 @@
 package com.choochoo.traintracker.ui.search
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -17,6 +21,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.choochoo.traintracker.R
 import com.choochoo.traintracker.databinding.FragmentSearchBinding
+import com.choochoo.traintracker.ui.colorForLineName
 import com.choochoo.traintracker.ui.settings.SettingsViewModel
 import kotlinx.coroutines.launch
 
@@ -33,6 +38,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentSearchBinding.bind(view)
+
+        updateBackgroundColor()
+        updateSelectedLineBadge()
 
         val stationListAdapter = StationListAdapter(
             ::openDetail,
@@ -66,11 +74,15 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             val options: List<String?> = listOf(null) + viewModel.lineNames
             val labels = options.map(::lineFilterLabel).toTypedArray()
             val selectedIndex = options.indexOf(selectedLineName)
+
             MaterialAlertDialogBuilder(requireContext())
+                .setBackground(ColorDrawable(Color.WHITE))
                 .setTitle("호선 선택")
                 .setSingleChoiceItems(labels, selectedIndex) { dialog, which ->
                     selectedLineName = options[which]
                     binding.lineFilterButton.contentDescription = lineFilterLabel(selectedLineName)
+                    updateBackgroundColor()
+                    updateSelectedLineBadge()
                     updateResults(binding.searchInput.text?.toString().orEmpty())
                     dialog.dismiss()
                 }
@@ -96,6 +108,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 favorites.favoriteStations.collect { favoriteStations ->
                     stationListAdapter.updateFavorites(favoriteStations)
+
                     favoriteListAdapter.updateFavoriteStations(favoriteStations)
                 }
             }
@@ -122,5 +135,31 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
+    }
+
+    private fun updateBackgroundColor() {
+        val lineName = selectedLineName
+        if (lineName == null) {
+            binding.root.setBackgroundColor(Color.WHITE)
+            return
+        }
+
+        val color = colorForLineName(requireContext(), lineName)
+        val tint = Color.argb(26, Color.red(color), Color.green(color), Color.blue(color))
+        binding.root.background = LayerDrawable(
+            arrayOf(ColorDrawable(Color.WHITE), ColorDrawable(tint))
+        )
+    }
+
+    private fun updateSelectedLineBadge() {
+        val lineName = selectedLineName
+        if (lineName == null) {
+            binding.selectedLineFilter.isVisible = false;
+            return
+        }
+        binding.selectedLineFilter.isVisible = true;
+        val color = colorForLineName(requireContext(), lineName)
+        binding.selectedLineBadge.text = lineName;
+        binding.selectedLineBadge.backgroundTintList = ColorStateList.valueOf(color)
     }
 }

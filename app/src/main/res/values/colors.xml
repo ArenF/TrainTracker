@@ -4,7 +4,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- 앱 UI 색상 -->
-    <color name="divider">#DDDDDD</color>
+    <color name="divider">#C4CCC8</color>
     <color name="text_primary">#17302A</color>
     <color name="text_secondary">#6B8279</color>
     <color name="text_muted">#4F655D</color>
