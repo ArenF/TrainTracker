@@ -26,17 +26,27 @@
 
         <LinearLayout
             android:id="@+id/lineBadges"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:layout_marginStart="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal" />
 
+        <ImageButton
+            android:id="@+id/favoriteStationButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="8dp"
+            android:background="@android:color/transparent"
+            android:scaleType="fitCenter"
+            android:src = "@drawable/ic_star_outline"
+            android:contentDescription="즐겨찾기" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#DDDDDD" />
+        android:background="@color/divider" />
 
 </LinearLayout>
