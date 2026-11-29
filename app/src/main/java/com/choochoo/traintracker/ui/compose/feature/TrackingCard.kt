@@ -237,8 +237,8 @@ private fun PathLine(
     val target: String? = stations[last].takeIf { cur < last }
     val arrived = cur == last
 
-//    고정 5칸: 이전 · 현재 · 다음 · (숨긴 역 1개면 이름 / 2개 이상이면 …N역) · 목표
-//    이름이 없는 칸은 Empty (선만 지나감)
+//    최대 5칸: 이전 · 현재 · 다음 · (숨긴 역 1개면 이름 / 2개 이상이면 …N역) · 목표
+//    이름이 없는 칸은 빼고, 남은 칸만 균등하게 배치한다
     val slots = listOf(
         Slot(prev, SlotKind.Passed),
         Slot(current, if (arrived) SlotKind.Target else SlotKind.Current),
@@ -252,6 +252,7 @@ private fun PathLine(
     ).map { if (it.label == null) it.copy(kind = SlotKind.Empty) else it }
         .filter { it.kind != SlotKind.Empty }
 
+//    현재 역(열차)이 놓이는 칸: 지나온 역이 있으면 1, 없으면 0
     val curSlot = if (prev != null) 1 else 0
 
 //    상태(진입·도착·출발·전역출발)가 바뀌면 열차 표시가 부드럽게 움직인다
@@ -270,7 +271,7 @@ private fun PathLine(
                 .fillMaxWidth()
                 .height(16.dp)
         ) {
-//            카드 폭을 5등분, 각 칸의 가운데가 역 위치. 칸1 왼쪽에 반 칸 여백이 생겨 전역출발(-0.5)도 그릴 수 있다
+//            카드 폭을 보이는 칸 수만큼 등분, 각 칸의 가운데가 역 위치. 첫 칸 왼쪽에 반 칸 여백이 생겨 전역출발(-0.5)도 그릴 수 있다
             val step = size.width / slots.size
             fun x(i: Float) = step * (i + 0.5f)
             val y = size.height / 2
@@ -288,7 +289,7 @@ private fun PathLine(
             )
 
 //            남은 구간: 현재 칸 ~ 마지막 칸
-            if (lastFilled > 1) {
+            if (lastFilled > curSlot) {
                 drawLine(
                     color = TrackColors.Disabled,
                     start = Offset(x(curSlot.toFloat()), y),
@@ -327,13 +328,13 @@ private fun PathLine(
                 }
             }
 
-//            열차: 현재 칸(1) + 상태 오프셋
+//            열차: 현재 칸(curSlot) + 상태 오프셋
             val train = Offset(x(curSlot + trainOffset), y)
             drawCircle(Color.White, 7.dp.toPx(), train)
             drawCircle(TrackColors.Navy, 6.dp.toPx(), train)
         }
 
-//        이름: Canvas 와 같은 5등분이라 각 칸 가운데에 맞는다
+//        이름: Canvas 와 같은 등분(weight 1f)이라 각 칸 가운데에 맞는다
         Row(
             modifier = Modifier
                 .fillMaxWidth()
