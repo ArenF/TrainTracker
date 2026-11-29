@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.sp
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.route.RouteAdapter
 import com.choochoo.traintracker.data.route.RouteMap
+import com.choochoo.traintracker.ui.tracking.BranchPlatform
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -114,9 +115,12 @@ data class MapDrawingSettings(
         route.nodes.values.maxOf { it.y } - routeCenter.y,
     )
 
-    //    열차가 있는 역 ID (괄호가 붙은 역명은 괄호 앞부분만 사용)
-    fun trainStationId(train: Train): String? =
-        nodeIdByName[train.statnNm.substringBefore("(").trim()]
+    //    열차가 있는 역 ID (괄호가 붙은 역명은 괄호 앞부분만 사용,
+    //    "신도림지선" 처럼 분기역의 지선 승강장은 그 역(신도림)으로)
+    fun trainStationId(train: Train): String? {
+        val platformName: String = train.statnNm.substringBefore("(").trim()
+        return nodeIdByName[BranchPlatform.stationOf(platformName)]
+    }
 
     val labelDirs = computeLabelDirs()
     private fun computeLabelDirs(): Map<String, Offset> {

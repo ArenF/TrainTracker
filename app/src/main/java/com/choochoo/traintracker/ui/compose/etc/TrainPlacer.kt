@@ -4,19 +4,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.lerp
 import com.choochoo.traintracker.data.model.Train
 import com.choochoo.traintracker.data.model.TrainStatus
+import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.ui.compose.feature.TrainBadgeData
 import com.choochoo.traintracker.ui.compose.settings.MapDrawingSettings
+import com.choochoo.traintracker.ui.tracking.BranchPlatform
 import com.choochoo.traintracker.ui.tracking.offsetFromStation
 
 /*
     열차를 지도 어디에, 어느 방향으로 놓을지 계산한다. (그리기는 AnimatorCanvas.drawTrainBadge)
     DisplayCalc 처럼 계산만 하고, 결과(TrainBadgeData)를 그리는 쪽에 넘긴다.
-
-    1) 다음 역: 열차가 다음에 갈 역 (방향 기준은 아래 nextStationId 참고)
-    2) 위치: 상태 오프셋만큼 두 역 사이로 보간 (전역출발 -0.5 · 진입 -0.2 · 도착 0 · 출발 +0.2)
-    3) 방향: 현재 역 → 다음 역 (끝역이라 다음 역이 없으면 이전 역 → 끝역)
-    4) 비켜 그리기 + 묶기: 진행 방향 오른쪽으로 LANE_GAP 만큼 비켜 그리고,
-       역 · 상태 · 다음 역이 모두 같은 열차는 한 배지로 묶어 개수를 표시한다 (방향별로 따로 묶인다)
 */
 class TrainPlacer(
     private val settings: MapDrawingSettings,
@@ -36,18 +32,28 @@ class TrainPlacer(
         }
     }
 
+//    본선 (edge 가 가장 많은 노선 = 2호선 순환선)
+    private val mainRoute: Line = settings.route.lines.maxBy { line -> line.edges.size }
+
 //    본선 역 (방향 기준을 updnLine 으로 잡는 역)
-    private val mainLine: Set<String> = settings.route.lines
-        .maxBy { line -> line.edges.size }
-        .edges
+    private val mainLine: Set<String> = mainRoute.edges
         .flatMap { edge -> listOf(edge.first, edge.second) }
         .toSet()
 
-//    한 배지로 묶는 기준: 같은 역 · 같은 상태 · 같은 다음 역
+//    분기역의 지선 쪽 옆 역. 본선이 아닌 노선(지선)에서 본선 역으로 시작하는 edge 를 찾는다.
+//    (노선 데이터 기준: 신도림 → 도림천, 성수 → 용답)
+    private val branchNeighborOfJunction: Map<String, String> = settings.route.lines
+        .filter { line -> line != mainRoute }
+        .flatMap { line -> line.edges }
+        .filter { (fromId, _) -> fromId in mainLine }
+        .associate { (fromId, toId) -> fromId to toId }
+
+//    한 배지로 묶는 기준: 같은 역 · 같은 상태 · 같은 다음 역 (이전 역은 위치 보간용)
     private data class BadgeKey(
         val stationId: String?,
         val status: TrainStatus,
         val nextStationId: String?,
+        val previousStationId: String?,
     )
 
     /*
@@ -63,23 +69,24 @@ class TrainPlacer(
 //        같은 역 · 같은 상태 · 같은 다음 역끼리 한 자리 (상행 2대, 하행 3대처럼 방향별로 따로 묶인다)
         val groups: Map<BadgeKey, List<Train>> = trains.groupBy { train ->
             val stationId: String? = settings.trainStationId(train)
+            val nextStationId: String? = stationId?.let { id -> nextStationId(train, id) }
             BadgeKey(
                 stationId = stationId,
                 status = train.getTrainStatus(),
-                nextStationId = stationId?.let { id -> nextStationId(train, id) },
+                nextStationId = nextStationId,
+                previousStationId = stationId?.let { id -> previousStationId(train, id, nextStationId) },
             )
         }
 
         return groups.mapNotNull { (key, group) ->
             val stationId: String = key.stationId ?: return@mapNotNull null
             val station = settings.route.nodes[stationId] ?: return@mapNotNull null
-            val previousStationId: String? = previousStationId(stationId, key.nextStationId)
 
             val (position, heading) = locate(
                 stationId = stationId,
                 status = key.status,
                 nextStationId = key.nextStationId,
-                previousStationId = previousStationId,
+                previousStationId = key.previousStationId,
             )
             val isTracked: Boolean = trackedTrainNo != null && group.any { train -> train.trainNo == trackedTrainNo }
 
@@ -95,24 +102,47 @@ class TrainPlacer(
     }
 
     /*
-        열차가 다음에 갈 역 ID. 끝역이라 다음 역이 없으면 null.
-        - 본선: updnLine 0 이면 next(first → second), 1 이면 prev(second → first)
-        - 지선: 서울시 상행 방향이 노선마다 edge 순서와 달라서(성수지선은 반대) updnLine 대신 종착역(statnTnm)으로 정한다.
-                종착이 신설동·까치산이면 바깥쪽(next), 성수지선·신도림지선이면 안쪽(prev)
-        (11/22 데이터 35대를 도착 정보와 대조해 전부 일치. 본선은 종착이 대부분 "성수종착"이라 종착역만으로는 방향을 못 정한다)
+        열차가 다음에 갈 역 ID를 출력, 다음 역이 없으면 null
+        - 본선과 지선의 구분은 종착역으로 설정.
+        - API 상으로 지선으로 빠지는 열차는 해당 역 끝에 지선을 표시, branchNeighborId 를 통해서 지선 확인이면 처리후 branchNeighborId로 전송.
     */
     private fun nextStationId(train: Train, stationId: String): String? {
+        val branchNeighborId: String? = branchNeighborId(train)
+        if (branchNeighborId != null) {
+            return if (isGoingOutward(train)) branchNeighborId else null
+        }
+
         val goingNext: Boolean = if (stationId in mainLine) {
             train.updnLine == 0
         } else {
-            val terminal: String = train.statnTnm.removeSuffix("종착").trim()
-            terminal in BRANCH_OUTWARD_TERMINALS
+            isGoingOutward(train)
         }
         return if (goingNext) nextId[stationId] else prevId[stationId]
     }
 
-//    이전 역 ID: 다음 역의 반대쪽 이웃. 다음 역이 없으면(끝역) 이어진 이웃이 곧 이전 역이다
-    private fun previousStationId(stationId: String, nextStationId: String?): String? {
+//    지선 열차가 바깥쪽(신설동·까치산)으로 가는지. 종착역(statnTnm)으로 판단한다
+    private fun isGoingOutward(train: Train): Boolean {
+        val terminal: String = train.statnTnm.removeSuffix("종착").trim()
+        return terminal in BRANCH_OUTWARD_TERMINALS
+    }
+
+//    분기역의 지선 승강장에 있는 열차면 지선 쪽 이웃 역 ID (아니면 null)
+    private fun branchNeighborId(train: Train): String? {
+        val platformName: String = train.statnNm.substringBefore("(").trim()
+        if (!BranchPlatform.isBranchPlatform(platformName)) return null
+
+        val junctionId: String = settings.nodeIdByName[BranchPlatform.stationOf(platformName)] ?: return null
+        return branchNeighborOfJunction[junctionId]
+    }
+
+//    이전 역 ID: 다음 역의 반대쪽 이웃. 다음 역이 없으면(끝역) 이어진 이웃이 곧 이전 역이다.
+//    지선 승강장은 지선 쪽으로만 이어지므로, 안쪽으로 들어온 열차의 이전 역은 지선 쪽 이웃이고 바깥쪽으로 나가는 열차는 이전 역이 없다
+    private fun previousStationId(train: Train, stationId: String, nextStationId: String?): String? {
+        val branchNeighborId: String? = branchNeighborId(train)
+        if (branchNeighborId != null) {
+            return if (nextStationId == null) branchNeighborId else null
+        }
+
         val nextSide: String? = nextId[stationId]
         val prevSide: String? = prevId[stationId]
         return when (nextStationId) {
