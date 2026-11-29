@@ -146,8 +146,12 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
         val current: String? = train?.let { stationName(it) }
         val receivedAt = train?.let { parseTime(it.recptnDt) }
 //        고정된 구간에서 지금 몇 번째인지. 구간 밖이면 null
-        val path = stations?.let { s ->
-            TrackPath(s, current?.let { c -> s.indexOf(c).takeIf { it >= 0 } })
+        val path: TrackPath? = stations?.let { fixed ->
+            val currentIndex: Int? = current?.let { name -> fixed.indexOf(name).takeIf { index -> index >= 0 } }
+            TrackPath(
+                stations = fixed,
+                currentIndex = currentIndex,
+            )
         }
 
         return TrackingCardData(

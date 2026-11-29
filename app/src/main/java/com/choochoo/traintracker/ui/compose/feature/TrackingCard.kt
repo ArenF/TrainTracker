@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.choochoo.traintracker.data.model.TrainStatus
 import com.choochoo.traintracker.ui.tracking.TrackPath
 import com.choochoo.traintracker.ui.tracking.TrackingCardData
+import com.choochoo.traintracker.ui.tracking.offsetFromStation
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -272,19 +273,19 @@ private fun PathLine(
                 .height(16.dp)
         ) {
 //            카드 폭을 보이는 칸 수만큼 등분, 각 칸의 가운데가 역 위치. 첫 칸 왼쪽에 반 칸 여백이 생겨 전역출발(-0.5)도 그릴 수 있다
-            val step = size.width / slots.size
-            fun x(i: Float) = step * (i + 0.5f)
-            val y = size.height / 2
-            val line = 3.dp.toPx()
-            val r = 4.dp.toPx()
-            val lastFilled = slots.indexOfLast { it.kind != SlotKind.Empty }
+            val step: Float = size.width / slots.size
+            fun slotX(slotIndex: Float): Float = step * (slotIndex + 0.5f)
+            val lineY: Float = size.height / 2
+            val lineWidth: Float = 3.dp.toPx()
+            val dotRadius: Float = 4.dp.toPx()
+            val lastFilled: Int = slots.indexOfLast { slot -> slot.kind != SlotKind.Empty }
 
 //            지나온 구간: 왼쪽 끝 ~ 현재 칸
             drawLine(
                 color = TrackColors.Line2,
-                start = Offset(0f, y),
-                end = Offset(x(curSlot.toFloat()), y),
-                strokeWidth = line,
+                start = Offset(0f, lineY),
+                end = Offset(slotX(curSlot.toFloat()), lineY),
+                strokeWidth = lineWidth,
                 cap = StrokeCap.Round
             )
 
@@ -292,35 +293,66 @@ private fun PathLine(
             if (lastFilled > curSlot) {
                 drawLine(
                     color = TrackColors.Disabled,
-                    start = Offset(x(curSlot.toFloat()), y),
-                    end = Offset(x(lastFilled.toFloat()), y),
-                    strokeWidth = line,
+                    start = Offset(slotX(curSlot.toFloat()), lineY),
+                    end = Offset(slotX(lastFilled.toFloat()), lineY),
+                    strokeWidth = lineWidth,
                     cap = StrokeCap.Round
                 )
             }
 
 //            역 점
-            slots.forEachIndexed { i, slot ->
-                val c = Offset(x(i.toFloat()), y)
+            slots.forEachIndexed { slotIndex, slot ->
+                val center = Offset(slotX(slotIndex.toFloat()), lineY)
                 when (slot.kind) {
-                    SlotKind.Passed -> drawCircle(TrackColors.Line2, r, c)
+                    SlotKind.Passed -> drawCircle(
+                        color = TrackColors.Line2,
+                        radius = dotRadius,
+                        center = center
+                    )
                     SlotKind.Current, SlotKind.Upcoming -> {
-                        drawCircle(Color.White, r, c)
-                        drawCircle(TrackColors.Disabled, r, c, style = Stroke(2.dp.toPx()))
+                        drawCircle(
+                            color = Color.White,
+                            radius = dotRadius,
+                            center = center
+                        )
+                        drawCircle(
+                            color = TrackColors.Disabled,
+                            radius = dotRadius,
+                            center = center,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
                     }
                     SlotKind.Target -> {
-                        drawCircle(Color.White, r + 1.dp.toPx(), c)
-                        drawCircle(TrackColors.Red, r + 1.dp.toPx(), c, style = Stroke(2.dp.toPx()))
+                        val targetRadius: Float = dotRadius + 1.dp.toPx()
+                        drawCircle(
+                            color = Color.White,
+                            radius = targetRadius,
+                            center = center
+                        )
+                        drawCircle(
+                            color = TrackColors.Red,
+                            radius = targetRadius,
+                            center = center,
+                            style = Stroke(width = 2.dp.toPx())
+                        )
                     }
 //                    생략 칸: 흰 바탕 + 회색 점선 원 (선이 원 안을 지나가지 않게 먼저 채움)
                     SlotKind.Skipper -> {
-                        val sr = r + 2.dp.toPx()
-                        drawCircle(Color.White, sr, c)
+                        val skipperRadius: Float = dotRadius + 2.dp.toPx()
                         drawCircle(
-                            TrackColors.Disabled, sr, c,
+                            color = Color.White,
+                            radius = skipperRadius,
+                            center = center
+                        )
+                        drawCircle(
+                            color = TrackColors.Disabled,
+                            radius = skipperRadius,
+                            center = center,
                             style = Stroke(
                                 width = 1.5.dp.toPx(),
-                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx()))
+                                pathEffect = PathEffect.dashPathEffect(
+                                    intervals = floatArrayOf(3.dp.toPx(), 2.dp.toPx())
+                                )
                             )
                         )
                     }
@@ -329,9 +361,17 @@ private fun PathLine(
             }
 
 //            열차: 현재 칸(curSlot) + 상태 오프셋
-            val train = Offset(x(curSlot + trainOffset), y)
-            drawCircle(Color.White, 7.dp.toPx(), train)
-            drawCircle(TrackColors.Navy, 6.dp.toPx(), train)
+            val trainCenter = Offset(slotX(curSlot + trainOffset), lineY)
+            drawCircle(
+                color = Color.White,
+                radius = 7.dp.toPx(),
+                center = trainCenter
+            )
+            drawCircle(
+                color = TrackColors.Navy,
+                radius = 6.dp.toPx(),
+                center = trainCenter
+            )
         }
 
 //        이름: Canvas 와 같은 등분(weight 1f)이라 각 칸 가운데에 맞는다
@@ -366,13 +406,7 @@ private data class Slot(val label: String?, val kind: SlotKind)
 
 private const val SLOT_COUNT = 5
 
-// 상태 → 현재 역 기준 열차 위치 (칸 간격 1.0)
-private fun TrainStatus?.offsetFromStation(): Float = when (this) {
-    TrainStatus.PREVIOUS_STATION_DEPARTED -> -0.5f
-    TrainStatus.ENTERING -> -0.2f
-    TrainStatus.DEPARTED -> 0.2f
-    else -> 0f
-}
+// 상태 → 현재 역 기준 열차 위치는 공용 offsetFromStation() (ui/tracking/TrainStatusOffset.kt) 을 쓴다
 
 @Composable
 private fun InfoText(

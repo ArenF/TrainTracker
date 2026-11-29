@@ -66,75 +66,13 @@ class MapTracker {
         modifier: Modifier = Modifier,
         cardData: TrackingCardData,
     ) {
-
         TrackingCard(
             cardData = cardData,
             isFollowing = true,
             onFollow = {},
-            onStop = {}
+            onStop = {},
+            modifier = modifier
         )
-
-//        Card(
-//            modifier = modifier,
-//            elevation = CardDefaults.cardElevation(
-//                defaultElevation = 6.dp
-//            ),
-//        ) {
-//            Column(
-//                modifier = modifier.padding(4.dp)
-//            ) {
-////                타이틀
-//                Row(
-//                    modifier = modifier.padding(6.dp)
-//                ) {
-//                    Image(
-//                        painter = painterResource(id = R.color.line_2),
-//                        contentDescription = "원형",
-//                        contentScale = ContentScale.Crop,
-//                        modifier = Modifier
-//                            .size(8.dp)
-//                            .clip(CircleShape)
-//                    )
-//                    Text(
-//                        text = "텍스트",
-//                        textAlign = TextAlign.Left
-//                    )
-//                }
-////                열차 상태와 이름
-//                Row(
-//                    modifier = modifier
-//                        .height(24.dp)
-//                        .align(Alignment.CenterHorizontally),
-//                ) {
-//                    Text(
-//                        text = "${cardData.trainNo} 열차 ",
-//                        textAlign = TextAlign.Left,
-//                        color = Color.Black,
-//                        fontSize = 18.sp
-//                    )
-//                    Text(
-//                        text = if (cardData.updnLine != null && cardData.updnLine == 0) "상행" else "하행",
-//                        textAlign = TextAlign.Left,
-//                        color = Color.Gray,
-//                        fontSize = 12.sp
-//                    )
-//                }
-////                도착 열차
-//                Text(
-//                    text = "${cardData.targetStation} 도착",
-//                    textAlign = TextAlign.Left,
-//                    fontWeight = FontWeight.Bold,
-//                    fontSize = 24.sp,
-//                    color = Color.Black
-//                )
-////                열차 라인들.
-//                Column(
-//                    modifier = modifier.padding(2.dp)
-//                ) {
-//
-//                }
-//            }
-//        }
     }
 
     @Composable
