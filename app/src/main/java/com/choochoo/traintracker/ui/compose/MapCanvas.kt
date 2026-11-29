@@ -45,7 +45,7 @@ class MapCanvas(
     private val canvasState = MapCanvasState(drawingSettings)
     private val density = context.resources.displayMetrics.density
 
-    fun focusOn(stationName: String, focusScale: Float = 2.0f) {
+    fun focusOn(stationName: String, focusScale: Float = drawingSettings.focusScale) {
         val node = drawingSettings.nodeIdByName[stationName] ?.let {
             drawingSettings.route.nodes[it]
         }?: return
@@ -118,11 +118,18 @@ class MapCanvas(
                 contentAlignment = Alignment.Center
             ) {
                 backgroundCanvas.Background(
-                    canvasState, density,
+                    state = canvasState,
+                    density = density,
                     modifier = modifier.fillMaxSize()
                 )
                 animatorCanvas.Trains(
-                    density, trains, ripple.trainPhase,
+                    trains = trains,
+                    density = density,
+                    phase = ripple.trainPhase,
+                    modifier = modifier.fillMaxSize()
+                )
+                backgroundCanvas.StationLabels(
+                    density = density,
                     modifier = modifier.fillMaxSize()
                 )
             }

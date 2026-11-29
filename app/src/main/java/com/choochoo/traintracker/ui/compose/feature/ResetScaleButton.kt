@@ -14,7 +14,8 @@ fun ResetScaleButton(
     canvasState: MapCanvasState
 ) {
 //
-    if (canvasState.scale != 1f || canvasState.offset != Offset.Zero) {
+//    처음 화면(시작 배율, 이동 없음)에서 벗어났을 때만 버튼을 보여준다
+    if (!canvasState.isAtStart) {
 //        버튼
         Button(
             modifier = modifier,

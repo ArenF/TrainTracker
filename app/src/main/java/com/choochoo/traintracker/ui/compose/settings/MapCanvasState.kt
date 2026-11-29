@@ -22,7 +22,7 @@ class MapCanvasState(
     private val calc = DisplayCalc(settings)
 
 //    scale = 확대 비율, offset = 이동 Position. 상태는 transform 으로만 바꾼다
-    var scale by mutableFloatStateOf(1f)
+    var scale by mutableFloatStateOf(settings.initialScale)
         private set
     var offset by mutableStateOf(Offset.Zero)
         private set
@@ -58,8 +58,12 @@ class MapCanvasState(
 
     fun reset() {
         move(
-            1.0f,
+            settings.initialScale,
             Offset.Zero
         )
     }
+
+//    "처음으로" 버튼을 숨길지 정할 때 쓴다
+    val isAtStart: Boolean
+        get() = scale == settings.initialScale && offset == Offset.Zero
 }

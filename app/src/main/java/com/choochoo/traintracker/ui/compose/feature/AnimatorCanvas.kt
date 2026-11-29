@@ -74,8 +74,8 @@ class AnimatorCanvas(
     */
     @Composable
     fun Trains(
-        density: Float,
         trains: List<Train>,
+        density: Float,
         phase: Float,
         modifier: Modifier = Modifier,
     ) {

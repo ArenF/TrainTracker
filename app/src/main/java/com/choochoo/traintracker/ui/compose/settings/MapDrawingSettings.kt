@@ -24,13 +24,20 @@ data class MapDrawingSettings(
 //    안드로이드 기본 context
     val context: Context,
 //    노선도 좌표 배율. 역 사이 간격만 넓히고 원·선·글자 크기는 그대로 둔다.
-    val mapScale: Float = 2.2f,
+    val mapScale: Float = 3.6f,
 //    타원 비율. x·y 축을 다르게 늘려 원을 타원으로 만든다 (둘 다 1.0 = 정원).
 //    예: X=1.3, Y=1.0 → 가로로 긴 타원 / X=1.0, Y=1.3 → 세로로 긴 타원
     val ellipseRatioX: Float = 1.3f,
     val ellipseRatioY: Float = 1.0f,
-//    팬/줌 배율 설정 변수
-    val scaleLimit: ClosedFloatingPointRange<Float> = 0.5f..5.0f,
+//    팬/줌 배율 설정 변수.
+//    기준 노선도(mapScale 2.2)에서 맞춰 둔 값(시작 1배, 0.5 ~ 5배)을 지금 mapScale 에 맞춰 환산한다.
+//    → mapScale 을 바꿔도 처음 화면과 확대·축소 범위에서 노선도 전체가 보이는 크기는 그대로다.
+//    (mapScale 3.6 이면 시작 약 0.61배, 범위 약 0.31 ~ 3.06배)
+    val initialScale: Float = BASE_MAP_SCALE / mapScale,
+    val scaleLimit: ClosedFloatingPointRange<Float> =
+        (0.5f * BASE_MAP_SCALE / mapScale)..(5.0f * BASE_MAP_SCALE / mapScale),
+//    역 탭·검색으로 그 역에 초점을 맞출 때의 확대 배율 (기준 2배를 같은 방식으로 환산, mapScale 3.6 이면 약 1.22배)
+    val focusScale: Float = 2.0f * BASE_MAP_SCALE / mapScale,
     val movementLimit: ClosedFloatingPointRange<Float> = -2000.0f..2000.0f,
 
 //    선 크기(lineStroke), 역 크기(nodeRadius), 역 테두리(nodeBorder
@@ -40,11 +47,11 @@ data class MapDrawingSettings(
 
 //    역 이름 라벨
     val labelStyle: TextStyle = TextStyle(
-        fontSize = 8.sp,
+        fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
         color = Color(0xFF17302A)
     ),
-    val labelGap: Float = 2f,
+    val labelGap: Float = 8f,
 
 //    열차 아이콘 (남색 배지 + 흰 지하철 아이콘)
     val trainBadgeRadius: Float = 10f,
@@ -163,5 +170,10 @@ data class MapDrawingSettings(
             }
         }
         return Offset(cos(bestAngle), sin(bestAngle))
+    }
+
+    companion object {
+//        확대 범위를 처음 맞춘 때의 노선도 배율 (initialScale · scaleLimit 환산 기준)
+        const val BASE_MAP_SCALE: Float = 2.2f
     }
 }
