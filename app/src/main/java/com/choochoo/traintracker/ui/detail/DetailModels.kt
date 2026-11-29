@@ -2,12 +2,10 @@ package com.choochoo.traintracker.ui.detail
 
 data class ArrivalUiModel(
     val trainNo: String,
-
     val destination: String,
-
     val headingTo: String,
-
     val etaText: String,
+    val updnLine: Int = 0,
     val isLastTrain: Boolean = false,
     val isSelected: Boolean = false
 )
