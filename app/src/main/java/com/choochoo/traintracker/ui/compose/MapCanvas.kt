@@ -2,8 +2,9 @@ package com.choochoo.traintracker.ui.compose
 
 import android.annotation.SuppressLint
 import android.content.Context
+import androidx.compose.foundation.MutatePriority
+import androidx.compose.foundation.gestures.TransformableState
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,15 +46,22 @@ class MapCanvas(
     private val canvasState = MapCanvasState(drawingSettings)
     private val density = context.resources.displayMetrics.density
 
-    fun focusOn(stationName: String, focusScale: Float = drawingSettings.focusScale) {
+    private val focusOnTransformState: TransformableState = TransformableState { zoomChange, panChange, rotationChange ->
+        canvasState.transform(zoomChange, panChange, density)
+    }
+
+    suspend fun focusOn(stationName: String, focusScale: Float = drawingSettings.focusScale) {
         val node = drawingSettings.nodeIdByName[stationName] ?.let {
             drawingSettings.route.nodes[it]
         }?: return
-        canvasState.focusOn(
-            point = Offset(node.x, node.y),
-            scale = focusScale,
-            density = density
-        )
+
+        focusOnTransformState.transform(MutatePriority.Default) {
+            canvasState.focusOn(
+                point = Offset(node.x, node.y),
+                scale = focusScale,
+                density = density
+            )
+        }
     }
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -64,10 +72,6 @@ class MapCanvas(
     ) {
 //        열차 파장 위상 (애니메이션 기능은 MapAnimator 담당). 값은 Canvas 그리기 블록 안에서 읽는다
         val ripple = animatorCanvas.rememberRipplePhase()
-
-        val transformState = rememberTransformableState { zoomChange, panChange, _ ->
-            canvasState.transform(zoomChange, panChange, density)
-        }
 
 //        배경·열차 레이어를 Box 에 겹쳐 쌓는다. 팬/줌(transformable·graphicsLayer)은 Box 에 한 번만 걸어
 //        두 레이어가 함께 움직이게 한다.
@@ -87,7 +91,7 @@ class MapCanvas(
                 modifier = modifier
                     .fillMaxSize()
                     .clipToBounds()
-                    .transformable(transformState)
+                    .transformable(focusOnTransformState)
 //                    graphicsLayer가 처음 화면을 생성할 때의 데이터를 좌표를 직접 변경함.
 //                    pointerInput 앞에 두면 변환된 코드가 기존 설정 데이터와 섞여 몇몇 역이 인식이 안됨. 현재는 뒤로 배치하는 것으로 해결.
                     .pointerInput(Unit) {

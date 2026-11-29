@@ -27,6 +27,7 @@ import com.choochoo.traintracker.ui.ScreenViewModel
 import com.choochoo.traintracker.ui.Tab
 import com.choochoo.traintracker.ui.search.StationSelectViewModel
 import com.choochoo.traintracker.ui.tracking.TrackingViewModel
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -71,7 +72,12 @@ class MainScreen(
 
 //            바깥에서 온 초점 요청을 지도에 전달한다.
         LaunchedEffect(Unit) {
-            launch { selection.focus.filterNotNull().collect { mapCanvas.focusOn(it); selection.consumeFocus() } }
+            launch {
+                selection.focus.filterNotNull().collectLatest {
+                    selection.consumeFocus()
+                    mapCanvas.focusOn(it)
+                }
+            }
         }
 
         Column(
@@ -114,7 +120,6 @@ class MainScreen(
         NavigationBar(
             containerColor = Color.White,
             windowInsets = WindowInsets(0, 0, 0, 0),
-
         ) {
             NavigationBarItem(
                 selected = curTab == Tab.MAP,

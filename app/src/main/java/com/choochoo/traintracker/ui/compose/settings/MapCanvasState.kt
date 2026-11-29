@@ -7,6 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.util.lerp
 
 /*
     Canvas 팬·줌 상태 홀더.
@@ -39,9 +44,9 @@ class MapCanvasState(
         )
     }
 
-    fun focusOn(point: Offset, scale: Float, density: Float) {
+    suspend fun focusOn(point: Offset, scale: Float, density: Float) {
         val limitedScale = scale.coerceIn(settings.scaleLimit)
-        move(
+        animateMove(
             scale = limitedScale,
             moveTo = calc.clampOffset(
                 offset = calc.centerOn(point, limitedScale, density),
@@ -49,6 +54,37 @@ class MapCanvasState(
                 density = density
             )
         )
+    }
+
+    private suspend fun animateMove(
+        scale: Float,
+        moveTo: Offset
+    ) {
+        val startScale: Float = this.scale
+        val startOffset: Offset = this.offset
+
+        animate(
+            initialValue = 0.0f,
+            targetValue = 1.0f,
+            animationSpec = tween(
+                durationMillis = settings.focusMoveDurationMs,
+                easing = FastOutSlowInEasing
+            )
+        ) { fraction, _ ->
+            move(
+                scale = lerp(
+                    start = startScale,
+                    stop = scale,
+                    fraction = fraction
+                ),
+                moveTo = lerp(
+                    start = startOffset,
+                    stop = moveTo,
+                    fraction = fraction
+                )
+            )
+        }
+
     }
 
     fun move(scale: Float, moveTo: Offset) {
