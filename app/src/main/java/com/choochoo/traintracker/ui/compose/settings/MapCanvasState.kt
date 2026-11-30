@@ -10,6 +10,7 @@ import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.util.lerp
 
@@ -40,10 +41,13 @@ class MapCanvasState(
     var isFollowing: Boolean by mutableStateOf(false)
         private set
 
+//    "열차로" 를 누른 횟수.
+    var followRequest: Int by mutableIntStateOf(0)
+        private set
+
 //    제스처(확대·이동)를 받아 한계(scaleLimit·노선도 크기) 안으로 보정해 상태를 갱신한다.
 //    density 는 화면마다 달라 매번 받는다.
     fun transform(zoomChange: Float, panChange: Offset, density: Float) {
-        isFollowing = false
 
         scale = (scale * zoomChange).coerceIn(settings.scaleLimit)
 
@@ -113,6 +117,7 @@ class MapCanvasState(
 //    따라가기 켜기 (추적 시작 · "열차로" 버튼)
     fun follow() {
         isFollowing = true
+        followRequest += 1
     }
 
 //    따라가기 끄기 (추적 종료 · 다른 역 선택 · "처음으로")

@@ -112,9 +112,9 @@ class MapCanvas(
         val ripple = animatorCanvas.rememberRipplePhase()
 
 //        따라가는 중이면, 열차가 있는 역이 바뀔 때마다 카메라를 옮긴다.
-//        "열차로" 로 isFollowing 이 다시 켜질 때도 다시 실행돼 열차로 돌아간다.
+//        "열차로" 를 누르면 같은 역이어도 다시 실행돼 열차로 돌아간다. followRequest를 증가시킴
         val trackedStation: String? = trackingCardData?.currentStation
-        LaunchedEffect(trackedStation, canvasState.isFollowing) {
+        LaunchedEffect(trackedStation, canvasState.isFollowing, canvasState.followRequest) {
             if (trackedStation != null && canvasState.isFollowing) {
                 followTrain(trackedStation)
             }

@@ -477,8 +477,10 @@ private fun Buttons(
                 PrimaryButton("열차로", onFollow, Modifier.weight(1f))
                 OutlineButton("해제", onStop, Modifier.weight(1f))
             }
-            else ->
+            else -> {
+                OutlineButton("열차로", onFollow, Modifier.weight(1f))
                 OutlineButton("해제", onStop, Modifier.weight(1f))
+            }
         }
     }
 }
