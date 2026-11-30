@@ -13,9 +13,6 @@ function mapDirection(value: string): number {
   throw new Error(`운행 방향을 알 수 없습니다. ${value}`);
 }
 
-/**
- * 서울시 지하철 실시간 도착 데이터를 수집하고 Firebase RTDB에 저장한다.
- */
 export async function fetchAndSaveArrivalData() {
   const apiKey = process.env.SEOUL_API_KEY_01;
   if (!apiKey) {
@@ -66,15 +63,21 @@ export async function fetchAndSaveArrivalData() {
     throw new Error("도착 데이터 형식이 올바르지 않습니다.");
   }
 
-  // 데이터 가공
   const rows: SeoulArrivalRow[] = result.realtimeArrivalList ?? [];
 
-  // 가공할때 2호선 도착정보만 가져오도록 설정
-  const line2List = rows.filter(
-    (row) => row.subwayId === "1002"
+  const supportedSubwayIds = new Set([
+    "1001", "1002", "1003", "1004", "1005",
+    "1006", "1007", "1008", "1009",
+    "1063",
+    "1075",
+    "1077",
+    "1065",
+  ]);
+  const supportedRows = rows.filter(
+    (row) => supportedSubwayIds.has(row.subwayId)
   );
 
-  const arrivals: ArrivalRow[] = line2List.map((row) => {
+  const arrivals: ArrivalRow[] = supportedRows.map((row) => {
     return {
       statnNm: row.statnNm,
       updnLine: mapDirection(row.updnLine),
@@ -106,7 +109,6 @@ export async function fetchAndSaveArrivalData() {
   };
 }
 
-// HTTP 테스트 함수
 export const testFetchArrivalData = onRequest(
   {
     region: "asia-southeast1",
