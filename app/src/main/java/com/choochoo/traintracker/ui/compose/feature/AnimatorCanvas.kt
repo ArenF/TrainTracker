@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.painter.Painter
@@ -158,15 +159,13 @@ class AnimatorCanvas(
     fun DrawScope.drawTrains(badges: List<TrainBadgeData>, phase: Float, icon: Painter) {
 //        badges.sortedBy { it -> it.isTracked } - 추적 열차를 맨 위로 정렬.
 //        sortedBy 는 기본 ascending(오름차순)
-        for (badge in badges.sortedBy { it -> it.isTracked }) {
+        for (badge in badges.sortedBy { badge -> badge.isTracked }) {
             drawTrainBadge(
                 data = badge,
                 phase = phase,
                 icon = icon
             )
         }
-
-
     }
 
     private fun DrawScope.drawTrainBadge(
@@ -243,8 +242,12 @@ class AnimatorCanvas(
         drawCircle(Color.White, radius = radius + 2f, center = pos)
         drawCircle(color, radius = radius, center = pos)
 
-        translate(pos.x - iconSize / 2f, pos.y - iconSize / 2f) {
-            with(icon) { draw(Size(iconSize, iconSize), colorFilter = ColorFilter.tint(Color.White)) }
+        //        (VectorPainter 는 마지막에 그린 크기를 저장해 재사용하므로, 크기를 바꿔 그리면 다른 배지 아이콘까지 커진다)
+        val baseSize: Float = settings.trainIconSize
+        scale(scale = iconSize / baseSize, pivot = pos) {
+            translate(pos.x - baseSize / 2f, pos.y - baseSize / 2f) {
+                with(icon) { draw(Size(baseSize, baseSize), colorFilter = ColorFilter.tint(Color.White)) }
+            }
         }
     }
 
