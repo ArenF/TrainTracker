@@ -32,9 +32,19 @@ class MapCanvasState(
     var offset by mutableStateOf(Offset.Zero)
         private set
 
+//    "처음으로" 버튼을 숨길지 정할 때 쓴다
+    val isAtStart: Boolean
+        get() = scale == settings.initialScale && offset == Offset.Zero
+
+//    추적 중 카메라가 열차를 따라가는지. 지도를 직접 만지면 멈추고, "열차로" 버튼으로 다시 켠다
+    var isFollowing: Boolean by mutableStateOf(false)
+        private set
+
 //    제스처(확대·이동)를 받아 한계(scaleLimit·노선도 크기) 안으로 보정해 상태를 갱신한다.
 //    density 는 화면마다 달라 매번 받는다.
     fun transform(zoomChange: Float, panChange: Offset, density: Float) {
+        isFollowing = false
+
         scale = (scale * zoomChange).coerceIn(settings.scaleLimit)
 
         offset = calc.clampOffset(
@@ -93,13 +103,20 @@ class MapCanvasState(
     }
 
     fun reset() {
+        unfollow()
         move(
             settings.initialScale,
             Offset.Zero
         )
     }
 
-//    "처음으로" 버튼을 숨길지 정할 때 쓴다
-    val isAtStart: Boolean
-        get() = scale == settings.initialScale && offset == Offset.Zero
+//    따라가기 켜기 (추적 시작 · "열차로" 버튼)
+    fun follow() {
+        isFollowing = true
+    }
+
+//    따라가기 끄기 (추적 종료 · 다른 역 선택 · "처음으로")
+    fun unfollow() {
+        isFollowing = false
+    }
 }
