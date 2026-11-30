@@ -10,4 +10,7 @@ interface TrainDao {
 
     // 열차 번호로 특정 열차 정보 가져오기
     suspend fun getTrain(trainNo: String): Train?
+
+    suspend fun getTrainUpdatedAt(): Long? = null
+
 }

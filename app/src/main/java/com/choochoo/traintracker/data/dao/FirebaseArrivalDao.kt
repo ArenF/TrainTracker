@@ -1,5 +1,6 @@
 package com.choochoo.traintracker.data.dao
 
+import com.choochoo.traintracker.data.model.normalizeStationName
 import com.choochoo.traintracker.data.model.Arrival
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.tasks.await
@@ -32,9 +33,17 @@ class FirebaseArrivalDao : ArrivalDao {
                 continue
             }
 
-            val updnLine = (trainSnapshot.child("updnLine").value as? Number)?.toInt() ?: 0
+            val rawBstatnNm = trainSnapshot.child("bstatnNm").value as? String ?: ""
+            val serverUpdnLine = (trainSnapshot.child("updnLine").value as? Number)?.toInt() ?: 0
 
-            val bstatnNm = trainSnapshot.child("bstatnNm").value as? String ?: ""
+            // 지선은 상행/하행이라 시트 방향과 반대 -> 종착역으로 다시 정한다 (0: 이전 역 방면, 1: 다음 역 방면)
+            val updnLine = when (rawBstatnNm) {
+                "신설동", "까치산" -> 1
+                "성수지선", "신도림지선" -> 0
+                else -> serverUpdnLine
+            }
+
+            val bstatnNm = normalizeStationName(rawBstatnNm)
 
             val trainLineNm = if (bstatnNm != "") {
                 "${bstatnNm}행"

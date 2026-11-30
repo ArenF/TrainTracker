@@ -16,4 +16,8 @@ class   TrainRepository(
     suspend fun getTrain(trainNo: String): Train? {
         return trainDao.getTrain(trainNo)
     }
+
+    // 열차 데이터 마지막 갱신 시각
+    suspend fun getTrainUpdatedAt(): Long? = trainDao.getTrainUpdatedAt()
+
 }

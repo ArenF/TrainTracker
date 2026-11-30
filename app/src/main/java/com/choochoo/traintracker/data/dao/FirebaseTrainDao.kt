@@ -1,5 +1,6 @@
 package com.choochoo.traintracker.data.dao
 
+import com.choochoo.traintracker.data.model.normalizeStationName
 import com.choochoo.traintracker.data.model.Train
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.tasks.await
@@ -27,8 +28,9 @@ class FirebaseTrainDao : TrainDao {
                 trainNo = trainSnapshot.child("trainNo")
                     .value as? String ?: "",
 
-                statnNm = trainSnapshot.child("statnNm")
-                    .value as? String ?: "",
+                statnNm = normalizeStationName(
+                    trainSnapshot.child("statnNm").value as? String ?: ""
+                ),
 
                 updnLine = (trainSnapshot.child("updnLine").value as? Number)
                     ?.toInt() ?: 0,
@@ -64,7 +66,7 @@ class FirebaseTrainDao : TrainDao {
             if (firebaseTrainNo == trainNo) {
                 return Train(
                     trainNo = firebaseTrainNo,
-                    statnNm = trainSnapshot.child("statnNm").value as? String ?: "",
+                    statnNm = normalizeStationName(trainSnapshot.child("statnNm").value as? String ?: ""),
                     updnLine = (trainSnapshot.child("updnLine").value as? Number)?.toInt() ?: 0,
                     trainSttus = (trainSnapshot.child("trainSttus").value as? Number)?.toInt() ?: 0,
                     statnTnm = trainSnapshot.child("statnTnm").value as? String ?: "",
@@ -74,4 +76,11 @@ class FirebaseTrainDao : TrainDao {
         }
         return null
     }
+
+    // 열차 데이터 마지막 갱신 시각(ms)
+    override suspend fun getTrainUpdatedAt(): Long? {
+        val snapshot = database.child("metadata").child("trainUpdatedAt").get().await()
+        return (snapshot.value as? Number)?.toLong()
+    }
+
 }
