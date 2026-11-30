@@ -106,11 +106,11 @@ class MapCanvasState(
         this.offset = moveTo
     }
 
-    fun reset() {
+    suspend fun animateReset() {
         unfollow()
-        move(
-            settings.initialScale,
-            Offset.Zero
+        animateMove(
+            scale = settings.initialScale,
+            moveTo = Offset.Zero
         )
     }
 

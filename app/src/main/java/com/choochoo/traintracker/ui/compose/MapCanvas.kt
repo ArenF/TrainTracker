@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -30,6 +31,7 @@ import com.choochoo.traintracker.ui.compose.feature.ResetScaleButton
 import com.choochoo.traintracker.ui.compose.feature.TrackingCard
 import com.choochoo.traintracker.ui.tracking.BranchPlatform
 import com.choochoo.traintracker.ui.tracking.TrackingCardData
+import kotlinx.coroutines.launch
 
 /*
     데이터를 2가지로 분리.
@@ -97,6 +99,14 @@ class MapCanvas(
         }
     }
 
+    private suspend fun resetWithAnimate() {
+        canvasState.unfollow()
+
+        focusOnTransformState.transform(MutatePriority.Default) {
+            canvasState.animateReset()
+        }
+    }
+
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @Composable
     fun SubwayMap(
@@ -120,6 +130,9 @@ class MapCanvas(
             }
         }
 
+//        카메라 애니메이션(suspend)을 시작하기 위한 범위값
+        val resetScope = rememberCoroutineScope()
+
 //        배경·열차 레이어를 Box 에 겹쳐 쌓는다. 팬/줌(transformable·graphicsLayer)은 Box 에 한 번만 걸어
 //        두 레이어가 함께 움직이게 한다.
         Scaffold(
@@ -127,7 +140,8 @@ class MapCanvas(
             topBar = {
                 ResetScaleButton(
                     modifier = modifier,
-                    canvasState = canvasState
+                    canvasState = canvasState,
+                    onReset = { resetScope.launch { resetWithAnimate() } }
                 )
             }
         ) {
