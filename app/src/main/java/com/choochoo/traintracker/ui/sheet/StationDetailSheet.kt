@@ -70,7 +70,6 @@ class StationDetailSheet : BottomSheetDialogFragment() {
         }
         binding.trackButton.setOnClickListener {
             val trainNo = viewModel.uiState.value.selectedTrainNo ?: return@setOnClickListener
-            Toast.makeText(requireContext(), "추적모드 : 열차 $trainNo", Toast.LENGTH_SHORT).show()
             tracking.track(trainNo, viewModel.uiState.value.stationName)
             dismiss()
         }
