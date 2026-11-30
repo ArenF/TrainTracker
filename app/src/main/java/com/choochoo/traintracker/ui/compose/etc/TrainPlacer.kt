@@ -104,11 +104,12 @@ class TrainPlacer(
 
     /*
         열차가 다음에 갈 역 ID를 출력, 다음 역이 없으면 null
-        - 본선과 지선의 구분은 종착역으로 설정.
-        - API 상으로 지선으로 빠지는 열차는 해당 역 끝에 지선을 표시, branchNeighborId 를 통해서 지선 확인이면 처리후 branchNeighborId로 전송.
+        - 본선 역은 updnLine 으로, 지선 역은 종착역으로 방향을 정함.
+        - 분기역(신도림 · 성수)의 지선 승강장에 있는 열차는 branchNeighborId 로
+          바깥쪽으로 나가면 그 역으로, 안쪽으로 들어온 열차는 null로 처리한다.
     */
     private fun nextStationId(train: Train, stationId: String): String? {
-        val branchNeighborId: String? = branchNeighborId(train)
+        val branchNeighborId: String? = branchNeighborId(train, stationId)
         if (branchNeighborId != null) {
             return if (isGoingOutward(train)) branchNeighborId else null
         }
@@ -128,18 +129,18 @@ class TrainPlacer(
     }
 
 //    분기역의 지선 승강장에 있는 열차면 지선 쪽 이웃 역 ID (아니면 null)
-    private fun branchNeighborId(train: Train): String? {
-        val platformName: String = train.statnNm.substringBefore("(").trim()
-        if (!BranchPlatform.isBranchPlatform(platformName)) return null
-
-        val junctionId: String = settings.nodeIdByName[BranchPlatform.stationOf(platformName)] ?: return null
-        return branchNeighborOfJunction[junctionId]
+    private fun branchNeighborId(train: Train, stationId: String): String? {
+        val branchNeighborId: String = branchNeighborOfJunction[stationId] ?: return null
+//        바깥쪽으로 나가는 열차(까치산 · 신설동행) 또는 지선 승강장으로 들어오는 열차(신도림지선 · 성수지선행)
+        val terminal: String = train.statnTnm.removeSuffix("종착").trim()
+        val isBranchTrain: Boolean = terminal in BRANCH_OUTWARD_TERMINALS || BranchPlatform.isBranchPlatform(terminal)
+        return if (isBranchTrain) branchNeighborId else null
     }
 
 //    이전 역 ID: 다음 역의 반대쪽 이웃. 다음 역이 없으면(끝역) 이어진 이웃이 곧 이전 역이다.
 //    지선 승강장은 지선 쪽으로만 이어지므로, 안쪽으로 들어온 열차의 이전 역은 지선 쪽 이웃이고 바깥쪽으로 나가는 열차는 이전 역이 없다
     private fun previousStationId(train: Train, stationId: String, nextStationId: String?): String? {
-        val branchNeighborId: String? = branchNeighborId(train)
+        val branchNeighborId: String? = branchNeighborId(train, stationId)
         if (branchNeighborId != null) {
             return if (nextStationId == null) branchNeighborId else null
         }
