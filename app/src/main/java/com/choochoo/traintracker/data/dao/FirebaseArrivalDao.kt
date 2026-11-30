@@ -15,7 +15,7 @@ class FirebaseArrivalDao : ArrivalDao {
     override suspend fun getArrivals(statnNm: String): List<Arrival> {
 
         // Firebase에서 도착 데이터 가져오기
-        val snapshot = database.child("arrivals").get().await()
+        val snapshot = database.child("arrivals").child(LINE_2).get().await()
 
         val arrivalList = ArrayList<Arrival>()
 
@@ -67,5 +67,9 @@ class FirebaseArrivalDao : ArrivalDao {
         }
 
         return arrivalList
+    }
+
+    companion object {
+        private const val LINE_2: String = "1002"
     }
 }
