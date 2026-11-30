@@ -10,3 +10,4 @@
 local.properties
 .agents/
 skills-lock.json
+.kotlin/
