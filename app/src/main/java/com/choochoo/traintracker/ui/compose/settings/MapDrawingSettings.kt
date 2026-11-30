@@ -62,8 +62,9 @@ data class MapDrawingSettings(
     val rippleYellowColor: Color = Color(0xFFFFEA00),
     val rippleRedColor: Color = Color(0xFFFF746C),
 
-//    추적 열차 테두리 설정
-    val trackRingColor: Color = Color(0xFF006863),
+//    추적 열차 컬러 설정
+    val trackedTrainColor: Color = Color(0xFF7B3FE4),
+    val trackedBadgeScale: Float = 1.3f,
 
 //    같은 역에 있는 열차 수 배지
     val countBadgeRadius: Float = 6f,

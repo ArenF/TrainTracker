@@ -82,16 +82,18 @@ class AnimatorCanvas(
         density: Float,
         phase: Float,
         modifier: Modifier = Modifier,
+        trackedTrainNo: String? = null,
+        targetStation: String? = null
     ) {
         val icon = rememberVectorPainter(Icons.Filled.DirectionsSubway)
 
 //        위치·방향·묶기 계산은 열차 목록이 바뀔 때(30초마다)만 한다.
 //        파장 애니메이션 때문에 Canvas 는 매 프레임 다시 그려지므로, 그리기 안에서 계산하지 않는다.
-        val badges: List<TrainBadgeData> = remember(trains) {
+        val badges: List<TrainBadgeData> = remember(trains, trackedTrainNo, targetStation) {
             placer.place(
                 trains = trains,
-                trackedTrainNo = null,
-                targetStation = null,
+                trackedTrainNo = trackedTrainNo,
+                targetStation = targetStation,
             )
         }
 
@@ -154,7 +156,9 @@ class AnimatorCanvas(
         위치·방향·묶기는 TrainPlacer 가 계산하고(Trains 에서 remember), 여기서는 그 결과를 그리기만 한다.
     */
     fun DrawScope.drawTrains(badges: List<TrainBadgeData>, phase: Float, icon: Painter) {
-        for (badge in badges) {
+//        badges.sortedBy { it -> it.isTracked } - 추적 열차를 맨 위로 정렬.
+//        sortedBy 는 기본 ascending(오름차순)
+        for (badge in badges.sortedBy { it -> it.isTracked }) {
             drawTrainBadge(
                 data = badge,
                 phase = phase,
@@ -171,6 +175,10 @@ class AnimatorCanvas(
         icon: Painter
     ) {
 
+        val trackedScale = if (data.isTracked) settings.trackedBadgeScale else 1.0f
+        val radius: Float = settings.trainBadgeRadius * trackedScale
+        val badgeColor: Color = if (data.isTracked) settings.trackedTrainColor else settings.trainColor
+
 //        추적 중이고, 목표 역에 위치해 있고, 진입(ENTERING) 중 또는 도착(ARRIVED) 중이면 급한 상황
         val hurry = (data.isTracked) &&
                 (data.isAtTarget) &&
@@ -186,31 +194,39 @@ class AnimatorCanvas(
             pos = data.position,
             phase = if (hurry) (phase * 2) % 1f else phase,
             color = rippleColor,
+            radius = radius,
+            maxRadius = settings.rippleMaxRadius * trackedScale
         )
 
         drawBadge(
             pos = data.position,
-            icon = icon
+            icon = icon,
+            radius = radius,
+            color = badgeColor,
+            iconSize = settings.trainIconSize * trackedScale
         )
         drawArrow(
             pos = data.position,
-            head = data.heading
+            head = data.heading,
+            radius = radius,
+            color = badgeColor
         )
 
-        if (data.isTracked) drawTrackRing(data.position)
-        if (data.count > 1) drawCountBadge(data.position, data.count)
+        if (data.count > 1) drawCountBadge(data.position, data.count, radius)
     }
 
     private fun DrawScope.drawRipple(
         pos: Offset,
         phase: Float,
-        color: Color
+        color: Color,
+        radius: Float,
+        maxRadius: Float
     ) {
         for (shift in floatArrayOf(0f, 0.5f)) {
             val phaseRound = (phase + shift) % 1f
             drawCircle(
                 color = color.copy(alpha = 0.35f * (1f - phaseRound)),
-                radius = settings.trainBadgeRadius + (settings.rippleMaxRadius - settings.trainBadgeRadius) * phaseRound,
+                radius = radius + (maxRadius - radius) * phaseRound,
                 center = pos
             )
         }
@@ -219,23 +235,27 @@ class AnimatorCanvas(
     private fun DrawScope.drawBadge(
         pos: Offset,
         icon: Painter,
+        radius: Float,
+        color: Color,
+        iconSize: Float
     ) {
-//        아이콘 배지: 흰 테두리원 + 남색원 + 흰 지하철 아이콘
-        drawCircle(Color.White, radius = settings.trainBadgeRadius + 2f, center = pos)
-        drawCircle(settings.trainColor, radius = settings.trainBadgeRadius, center = pos)
-        val s = settings.trainIconSize
-        translate(pos.x - s / 2f, pos.y - s / 2f) {
-            with(icon) { draw(Size(s, s), colorFilter = ColorFilter.tint(Color.White)) }
+//        아이콘 배지: 흰 테두리원 + 배지색 원(일반 남색 · 추적 보라) + 흰 지하철 아이콘
+        drawCircle(Color.White, radius = radius + 2f, center = pos)
+        drawCircle(color, radius = radius, center = pos)
+
+        translate(pos.x - iconSize / 2f, pos.y - iconSize / 2f) {
+            with(icon) { draw(Size(iconSize, iconSize), colorFilter = ColorFilter.tint(Color.White)) }
         }
     }
 
     private fun DrawScope.drawArrow(
         pos: Offset,
-        head: Offset
+        head: Offset,
+        radius: Float,
+        color: Color
     ) {
         if (head == Offset.Zero) return
 
-        val radius = settings.trainBadgeRadius
         val side = Offset(-head.y, head.x) //진행 방향에 수직이 되도록
         val arrowDirection = pos + head * (radius + 7.0f)
         val base = pos + head * (radius + 1.0f)
@@ -259,33 +279,17 @@ class AnimatorCanvas(
         )
         drawPath(
             path = arrow,
-            color = settings.trainColor
-        )
-    }
-
-    private fun DrawScope.drawTrackRing(pos: Offset) {
-        val ringRadius = settings.trainBadgeRadius + 9.0f
-
-        drawCircle(
-            color = Color.White,
-            radius = ringRadius,
-            center = pos,
-            style = Stroke(width = 4.5f)
-        )
-        drawCircle(
-            color = settings.trackRingColor,
-            radius = ringRadius,
-            center = pos,
-            style = Stroke(width = 2.5f)
+            color = color
         )
     }
 
     private fun DrawScope.drawCountBadge(
         pos: Offset,
-        count: Int
+        count: Int,
+        radius: Float
     ) {
         if (count >= 2) {
-            val centerOffset = pos + Offset(settings.trainBadgeRadius * 0.8f, -settings.trainBadgeRadius * 0.8f)
+            val centerOffset = pos + Offset(radius * 0.8f, -radius * 0.8f)
             drawCircle(Color.White, radius = settings.countBadgeRadius + 1.5f, center = centerOffset)
             drawCircle(settings.countBadgeColor, radius = settings.countBadgeRadius, center = centerOffset)
 

@@ -178,7 +178,9 @@ class MapCanvas(
                         trains = trains,
                         density = density,
                         phase = ripple.trainPhase,
-                        modifier = modifier.fillMaxSize()
+                        modifier = modifier.fillMaxSize(),
+                        trackedTrainNo = trackingCardData?.trainNo,
+                        targetStation = trackingCardData?.targetStation
                     )
                     backgroundCanvas.StationLabels(
                         density = density,
