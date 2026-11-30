@@ -300,7 +300,8 @@
       "id": "1002000240",
       "name": "신촌",
       "lineNames": [
-        "2"
+        "2",
+        "경의중앙"
       ]
     },
     {
@@ -350,6 +351,7 @@
       "id": "1002000247",
       "name": "신설동",
       "lineNames": [
+        "1",
         "2"
       ]
     },
@@ -378,7 +380,3275 @@
       "id": "1002000251",
       "name": "까치산",
       "lineNames": [
-        "2"
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "stn_9614672b565a",
+      "name": "가능",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_73f89a6f52fb",
+      "name": "가산디지털단지",
+      "lineNames": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_f0bf645a09c0",
+      "name": "간석",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_b30151a36b91",
+      "name": "개봉",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_bc69ef01dc7c",
+      "name": "관악",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_ad2166ef707c",
+      "name": "광명",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_882b1bc87b02",
+      "name": "광운대",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_68c8dd7ffb19",
+      "name": "구로",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_fab28d2cf75c",
+      "name": "구일",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_21f179b8bddd",
+      "name": "군포",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_1a15a7f731e5",
+      "name": "금정",
+      "lineNames": [
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "stn_234eb7e5b263",
+      "name": "금천구청",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_8ed477838ce2",
+      "name": "남영",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_04b694972d2d",
+      "name": "노량진",
+      "lineNames": [
+        "1",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_d4ebb8e9949d",
+      "name": "녹양",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_af052c6582a5",
+      "name": "녹천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_6f4fb445fca5",
+      "name": "당정",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_f55fd7135dcb",
+      "name": "대방",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_55697c5f2fb4",
+      "name": "덕계",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_9b87348aa5a5",
+      "name": "덕정",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_89a49a8f2594",
+      "name": "도봉",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_3a182667410b",
+      "name": "도봉산",
+      "lineNames": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_f043bdf6df4a",
+      "name": "도원",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_4d9f5680b8d0",
+      "name": "도화",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_df484b5377f4",
+      "name": "독산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_dc5f844097bb",
+      "name": "동대문",
+      "lineNames": [
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "stn_a64041593e7a",
+      "name": "동두천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_7e83939a7cf9",
+      "name": "동두천중앙",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_a3a4a3563c92",
+      "name": "동묘앞",
+      "lineNames": [
+        "1",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_9d5866224c11",
+      "name": "동암",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_224ab243f418",
+      "name": "동인천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_24facc801d45",
+      "name": "두정",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_e14ce738b0d0",
+      "name": "망월사",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_1594321555fd",
+      "name": "명학",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_a5bdad9485cf",
+      "name": "방학",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_6e37b8a3f8d3",
+      "name": "배방",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_2fe811b95eb4",
+      "name": "백운",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_bf7116e7aa71",
+      "name": "병점",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_308e14c33c5d",
+      "name": "보산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_d429fce5fe04",
+      "name": "봉명",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_a6c65d162859",
+      "name": "부개",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_894682d981f9",
+      "name": "부천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_f0371e158b35",
+      "name": "부평",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_d502489fc151",
+      "name": "서동탄",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_ea9858eeebb6",
+      "name": "서울",
+      "lineNames": [
+        "1",
+        "4",
+        "경의중앙",
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_2163b9a88d41",
+      "name": "서정리",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_40b182b5d6cb",
+      "name": "석계",
+      "lineNames": [
+        "1",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_dfcb25b819a8",
+      "name": "석수",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_362b8bde471a",
+      "name": "성균관대",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_695c35aa75af",
+      "name": "성환",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_d7cf9270e65f",
+      "name": "세류",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_e3ca1156db19",
+      "name": "세마",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_dc0e5ec0626b",
+      "name": "소사",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_c9db5364c92e",
+      "name": "소요산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_900a20bc0cf8",
+      "name": "송내",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_8fed201f8904",
+      "name": "송탄",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_08ccbbe91258",
+      "name": "수원",
+      "lineNames": [
+        "1",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_3bf97ed06214",
+      "name": "신길",
+      "lineNames": [
+        "1",
+        "5"
+      ]
+    },
+    {
+      "id": "stn_b2f1f3cc8443",
+      "name": "신이문",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_432a4ebc6328",
+      "name": "신창",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_3fd4648a8b8f",
+      "name": "쌍용",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_37f4e224b254",
+      "name": "아산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_a730c371946e",
+      "name": "안양",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_ac4f4ab96da0",
+      "name": "양주",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_2f28e2646f50",
+      "name": "역곡",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_171961bc6371",
+      "name": "연천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_0fd350bf45b8",
+      "name": "영등포",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_72f7878d7478",
+      "name": "오류동",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_52a4e8a3736f",
+      "name": "오산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_b47302c66587",
+      "name": "오산대",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_d745d449c699",
+      "name": "온수",
+      "lineNames": [
+        "1",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_98d377c0b74c",
+      "name": "온양온천",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_015b18f7a44f",
+      "name": "외대앞",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_9592cb6299e6",
+      "name": "용산",
+      "lineNames": [
+        "1",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_666ab4361068",
+      "name": "월계",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_88bb4563afa2",
+      "name": "의왕",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_6ea0267a4d80",
+      "name": "의정부",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_41402f7ed118",
+      "name": "인천",
+      "lineNames": [
+        "1",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8fb7672cdf34",
+      "name": "전곡",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_f553f7db37bd",
+      "name": "제기동",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_f9ab8e195f25",
+      "name": "제물포",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_5121f38c9df1",
+      "name": "종각",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_95f0808a6253",
+      "name": "종로3가",
+      "lineNames": [
+        "1",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "stn_d428a8b4b607",
+      "name": "종로5가",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_03b05d716497",
+      "name": "주안",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_9b42e42ee4b7",
+      "name": "중동",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_203e167732ca",
+      "name": "지행",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_325ecd1e3b2c",
+      "name": "직산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_7faaa9c649fa",
+      "name": "진위",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_ce8776d868ec",
+      "name": "창동",
+      "lineNames": [
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "stn_ffee12337a4e",
+      "name": "천안",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_4465daa5df8f",
+      "name": "청량리",
+      "lineNames": [
+        "1",
+        "경의중앙",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_7922acb5a23a",
+      "name": "청산",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_b3dc38317c1c",
+      "name": "탕정",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_f560dc603db9",
+      "name": "평택",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_61c46041b2c3",
+      "name": "평택지제",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_06f1c5720984",
+      "name": "화서",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_8845d385e379",
+      "name": "회기",
+      "lineNames": [
+        "1",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_5f5d763a410f",
+      "name": "회룡",
+      "lineNames": [
+        "1"
+      ]
+    },
+    {
+      "id": "stn_153f676a5c0b",
+      "name": "가락시장",
+      "lineNames": [
+        "3",
+        "8"
+      ]
+    },
+    {
+      "id": "stn_55eaabde50be",
+      "name": "경복궁",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_6f3e365db43c",
+      "name": "경찰병원",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_d12a539b5d91",
+      "name": "고속터미널",
+      "lineNames": [
+        "3",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_24079445484b",
+      "name": "구파발",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_8fbeb8d2d54f",
+      "name": "금호",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_9b938408f72a",
+      "name": "남부터미널",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_4b9a003451c3",
+      "name": "녹번",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_8cb98cfa91a9",
+      "name": "대곡",
+      "lineNames": [
+        "3",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_f5a874fb4510",
+      "name": "대청",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_1563b574fbc1",
+      "name": "대치",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_c65f61d601b4",
+      "name": "대화",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_8d467bb62040",
+      "name": "도곡",
+      "lineNames": [
+        "3",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_f408a789b2b0",
+      "name": "독립문",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_e90c30e03cb2",
+      "name": "동대입구",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_bf62438a53b5",
+      "name": "마두",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_41db23a2193d",
+      "name": "매봉",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_420872c87a38",
+      "name": "무악재",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_c87c17cf26b6",
+      "name": "백석",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_115f3577e183",
+      "name": "불광",
+      "lineNames": [
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_9bd98426d156",
+      "name": "삼송",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_7f0f6e418fcf",
+      "name": "수서",
+      "lineNames": [
+        "3",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8f4f83e0bdf6",
+      "name": "신사",
+      "lineNames": [
+        "3",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_a56e6269d9d8",
+      "name": "안국",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_1815be29ab71",
+      "name": "압구정",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_686287e678dc",
+      "name": "약수",
+      "lineNames": [
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_9c558abc434f",
+      "name": "양재",
+      "lineNames": [
+        "3",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_e0622cabd828",
+      "name": "연신내",
+      "lineNames": [
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_961f28045b5c",
+      "name": "오금",
+      "lineNames": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "stn_d18e7095878d",
+      "name": "옥수",
+      "lineNames": [
+        "3",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_25431d2a6655",
+      "name": "원당",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_fd55d4b41630",
+      "name": "원흥",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_502daed696f1",
+      "name": "일원",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_603ede5ed84e",
+      "name": "잠원",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_ad8ea48406e4",
+      "name": "정발산",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_a102a6ce7dbf",
+      "name": "주엽",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_6edf2e385445",
+      "name": "지축",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_6529065cb674",
+      "name": "충무로",
+      "lineNames": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "stn_3d670ef8aec0",
+      "name": "학여울",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_7ea2e7faec2c",
+      "name": "홍제",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_4b5f911b5341",
+      "name": "화정",
+      "lineNames": [
+        "3"
+      ]
+    },
+    {
+      "id": "stn_46d0a310f1ae",
+      "name": "경마공원",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_4d30f581ea41",
+      "name": "고잔",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_0ddbb816b2f7",
+      "name": "과천",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_c61336e0c666",
+      "name": "길음",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_8a2247f6df8d",
+      "name": "남태령",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_6e967544d0a5",
+      "name": "노원",
+      "lineNames": [
+        "4",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_acb671ca25a6",
+      "name": "대공원",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_9161ec70f779",
+      "name": "대야미",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_4d158170d80f",
+      "name": "동작",
+      "lineNames": [
+        "4",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_e34ece8b8ef1",
+      "name": "명동",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_97fcefeae71c",
+      "name": "미아",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_73dcf5f6e3cd",
+      "name": "미아사거리",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_7a477d437f3b",
+      "name": "반월",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_5287acf0a7d9",
+      "name": "범계",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_2e0a98c832ac",
+      "name": "별내",
+      "lineNames": [
+        "4",
+        "8"
+      ]
+    },
+    {
+      "id": "stn_4176c461cbfd",
+      "name": "별내별가람",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_ac42dc817f2c",
+      "name": "불암산",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_2146f149b474",
+      "name": "산본",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_d33fba54356e",
+      "name": "삼각지",
+      "lineNames": [
+        "4",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_0bf2cff6a9fb",
+      "name": "상계",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_2c4ddf494a67",
+      "name": "상록수",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_e14ba4e2fa08",
+      "name": "선바위",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_a6731aaa180c",
+      "name": "성신여대입구",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_a0068832a2c5",
+      "name": "수리산",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_772f6abb8f9b",
+      "name": "수유",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_1bcb11f009eb",
+      "name": "숙대입구",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_9e8c2ef9e4de",
+      "name": "신길온천",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8606bfc72592",
+      "name": "신용산",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_685c716f8cb6",
+      "name": "쌍문",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_d26daca828e4",
+      "name": "안산",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_b243e042ec23",
+      "name": "오남",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_4f1205c29997",
+      "name": "오이도",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_0657367f5268",
+      "name": "이수",
+      "lineNames": [
+        "4",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_d250f1e56ed7",
+      "name": "이촌",
+      "lineNames": [
+        "4",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_3a5b716f0855",
+      "name": "인덕원",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_feab77bc6ce6",
+      "name": "정부과천청사",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_52630cd158f5",
+      "name": "정왕",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_00d61f4ed3e0",
+      "name": "중앙",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_4ebe642f90ef",
+      "name": "진접",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_1937a5a8d7ab",
+      "name": "초지",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_ae53c10ec206",
+      "name": "평촌",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_332011bace87",
+      "name": "한대앞",
+      "lineNames": [
+        "4",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_7d873dc96099",
+      "name": "한성대입구",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_36fa3e5352c5",
+      "name": "혜화",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_fd537574f1d8",
+      "name": "회현",
+      "lineNames": [
+        "4"
+      ]
+    },
+    {
+      "id": "stn_a44dd09097f5",
+      "name": "강동",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_b45882f07f1e",
+      "name": "강일",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_7b4c13a34955",
+      "name": "개롱",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_ccfd3876e082",
+      "name": "개화산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_fb5ef7ef740c",
+      "name": "거여",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_4057563fcd93",
+      "name": "고덕",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_c71bf579fb4a",
+      "name": "공덕",
+      "lineNames": [
+        "5",
+        "6",
+        "경의중앙",
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_9947a3dd11cf",
+      "name": "광나루",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_bdf15b12f386",
+      "name": "광화문",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_50a182bf4695",
+      "name": "군자",
+      "lineNames": [
+        "5",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_bd60951c139b",
+      "name": "굽은다리",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_e0373880c183",
+      "name": "길동",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_20aa329a0642",
+      "name": "김포공항",
+      "lineNames": [
+        "5",
+        "9",
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_0c202389b914",
+      "name": "답십리",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_fd02b4f2f153",
+      "name": "둔촌동",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_3a30cb67cbc0",
+      "name": "마곡",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_e41d3433d4dc",
+      "name": "마장",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_463eb6625773",
+      "name": "마천",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_2e7827813a20",
+      "name": "마포",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_af7686fb0d96",
+      "name": "명일",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_f1f35bf12b8a",
+      "name": "목동",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_cb5eab93e6de",
+      "name": "미사",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_a6e77ec72632",
+      "name": "발산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_438910c72d12",
+      "name": "방이",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_dffb4b5e06c0",
+      "name": "방화",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_c7d6fe3556c0",
+      "name": "상일동",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_fad58d4ba805",
+      "name": "서대문",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_c183e5caf480",
+      "name": "송정",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_c6342240705f",
+      "name": "신금호",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_15b744a41fe3",
+      "name": "신정",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_b4b1e97f0f5b",
+      "name": "아차산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_5195c5ebe74f",
+      "name": "애오개",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_3c477292048c",
+      "name": "양평",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_5f40b290048b",
+      "name": "여의나루",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_8a31e1ce8428",
+      "name": "여의도",
+      "lineNames": [
+        "5",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_c1d942e8fda3",
+      "name": "영등포시장",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_c3f209978a5b",
+      "name": "오목교",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_f46087c95dc9",
+      "name": "올림픽공원",
+      "lineNames": [
+        "5",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_f2d749f0fcf2",
+      "name": "우장산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_ca5d2d5eddd8",
+      "name": "장한평",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_99277c61c83f",
+      "name": "천호",
+      "lineNames": [
+        "5",
+        "8"
+      ]
+    },
+    {
+      "id": "stn_1d299d449b27",
+      "name": "청구",
+      "lineNames": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "stn_a950204e77cc",
+      "name": "하남검단산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_04c453dc8a1a",
+      "name": "하남시청",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_152087bd9fd4",
+      "name": "하남풍산",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_4fa9a6cb2e51",
+      "name": "행당",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_446b31711271",
+      "name": "화곡",
+      "lineNames": [
+        "5"
+      ]
+    },
+    {
+      "id": "stn_f602d1c87cea",
+      "name": "고려대",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_126e851ef06c",
+      "name": "광흥창",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_6d411ce8f72c",
+      "name": "구산",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_02eb588afd11",
+      "name": "녹사평",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_be705c887c97",
+      "name": "대흥",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_e60bba2ea0e9",
+      "name": "독바위",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_a22598a2ef9d",
+      "name": "돌곶이",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_02c6a18b93fb",
+      "name": "디지털미디어시티",
+      "lineNames": [
+        "6",
+        "경의중앙",
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_87f9dc9fe150",
+      "name": "마포구청",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_b993f2357c1c",
+      "name": "망원",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_b71c55110856",
+      "name": "버티고개",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_787eda4e8929",
+      "name": "보문",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_096d462131fd",
+      "name": "봉화산",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_672a324be3d0",
+      "name": "상수",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_fe397d26f643",
+      "name": "상월곡",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_a7d13ed26450",
+      "name": "새절",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_40f0afb1b3f5",
+      "name": "신내",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_a00017af28c4",
+      "name": "안암",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_b07de5e11131",
+      "name": "역촌",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_d3a5f20a726c",
+      "name": "월곡",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_6f4302db785a",
+      "name": "월드컵경기장",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_51341f2d62a4",
+      "name": "응암",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_b3a4649cdfd0",
+      "name": "이태원",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_411bf9162c55",
+      "name": "증산",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_cd93c35fd285",
+      "name": "창신",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_bfa59036310c",
+      "name": "태릉입구",
+      "lineNames": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "stn_7f90854138f2",
+      "name": "한강진",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_b2b56b320f49",
+      "name": "화랑대",
+      "lineNames": [
+        "6"
+      ]
+    },
+    {
+      "id": "stn_7b92638b3ccd",
+      "name": "효창공원앞",
+      "lineNames": [
+        "6",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_582a93943623",
+      "name": "강남구청",
+      "lineNames": [
+        "7",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_dc0a021c3af9",
+      "name": "공릉",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_58f57c21af94",
+      "name": "광명사거리",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_d9c1f84fd669",
+      "name": "굴포천",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_9eebecd8df87",
+      "name": "까치울",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_d43d3b70ed49",
+      "name": "남구로",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_90667e94f680",
+      "name": "남성",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_037090340c87",
+      "name": "내방",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_281c2f1f062a",
+      "name": "논현",
+      "lineNames": [
+        "7",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_7c550525f8c8",
+      "name": "마들",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_41d0a6dff775",
+      "name": "먹골",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_f6a1eb8f99c9",
+      "name": "면목",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_d63316d7d6cb",
+      "name": "반포",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_6c51873b9a20",
+      "name": "보라매",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_3916560b6ff4",
+      "name": "부천시청",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_c099a9d55ae3",
+      "name": "부천종합운동장",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_09cc0391b7f0",
+      "name": "부평구청",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_4b616d5d61f8",
+      "name": "사가정",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_6efdd865886e",
+      "name": "산곡",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_e02a0ecde658",
+      "name": "삼산체육관",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_109050d80e70",
+      "name": "상도",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_efd57bf8a750",
+      "name": "상동",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_b4b11f5c2f0f",
+      "name": "상봉",
+      "lineNames": [
+        "7",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_6a6a3ea75aef",
+      "name": "석남",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_b30125c63239",
+      "name": "수락산",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_99989624c63f",
+      "name": "숭실대입구",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_cfe1a9ee59ce",
+      "name": "신대방삼거리",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_6cbd5503e523",
+      "name": "신중동",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_2dd6521d0185",
+      "name": "신풍",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_b9c0c2d8eef9",
+      "name": "어린이대공원",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_34407f479290",
+      "name": "용마산",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_97c374aed501",
+      "name": "자양",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_0b1bad4a60e8",
+      "name": "장승배기",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_af2e247d2dd2",
+      "name": "장암",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_34c0bc6a13e8",
+      "name": "중계",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_f253aa3ef428",
+      "name": "중곡",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_ffcdf1e448be",
+      "name": "중화",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_cc5dd1bbe09b",
+      "name": "천왕",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_6d083bba6bd5",
+      "name": "철산",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_687e6a5004e3",
+      "name": "청담",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_bd2c2c56d8e7",
+      "name": "춘의",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_e3e143cdb86c",
+      "name": "하계",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_174be01447f8",
+      "name": "학동",
+      "lineNames": [
+        "7"
+      ]
+    },
+    {
+      "id": "stn_1f94b9f57652",
+      "name": "강동구청",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_7f43f859f32f",
+      "name": "구리",
+      "lineNames": [
+        "8",
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_e8af2540481d",
+      "name": "남위례",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_fdb3555b55d3",
+      "name": "남한산성입구",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_db0d82edd047",
+      "name": "다산",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_7ccd4a2a964c",
+      "name": "단대오거리",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_5e130460932e",
+      "name": "동구릉",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_d7da5d5176d7",
+      "name": "모란",
+      "lineNames": [
+        "8",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_ef4605ebde38",
+      "name": "몽촌토성",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_803ee9636005",
+      "name": "문정",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_db2b484ea891",
+      "name": "복정",
+      "lineNames": [
+        "8",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_69bf1d6a87a9",
+      "name": "산성",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_c3782668cbcd",
+      "name": "석촌",
+      "lineNames": [
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "stn_d0543d17602c",
+      "name": "송파",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_64897093f407",
+      "name": "수진",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_bf8fc4c5abf2",
+      "name": "신흥",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_e3708b5e8358",
+      "name": "암사",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_dcd60309729e",
+      "name": "암사역사공원",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_a0f7219c0c52",
+      "name": "장자호수공원",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_e8ac1891b3b6",
+      "name": "장지",
+      "lineNames": [
+        "8"
+      ]
+    },
+    {
+      "id": "stn_06da7001bc90",
+      "name": "가양",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_ef762f6dbb20",
+      "name": "개화",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_36e432b01e28",
+      "name": "공항시장",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_cbf630d99358",
+      "name": "구반포",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_cc549082304a",
+      "name": "국회의사당",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_ecf0ac38cad1",
+      "name": "노들",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_3226437f91f1",
+      "name": "둔촌오륜",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_aa0f6f2bc118",
+      "name": "등촌",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_b33f04ff4dd9",
+      "name": "마곡나루",
+      "lineNames": [
+        "9",
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_0e39e38af6c1",
+      "name": "봉은사",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_e2251673eedd",
+      "name": "사평",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_30c848fce0f0",
+      "name": "삼성중앙",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_29d3ce1e335f",
+      "name": "삼전",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_e444e26adce9",
+      "name": "샛강",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_5726b5b1a1a1",
+      "name": "석촌고분",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_04b6e2897891",
+      "name": "선유도",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_54b5ff4e9627",
+      "name": "선정릉",
+      "lineNames": [
+        "9",
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_e7a2a88f95e4",
+      "name": "송파나루",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_496ee17fc231",
+      "name": "신논현",
+      "lineNames": [
+        "9",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_557e0a67c1e9",
+      "name": "신목동",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_5b709fc819cb",
+      "name": "신반포",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_46921f9d65c0",
+      "name": "신방화",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_83ff1892fb75",
+      "name": "양천향교",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_1354d3951c5c",
+      "name": "언주",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_ffdb913fb6f9",
+      "name": "염창",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_fc289f71ec9e",
+      "name": "중앙보훈병원",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_27c14d00f5b5",
+      "name": "증미",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_34ad5dfb630e",
+      "name": "한성백제",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_92d3df162034",
+      "name": "흑석",
+      "lineNames": [
+        "9"
+      ]
+    },
+    {
+      "id": "stn_73148487d9b8",
+      "name": "가좌",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_ff231d2a2f61",
+      "name": "강매",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_4f7118978fee",
+      "name": "곡산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_cb6ba5f69ed4",
+      "name": "국수",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_5c38603a8ad6",
+      "name": "금릉",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_2a5064126bb1",
+      "name": "금촌",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_2afbfb6e28bc",
+      "name": "능곡",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_f00835f44c49",
+      "name": "덕소",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_364aa355e2a6",
+      "name": "도농",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_bdc1751b4518",
+      "name": "도라산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_6c6e279b7818",
+      "name": "도심",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_64764b638919",
+      "name": "망우",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_3a2c617a3da4",
+      "name": "문산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_a6b72ef59953",
+      "name": "백마",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_f14ac04d5f70",
+      "name": "서강대",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_ce1e7836c9e9",
+      "name": "서빙고",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_52334d42009d",
+      "name": "수색",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_87551e645e7e",
+      "name": "신원",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_30264e230403",
+      "name": "아신",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_c9e29b2fa939",
+      "name": "야당",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_2b5c8fe8bfa2",
+      "name": "양수",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_b8d580f260ab",
+      "name": "양원",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_86412e3bfbab",
+      "name": "양정",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_818cafffa30a",
+      "name": "양평(경의중앙선)",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_d9c962faf14e",
+      "name": "오빈",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_de928d2a1cba",
+      "name": "용문",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_c35f890f34ea",
+      "name": "운길산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_35f27fc4ce0c",
+      "name": "운정",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_0b4ed7e40af3",
+      "name": "운천",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_fabc9e90bf81",
+      "name": "원덕",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_e59d4ba47b6a",
+      "name": "월롱",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_741a874c1b7b",
+      "name": "응봉",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_e5e1de8ef981",
+      "name": "일산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_736a5a88d24f",
+      "name": "임진강",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_f4d09c49929a",
+      "name": "중랑",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_83577c567d02",
+      "name": "지평",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_78309e4f9528",
+      "name": "탄현",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_990e7e52cf7d",
+      "name": "파주",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_6b40eae6d20b",
+      "name": "팔당",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_68779414d102",
+      "name": "풍산",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_7988a87b687e",
+      "name": "한국항공대",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_34fe6d38d7d4",
+      "name": "한남",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_dbf813ebebe7",
+      "name": "행신",
+      "lineNames": [
+        "경의중앙"
+      ]
+    },
+    {
+      "id": "stn_dd44b9a5cfba",
+      "name": "가천대",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8f26cb04b4db",
+      "name": "개포동",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8d7f4d03b6b1",
+      "name": "고색",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_5d47d4bf8d1d",
+      "name": "구룡",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_a0a7b7b4e4be",
+      "name": "구성",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_2a75b1b8b819",
+      "name": "기흥",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_3b83784f6e53",
+      "name": "남동인더스파크",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_49afc36f3fb0",
+      "name": "달월",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_e4d262b1db78",
+      "name": "대모산입구",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_d629c5017262",
+      "name": "망포",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_5a2d9bd6da7b",
+      "name": "매교",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_33be103bf1b3",
+      "name": "매탄권선",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_ceaaf28dd9f8",
+      "name": "미금",
+      "lineNames": [
+        "수인분당",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_221c7dccb442",
+      "name": "보정",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_4750d4abd915",
+      "name": "사리",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_fc4c2e5b24c6",
+      "name": "상갈",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_57a7b7725c48",
+      "name": "서울숲",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_790d2a32699d",
+      "name": "서현",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_1b89a4bfc2f6",
+      "name": "소래포구",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_04e531033169",
+      "name": "송도",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_6b235b600181",
+      "name": "수내",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_45bb1ff243b6",
+      "name": "수원시청",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_588d3ee72549",
+      "name": "숭의",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_77973a7fd699",
+      "name": "신갈",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_608b7ba880ec",
+      "name": "신포",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_9c7aa6f972b8",
+      "name": "압구정로데오",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_5502713de3fa",
+      "name": "야목",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_e6a59823860b",
+      "name": "야탑",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_9c26b6cc93f7",
+      "name": "어천",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_2d79d0d6cb68",
+      "name": "연수",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_f15ea7621d70",
+      "name": "영통",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_d96fc2124c15",
+      "name": "오리",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_c668ef9e47da",
+      "name": "오목천",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_557861bc869f",
+      "name": "원인재",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_0a437197d607",
+      "name": "월곶",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_8e04eb4b8627",
+      "name": "이매",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_d98b04273726",
+      "name": "인천논현",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_39fbb15bafa4",
+      "name": "인하대",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_c006c51884ed",
+      "name": "정자",
+      "lineNames": [
+        "수인분당",
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_51ce0be71c2c",
+      "name": "죽전",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_15c02c091085",
+      "name": "청명",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_b66103b32602",
+      "name": "태평",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_a2153593d23b",
+      "name": "한티",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_4f547b755685",
+      "name": "호구포",
+      "lineNames": [
+        "수인분당"
+      ]
+    },
+    {
+      "id": "stn_fd653bcbfbd9",
+      "name": "광교",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_f7fead694ea4",
+      "name": "광교중앙",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_63fd6b506dc0",
+      "name": "동천",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_e9149b70e1a3",
+      "name": "상현",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_d05298ed7ea9",
+      "name": "성복",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_49dc11e54002",
+      "name": "수지구청",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_c9962a8a8ad2",
+      "name": "양재시민의숲",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_09e1417f5ace",
+      "name": "청계산입구",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_63cfc188c06e",
+      "name": "판교",
+      "lineNames": [
+        "신분당"
+      ]
+    },
+    {
+      "id": "stn_77638f3bae71",
+      "name": "검암",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_a3555f4845ba",
+      "name": "계양",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_4625a2d5be81",
+      "name": "공항화물청사",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_6979dab0ef14",
+      "name": "영종",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_3ed2e5befb0c",
+      "name": "운서",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_a251c55eaadc",
+      "name": "인천국제공항",
+      "lineNames": [
+        "공항철도"
+      ]
+    },
+    {
+      "id": "stn_b0f7b813095f",
+      "name": "청라국제도시",
+      "lineNames": [
+        "공항철도"
       ]
     }
   ]
