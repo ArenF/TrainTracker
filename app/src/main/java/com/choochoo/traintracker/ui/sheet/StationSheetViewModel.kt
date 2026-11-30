@@ -38,7 +38,7 @@ class StationSheetViewModel(
         val lineNames = catalog.stations.firstOrNull {it.stationName == name}?.lineNames.orEmpty()
         val prev = catalog.prevOf(name)
         val next = catalog.nextOf(name)
-        combine(arrivalSource.observeArrivals(name, refreshRequests), selectedTrainNo) { all, selected ->
+        combine(arrivalSource.observeArrivals(name, lineNames, refreshRequests), selectedTrainNo) { all, selected ->
             val towardPrev = all.filter {
                 prev != null && it.updnLine == 0
             }.take(MAX_ROWS)
