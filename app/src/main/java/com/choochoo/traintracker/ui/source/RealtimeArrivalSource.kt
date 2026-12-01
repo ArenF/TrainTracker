@@ -24,7 +24,7 @@ class RealtimeArrivalSource(
     private val intervalMs: Long = DEFAULT_INTERVAL_MS
 ) : ArrivalSource {
 
-    override fun observeArrivals(stationName: String, lineNames: List<String>, refreshes: Flow<Unit>): Flow<List<ArrivalUiModel>> = flow {
+    override fun observeArrivals(stationName: String, refreshes: Flow<Unit>): Flow<List<ArrivalUiModel>> = flow {
         var hasData = false
         val ticks = flow {
             emit(Unit)
@@ -35,7 +35,7 @@ class RealtimeArrivalSource(
         }
         merge(ticks, refreshes).collect {
             val result = try {
-                ArrivalMapper.toUiModels(repository.getArrivals(stationName, lineNames))
+                ArrivalMapper.toUiModels(repository.getArrivals(stationName))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

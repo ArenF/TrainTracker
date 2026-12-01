@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.emptyFlow
 interface ArrivalSource {
     fun observeArrivals(
         stationName: String,
-        lineNames: List<String>,
         refreshes: Flow<Unit> = emptyFlow()
     ): Flow<List<ArrivalUiModel>>
 }
