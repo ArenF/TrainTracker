@@ -11,3 +11,5 @@ local.properties
 .agents/
 skills-lock.json
 .kotlin/
+# 비밀 값이 들어가는 환경 파일 (API 키 등)
+.env
