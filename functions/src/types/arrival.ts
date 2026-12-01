@@ -10,6 +10,7 @@ export interface SeoulArrivalRow {
 }
 
 export interface ArrivalRow {
+  subwayId: string;
   statnNm: string;
   updnLine: number;
   trainNo: string;
