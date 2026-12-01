@@ -53,11 +53,16 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
 
 //    추적 구간의 역 목록. track() 후 열차를 처음 찾은 갱신에서 한 번 정하고 고정한다
     private val fixedStations = MutableStateFlow<List<String>?>(null)
+//    목표 역 도착 정보 저장 서버 시간
+    private val arrivalUpdatedAt = MutableStateFlow<Long?>(null)
 
 //    카드에 보여줄 상태. 추적 중이 아니면 null
     val cardData: StateFlow<TrackingCardData?> =
-        combine(_trains, _request, targetArrivals, fixedStations) { trains, request, arrivals, stations ->
-            request?.let { buildCardState(it, trains, arrivals, stations) }
+        combine(
+            _trains, _request,
+            targetArrivals, fixedStations, arrivalUpdatedAt
+        ) { trains, request, arrivals, stations, updatedAt ->
+            request?.let { buildCardState(it, trains, arrivals, stations, updatedAt) }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     init {
@@ -72,7 +77,10 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun refresh() {
         try {
             _trains.value = trainRepository.getTrains()
-            _request.value?.let { targetArrivals.value = arrivalRepository.getArrivals(it.stationName) }
+            _request.value?.let {
+                targetArrivals.value = arrivalRepository.getArrivals(it.stationName)
+                arrivalUpdatedAt.value = arrivalRepository.getArrivalUpdatedAt()
+            }
             fixPathIfNeeded()
         } catch (e: CancellationException) {
             throw e
@@ -96,12 +104,14 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
         _request.value = TrackRequest(trainNo, stationName)
         targetArrivals.value = emptyList()
         fixedStations.value = null
+        arrivalUpdatedAt.value = null
         viewModelScope.launch { refresh() }
     }
     fun stop() {
         _request.value = null
         targetArrivals.value = emptyList()
         fixedStations.value = null
+        arrivalUpdatedAt.value = null
     }
 
 //    역 이름의 괄호 부분 제거 (예: "신촌(지하)" → "신촌")
@@ -141,6 +151,7 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
         trains: List<Train>,
         arrivals: List<Arrival>,
         stations: List<String>?,
+        updatedAt: Long?,
     ): TrackingCardData {
         val train = trains.find { it.trainNo == req.trainNo }
         val current: String? = train?.let { stationName(it) }
@@ -163,6 +174,7 @@ class TrackingViewModel(app: Application) : AndroidViewModel(app) {
             trainStatus = train?.getTrainStatus(),
             path = path,
             leftSeconds = arrivals.find { it.btrainNo == req.trainNo }?.barvlDt,
+            leftSecondsAt = updatedAt,
             receivedAt = receivedAt,
             isStale = isStale(receivedAt),
         )

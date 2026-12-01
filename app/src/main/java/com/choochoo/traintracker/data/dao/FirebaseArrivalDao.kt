@@ -69,6 +69,12 @@ class FirebaseArrivalDao : ArrivalDao {
         return arrivalList
     }
 
+//    도착 정보 마지막 저장 시각
+    override suspend fun getArrivalUpdateAt(): Long? {
+        val snapshot = database.child("metadata").child("arrivalUpdatedAt").get().await()
+        return (snapshot.value as? Number)?.toLong()
+    }
+
     companion object {
         private const val LINE_2: String = "1002"
     }

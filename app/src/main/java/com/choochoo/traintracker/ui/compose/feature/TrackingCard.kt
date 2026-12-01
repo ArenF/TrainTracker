@@ -32,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +54,7 @@ import com.choochoo.traintracker.data.model.TrainStatus
 import com.choochoo.traintracker.ui.tracking.TrackPath
 import com.choochoo.traintracker.ui.tracking.TrackingCardData
 import com.choochoo.traintracker.ui.tracking.offsetFromStation
+import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -400,6 +402,19 @@ private fun PathLine(
     }
 }
 
+@Composable
+private fun rememberTimerAnimation(cardData: TrackingCardData): Long? {
+    val now: Long by produceState(initialValue = System.currentTimeMillis()) {
+        while(true) {
+            delay(1000)
+            value = System.currentTimeMillis()
+        }
+    }
+    val seconds: Long = cardData.leftSeconds ?: return null
+    val baseSeconds: Long = cardData.leftSecondsAt ?: return null
+    return (seconds - (now - baseSeconds) / 1000).coerceAtLeast(0)
+}
+
 // PathLine 의 칸 종류
 private enum class SlotKind { Passed, Current, Upcoming, Skipper, Target, Empty }
 private data class Slot(val label: String?, val kind: SlotKind)
@@ -413,6 +428,7 @@ private fun InfoText(
     cardData: TrackingCardData,
     modifier: Modifier = Modifier
 ) {
+    val animatedSecond: Long? = rememberTimerAnimation(cardData)
     // 못 찾음: 남은 초·역 대신 이유 안내
     if (cardData.isLost) {
         Text(
@@ -424,7 +440,7 @@ private fun InfoText(
         return
     }
     Text(
-        text = infoText(cardData),
+        text = infoText(cardData, animatedSecond),
         modifier = modifier.padding(top = 4.dp),
         fontSize = 11.sp,
         color = TrackColors.SubText
@@ -432,10 +448,10 @@ private fun InfoText(
 }
 
 // [320초 / 1역] : 초는 빨간 굵은 글씨
-private fun infoText(cardData: TrackingCardData) = buildAnnotatedString {
+private fun infoText(cardData: TrackingCardData, seconds: Long?) = buildAnnotatedString {
     append("[")
     withStyle(SpanStyle(color = TrackColors.Red, fontWeight = FontWeight.Bold)) {
-        append("${cardData.leftSeconds ?: "-"}초")
+        append("${seconds ?: "-"}초")
     }
     append(" / ${cardData.remainingStationCount ?: "-"}역]")
 }
@@ -527,6 +543,8 @@ private fun CollapsedDisplay(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val animatedSeconds: Long? = rememberTimerAnimation(cardData)
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -547,7 +565,7 @@ private fun CollapsedDisplay(
                 cardData.isLost -> "위치 없음"
                 cardData.isArrived -> "도착"
                 cardData.isPassed -> "지나감"
-                else -> infoText(cardData).text
+                else -> infoText(cardData, animatedSeconds).text
             },
             fontSize = 11.sp,
             color = TrackColors.SubText
@@ -578,6 +596,7 @@ private fun sampleCard(
     trainStatus = trainStatus,
     path = TrackPath(listOf("구로디지털단지", "대림", "신도림"), currentIndex),
     leftSeconds = 320,
+    leftSecondsAt = null,
     receivedAt = LocalDateTime.of(2026, 11, 22, 16, 21),
     isStale = isStale,
 )

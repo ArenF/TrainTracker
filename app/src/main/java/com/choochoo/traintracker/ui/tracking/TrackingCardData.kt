@@ -12,7 +12,10 @@ data class TrackingCardData(
     val trainStatus: TrainStatus?,
 //    추적 구간 (고정 경로 + 현재 위치). 아직 경로를 못 정했으면 null
     val path: TrackPath?,
+//    leftSeconds는 지속적으로 바꿀 디스플레이 시간값.
     val leftSeconds: Long?,
+//    leftSecondsAt은 leftSeconds의 초 기준, 없으면 null로 침.
+    val leftSecondsAt: Long?,
     val receivedAt: LocalDateTime?,
     val isStale: Boolean,
 ) {
