@@ -9,9 +9,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.unit.dp
 import com.choochoo.traintracker.data.route.Line
 import com.choochoo.traintracker.data.route.Node
 import com.choochoo.traintracker.ui.compose.etc.DisplayCalc
@@ -19,6 +23,7 @@ import com.choochoo.traintracker.ui.compose.settings.BackgroundConstants
 import com.choochoo.traintracker.ui.compose.settings.MapCanvasState
 import com.choochoo.traintracker.ui.compose.settings.MapDrawingSettings
 import kotlin.collections.getValue
+import kotlin.math.abs
 import kotlin.math.floor
 
 
@@ -31,6 +36,22 @@ class BackgroundCanvas(
     val constants: BackgroundConstants = BackgroundConstants()
 
     @Composable
+    fun StationLabels(
+        density: Float,
+        modifier: Modifier = Modifier
+    ) {
+        Canvas(
+            modifier = modifier.fillMaxSize()
+        ) {
+            with (calc) {
+                inMapSpace(density) {
+                    drawLabels()
+                }
+            }
+        }
+    }
+
+    @Composable
     fun Background(
         state: MapCanvasState,
         density: Float,
@@ -41,9 +62,6 @@ class BackgroundCanvas(
                 .fillMaxSize()
         ) {
             val viewScale = state.scale * density
-            val midX = settings.routeCenter.x
-            val midY = settings.routeCenter.y
-            val center = Offset(size.width / 2f, size.height / 2f)
             val visibleRect = Rect(
                 topLeft = calc.screenToMap(
                     screen = Offset.Zero,
@@ -138,14 +156,10 @@ class BackgroundCanvas(
     }
 
 
-    fun DrawScope.drawNodes() {
+    private fun DrawScope.drawNodes() {
         val (nodes, _) = settings.route
         val nodeList = nodes.values.toList()
         val colorMap = settings.colorMap
-        val textMeasurer = settings.textMeasurer
-        val labelDirs = settings.labelDirs
-        val labelGap = settings.labelGap
-        val labelStyle = settings.labelStyle
         val nodeRadius = settings.nodeRadius
         val nodeBorder = settings.nodeBorder
 
@@ -164,28 +178,10 @@ class BackgroundCanvas(
                 radius = nodeRadius - nodeBorder,
                 center = Offset(x, y)
             )
-
-//            역 이름: labelDirs(선이 안 지나가는 안쪽 틈새 방향)로 둔다. 글자는 px 로 측정되므로 1/density 로 되돌려 그린다.
-            val dir = labelDirs[id] ?: Offset(0f, 1f)
-            val anchor = Offset(x, y) + dir * (nodeRadius + labelGap)
-            val label = textMeasurer.measure(name, labelStyle)
-            val w = label.size.width.toFloat()
-            val h = label.size.height.toFloat()
-            val pxToDp = 1f / density
-            withTransform({
-                translate(anchor.x, anchor.y)
-                scale(pxToDp, pxToDp, pivot = Offset.Zero)
-            }) {
-//                글자 상자의 가장자리가 anchor 에 닿도록 방향만큼 밀어낸다
-                drawText(label, topLeft = Offset(
-                    dir.x * w / 2f - w / 2f,
-                    dir.y * h / 2f - h / 2f
-                ))
-            }
         }
     }
 
-    fun DrawScope.drawEdges(lines:List<Line>, nodes:Map<String, Node>) {
+    private fun DrawScope.drawEdges(lines:List<Line>, nodes:Map<String, Node>) {
         val lineStroke = settings.lineStroke
 
         for ((_, _, color, edges) in lines) {
@@ -202,6 +198,60 @@ class BackgroundCanvas(
                         cap = StrokeCap.Round
                     )
                 }
+            }
+        }
+    }
+
+//    역 이름: labelDirs(선이 안 지나가는 안쪽 틈새 방향)로 둔다. 글자는 px 로 측정되므로 1/density 로 되돌려 그린다.
+//    흰 테두리(halo)를 먼저 굵게 그리고 그 위에 글자를 그려서, 열차 배지 위에서도 읽히게 한다.
+    private fun DrawScope.drawLabels() {
+        val textMeasurer = settings.textMeasurer
+        val labelDirs = settings.labelDirs
+        val labelGap = settings.labelGap
+        val labelStyle = settings.labelStyle
+        val nodeRadius = settings.nodeRadius
+        val haloWidth: Float = 3.dp.toPx()
+
+        for ((id, name, x, y) in settings.route.nodes.values) {
+            val dir = labelDirs[id] ?: Offset(0f, 1f)
+            val anchor = Offset(x, y) + dir * (nodeRadius + labelGap)
+            val label = textMeasurer.measure(name, labelStyle)
+            val width = label.size.width.toFloat()
+            val height = label.size.height.toFloat()
+
+            val topLeft = Offset(
+                x = (dir.x * width / 2f) - (width / 2f),
+                y = (dir.y * height / 2f) - (height / 2f)
+            )
+
+            val pxToDp = 1f / density
+
+            withTransform({
+                translate(
+                    left = anchor.x,
+                    top = anchor.y
+                )
+                scale(
+                    scaleX = pxToDp,
+                    scaleY = pxToDp,
+                    pivot = Offset.Zero
+                )
+            }) {
+                drawText(
+                    textLayoutResult = label,
+                    color = Color.White,
+                    topLeft = topLeft,
+                    drawStyle = Stroke(
+                        width = haloWidth,
+                        join = StrokeJoin.Round
+                    )
+                )
+                drawText(
+                    textLayoutResult = label,
+                    color = labelStyle.color,
+                    topLeft = topLeft,
+                    drawStyle = Fill
+                )
             }
         }
     }

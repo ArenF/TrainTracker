@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
 
 
-    private val screenViewModel = ScreenViewModel()
+    private val screenViewModel: ScreenViewModel by viewModels()
 //    검색 화면·지도·시트가 함께 쓰는 역 선택 (Activity 범위, Fragment 에서는 activityViewModels)
     private val selection: StationSelectViewModel by viewModels()
     private val tracking: TrackingViewModel by viewModels()

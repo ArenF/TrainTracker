@@ -12,7 +12,11 @@ class FirebaseArrivalDao : ArrivalDao {
     private val database = FirebaseDatabase.getInstance().reference
 
     // 역 이름으로 도착 정보 가져오기
-    override suspend fun getArrivals(statnNm: String, lineNames: List<String>): List<Arrival> {
+    override suspend fun getArrivals(statnNm: String): List<Arrival> {
+
+        // Firebase에서 도착 데이터 가져오기
+        val snapshot = database.child("arrivals").child(LINE_2).get().await()
+
         val arrivalList = ArrayList<Arrival>()
         val subwayIds = lineNames.mapNotNull(SUBWAY_ID_BY_LINE_NAME::get).distinct()
 
@@ -65,12 +69,13 @@ class FirebaseArrivalDao : ArrivalDao {
         return arrivalList
     }
 
-    private companion object {
-        val SUBWAY_ID_BY_LINE_NAME = mapOf(
-            "1" to "1001", "2" to "1002", "3" to "1003", "4" to "1004",
-            "5" to "1005", "6" to "1006", "7" to "1007", "8" to "1008",
-            "9" to "1009", "경의중앙" to "1063", "수인분당" to "1075",
-            "신분당" to "1077", "공항철도" to "1065"
-        )
+//    도착 정보 마지막 저장 시각
+    override suspend fun getArrivalUpdateAt(): Long? {
+        val snapshot = database.child("metadata").child("arrivalUpdatedAt").get().await()
+        return (snapshot.value as? Number)?.toLong()
+    }
+
+    companion object {
+        private const val LINE_2: String = "1002"
     }
 }

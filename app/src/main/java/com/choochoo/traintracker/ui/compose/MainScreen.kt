@@ -21,13 +21,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidViewBinding
 import com.choochoo.traintracker.databinding.ActivityUiPreviewBinding
 import com.choochoo.traintracker.ui.ScreenViewModel
 import com.choochoo.traintracker.ui.Tab
 import com.choochoo.traintracker.ui.search.StationSelectViewModel
+import com.choochoo.traintracker.ui.tracking.TrackingCardData
 import com.choochoo.traintracker.ui.tracking.TrackingViewModel
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainScreen(
@@ -50,15 +56,22 @@ class MainScreen(
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             bottomBar = { NavFooter() }
-        ) { _ -> //padding을 넣으면 중심이 무너지기에 무시용으로 언더바 처리.
-            SwitchableScreen(modifier)
+        ) { innerPadding ->
+//            지도는 padding 을 넣으면 중심이 무너지므로 전체 화면을 그대로 쓰고,
+//            탭 바 높이는 지도 위에 떠 있는 카드만 피하도록 따로 넘긴다
+            SwitchableScreen(
+                modifier = modifier,
+                bottomInset = innerPadding.calculateBottomPadding()
+            )
         }
     }
 
 
     @Composable
     private fun SwitchableScreen(
-        modifier: Modifier = Modifier
+        modifier: Modifier = Modifier,
+//        지도 아래를 덮는 탭 바 높이 (추적 카드를 그만큼 올린다)
+        bottomInset: Dp = 0.dp
     ) {
         val mapCanvas = remember {
             MapCanvas(
@@ -67,11 +80,32 @@ class MainScreen(
             )
         }
 
+        val trackingCard by tracking.cardData.collectAsState()
         val trains by tracking.trains.collectAsState()
 
 //            바깥에서 온 초점 요청을 지도에 전달한다.
         LaunchedEffect(Unit) {
-            launch { selection.focus.filterNotNull().collect { mapCanvas.focusOn(it); selection.consumeFocus() } }
+            launch {
+                selection.focus.filterNotNull().collectLatest {
+                    selection.consumeFocus()
+                    mapCanvas.focusOn(it)
+                }
+            }
+//            추적을 시작하면(열차 번호가 생기거나 바뀜) 따라가기를 켜고, 끝나면 끈다.
+//            (SubwayMap 안에서 하면 탭을 옮겼다 올 때마다 다시 켜져서 여기서 한다)
+            launch {
+                tracking.request
+                    .map { request -> request?.trainNo }
+                    .distinctUntilChanged()
+                    .collect { trainNo ->
+                        if (trainNo != null) {
+                            mapCanvas.follow()
+                        }
+                        else {
+                            mapCanvas.unfollow()
+                        }
+                    }
+            }
         }
 
         Column(
@@ -82,7 +116,10 @@ class MainScreen(
                 Tab.MAP -> {
                     mapCanvas.SubwayMap(
                         modifier = modifier,
-                        trains = trains
+                        trains = trains,
+                        trackingCardData = trackingCard,
+                        onStopTracking = { tracking.stop() },
+                        bottomInset = bottomInset
                     )
                 }
                 Tab.SEARCH -> {
@@ -90,9 +127,6 @@ class MainScreen(
                         factory = ActivityUiPreviewBinding::inflate,
                         modifier = Modifier.fillMaxSize()
                     )
-                }
-                else -> {
-                    return@Column
                 }
             }
         }
@@ -114,7 +148,6 @@ class MainScreen(
         NavigationBar(
             containerColor = Color.White,
             windowInsets = WindowInsets(0, 0, 0, 0),
-
         ) {
             NavigationBarItem(
                 selected = curTab == Tab.MAP,

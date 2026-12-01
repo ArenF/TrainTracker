@@ -12,4 +12,8 @@ class ArrivalRepository(
         //검색할 역이름(예: 홍대입구, 건대입구 등등)
         return arrivalDao.getArrivals(statnNm, lineNames)
     }
+
+    suspend fun getArrivalUpdatedAt(): Long? {
+        return arrivalDao.getArrivalUpdateAt()
+    }
 }
