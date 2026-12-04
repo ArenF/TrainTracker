@@ -40,11 +40,11 @@ class StationSheetViewModel(
         val next = catalog.nextOf(name)
         combine(arrivalSource.observeArrivals(name, refreshRequests), selectedTrainNo) { all, selected ->
             val towardPrev = all.filter {
-                prev != null && it.updnLine == 0
+                prev != null && it.updnLine == 1
             }.take(MAX_ROWS)
 
             val towardNext = all.filter {
-                next != null && it.updnLine == 1
+                next != null && it.updnLine == 0
             }.take(MAX_ROWS)
             // 방면이 이전/다음 역과 맞지 않는 열차(지선 등)는 표시하지 않는다. 원인 확인용 로그만 남긴다.
             val shown = towardPrev.size + towardNext.size
